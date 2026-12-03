@@ -427,6 +427,18 @@
         <span class="st">⇄ Cross Diff XO: SiTime SiT9501 156.25MHz</span>
         <span class="sq">Decodes LVDS 3225 3.3V → HDEK326 (98 fs)</span>
       </button>
+      <button class="scenario-btn" style="background:#f5f3ff;border-color:#c4b5fd;" onclick="runDemoScenario('Cross Abracon AX3DBF1-156.2500T')">
+        <span class="st">⇄ Cross Abracon ClearClock: AX3 (LVDS)</span>
+        <span class="sq">Decodes 3225 156.25MHz 2.5V LVDS → HDEK326</span>
+      </button>
+      <button class="scenario-btn" style="background:#f5f3ff;border-color:#c4b5fd;" onclick="runDemoScenario('Cross Taitien OAETGLVANF-156.250000')">
+        <span class="st">⇄ Cross Taitien: OA-U 156.25MHz LVDS</span>
+        <span class="sq">Decodes 10-char Taitien MPN → HDEK326</span>
+      </button>
+      <button class="scenario-btn" style="background:#f5f3ff;border-color:#c4b5fd;" onclick="runDemoScenario('Cross Kyocera KV7050L25.0000C3G000')">
+        <span class="st">⇄ Cross Kyocera EOL Rescue: KV7050L</span>
+        <span class="sq">Replaces discontinued 7050 VCXO → G576</span>
+      </button>
       <button class="scenario-btn" style="background:#fff1f2;border-color:#fda4af;" onclick="runDemoScenario('Cross SiT5356AI-FQ-33E0-10.000000')">
         <span class="st">⚑ Spec-Gap Demo: SiT5356 ±100ppb TCXO</span>
         <span class="sq">Honest Stratum-3 gap notice + OC51 / Factory RFQ</span>
@@ -446,12 +458,15 @@
     <div style="padding:9px 16px;background:#f5f3ff;border-bottom:1px solid #ddd6fe;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <span style="font-size:12px;font-weight:800;color:#4c1d95;white-space:nowrap;">⇄ Quick Cross Competitor P/N:</span>
       <select id="crossVendorSelect" style="padding:5px 8px;border:1px solid #c4b5fd;border-radius:7px;font-size:12px;font-weight:700;background:#fff;color:#4c1d95;">
-        <option value="">Auto-Detect (NDK / SiTime / TXC / Other)</option>
-        <option value="TXC">TXC</option>
+        <option value="">Auto-Detect (6 Vendors)</option>
         <option value="SiTime">SiTime</option>
+        <option value="TXC">TXC</option>
         <option value="NDK">NDK</option>
+        <option value="Abracon">Abracon</option>
+        <option value="Taitien">Taitien</option>
+        <option value="Kyocera AVX">Kyocera AVX</option>
       </select>
-      <input id="crossPnInput" type="text" placeholder="Paste competitor P/N (e.g. 7C-48.000MBE-T, SiT8008BI-73-33E-48.000000, NX3225GA-25.000M)..." style="flex:1;min-width:220px;padding:6px 10px;border:1.5px solid #c4b5fd;border-radius:7px;font-size:12.5px;font-family:var(--mono);background:#fff;" />
+      <input id="crossPnInput" type="text" placeholder="Paste competitor P/N (e.g. 7C-48.000MBE-T, SiT8008..., AX3DBF1-156.2500T, XYCDDLNANF-40.000000, KC3225X156.250L3KK00)..." style="flex:1;min-width:220px;padding:6px 10px;border:1.5px solid #c4b5fd;border-radius:7px;font-size:12.5px;font-family:var(--mono);background:#fff;" />
       <button class="btn btn-sm" style="background:#6d28d9;color:#fff;" onclick="runQuickCross()">Cross Part →</button>
     </div>
 
@@ -1212,6 +1227,36 @@ const SCENARIOS = [
     name: 'Cross NDK Diff LVDS: NP3225SB-156.250M (3.3V -40~+105°C)',
     turns: ['Cross NDK NP3225SB-156.250M 3.3V -40 to +105C ±50ppm'],
     expectTurn1: 'recommend', expectSeries: 'HDEK326', expectMPN: '3HDEK3261-H-156.250'
+  },
+  {
+    name: 'Cross Abracon 1.0V XO: ASD6-24.000MHZ-LC-T (2520)',
+    turns: ['Cross Abracon ASD6-24.000MHZ-LC-T'],
+    expectTurn1: 'recommend', expectSeries: 'HU22', expectMPN: '10HU22-ET-24.000'
+  },
+  {
+    name: 'Cross Abracon ClearClock LVDS: AX3DBF1-156.2500T (3225 2.5V)',
+    turns: ['Cross AX3DBF1-156.2500T'],
+    expectTurn1: 'recommend', expectSeries: 'HDEK326', expectMPN: '25HDEK3261-D-156.250'
+  },
+  {
+    name: 'Cross Taitien Crystal: XYCDDLNANF-40.000000 (2520 10pF)',
+    turns: ['Replace Taitien XYCDDLNANF-40.000000'],
+    expectTurn1: 'recommend', expectSeries: 'X22', expectMPN: 'X22-40.000-10-20/20I'
+  },
+  {
+    name: 'Cross Taitien Diff LVDS: OAETGLVANF-156.250000 (3225 3.3V)',
+    turns: ['Cross OAETGLVANF-156.250000'],
+    expectTurn1: 'recommend', expectSeries: 'HDEK326', expectMPN: '3HDEK3261-D-156.250'
+  },
+  {
+    name: 'Cross Kyocera Auto XO: MC2520Z25.0000C1ZXSH (2520 +125°C)',
+    turns: ['Cross MC2520Z25.0000C1ZXSH'],
+    expectTurn1: 'recommend', expectSeries: 'HY22', expectMPN: '3HY22-K50T-25.000'
+  },
+  {
+    name: 'Cross Kyocera EOL VCXO Rescue: KV7050L25.0000C3G000 (7050)',
+    turns: ['Cross KV7050L25.0000C3G000'],
+    expectTurn1: 'recommend', expectSeries: 'G576', expectMPN: '3G576-E-100N-25.000'
   }
 ];
 

@@ -1,0 +1,1016 @@
+{
+  "schemaVersion": "1.0.0",
+  "vendor": {
+    "id": "kyocera_avx",
+    "name": "Kyocera AVX",
+    "fullName": "KYOCERA Corporation / KYOCERA AVX Components Corporation",
+    "aliases": ["Kyocera", "Kyocera AVX", "KYOCERA AVX", "Kyocera Kinseki", "KCD", "京瓷"],
+    "technology": "Quartz",
+    "website": "https://ele.kyocera.com/en/products/crystal-device/",
+    "headquarters": "Kyoto, Japan",
+    "positioning": "Tier-1 Japanese quartz & ceramic-package leader with vertically integrated ceramic bodies, AEC-Q200/Q100 +150°C automotive crystals/oscillators (CX-A / MC-Z), 30–50 fs non-PLL differential SPXOs (KC-X / KC-F), and GNSS/Stratum-3 TCXOs (KT series).",
+    "generalCrossNotes": [
+      "EOL & Migration Opportunity: Kyocera discontinued CX2520DB/CX5032GB crystals, KC2520B/KC3225A XOs, ST3215SB/ST2012SB kHz crystals, and its ENTIRE KV3225L/KV5032L/KV7050L VCXO line—creating immediate drop-in replacement opportunities for Mercury!",
+      "Metric Naming & Automotive Suffixes: On CX crystals, '-A' suffix (CX2016SA, CX3225GA/SA) = AEC-Q200 Automotive (up to +150°C); '-B' = Consumer/Industrial. On CMOS XOs, 'MC' prefix (MC2016Z–MC7050Z) = AEC-Q100/Q200 Automotive.",
+      "Honest Gap Checks: Flag Kyocera's 1210/1008 crystals, 1612 active XOs/TCXOs, +150°C Grade 0 automotive crystals, 30–50 fs KC-X/KC-F non-PLL jitter, and Stratum-3 ±100–280 ppb KT5032F/KT7050 honestly."
+    ],
+    "decoderType": "kyocera_avx"
+  },
+  "series": [
+    {
+      "id": "kyocera-cx1210db",
+      "series": "CX1210DB",
+      "aliases": ["CX1210SB", "CX1008SB", "Kyocera CX1210DB"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Ultra-Miniature 1210 / 1008 MHz Crystal",
+      "status": "Active",
+      "frequency": "24 ~ 80 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 24, "max": 80 }],
+      "packages": [
+        { "dimCode": "1210", "dimensions": "1.2 x 1.0 (H: 0.33 mm)", "lengthMm": 1.2, "widthMm": 1.0, "heightMm": 0.33, "pins": 4, "mountType": "SMD", "vendorCode": "1210" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [10, 15, 20, 30],
+      "stabilityPpbOptions": [],
+      "minTempC": -30,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [6, 7, 8, 10, 12],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad 1.2×1.0 mm SMD",
+      "keyFeatures": "Extreme-miniaturization 1.2×1.0×0.33 mm ceramic SMD crystal for smartphones & UWB/Wi-Fi 7",
+      "tags": ["quartz", "smd", "passive", "miniature", "wearable"],
+      "applications": {
+        "verticals": ["consumer", "medical"],
+        "subApplications": [
+          "Smartphones, TWS Earbuds & Smart Rings",
+          "Wi-Fi 6E / Wi-Fi 7, BLE & UWB Ultra-Compact Wireless Modules"
+        ],
+        "targetInterfaces": ["Wireless RF SoC (24/32/38.4/40 MHz)"],
+        "designWinDrivers": "Ultra-small 1210/1008 footprint and 0.33 mm max height."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X11"],
+        "defaultPriority": ["miniature"],
+        "dropInCaveats": [
+          "FOOTPRINT SPEC-GAP: Mercury's smallest MHz crystal is X11 (1.6×1.2 mm, 1612)—Mercury does not offer a 1210/1008 crystal. Requires PCB pad resize to 1612."
+        ],
+        "mercuryAdvantageInternal": "Honest sub-1612 miniaturization gap; pitch Mercury X11 (1612) only where board layout can accommodate 1.6×1.2 mm.",
+        "knownGapConditions": ["1210 / 1008 sub-1612 crystal footprint (smallest Mercury MHz crystal is X11 1612)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/mhz/cx1210db.html",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-cx1612db",
+      "series": "CX1612DB",
+      "aliases": ["CT1612", "Kyocera CX1612DB"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Ultra-Miniature 1612 MHz Crystal",
+      "status": "Active",
+      "frequency": "24 ~ 76.8 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 24, "max": 76.8 }],
+      "packages": [
+        { "dimCode": "1612", "dimensions": "1.6 x 1.2 (H: 0.40 mm)", "lengthMm": 1.6, "widthMm": 1.2, "heightMm": 0.40, "pins": 4, "mountType": "SMD", "vendorCode": "1612" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [10, 15, 20, 30],
+      "stabilityPpbOptions": [],
+      "minTempC": -30,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [6, 7, 8, 10, 12],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad 1.6×1.2 mm SMD",
+      "keyFeatures": "1.6×1.2×0.40 mm ceramic SMD crystal for wireless RF SoCs & wearables",
+      "tags": ["quartz", "smd", "passive", "miniature", "low-cost", "wearable", "medical"],
+      "applications": {
+        "verticals": ["consumer", "medical", "industrial"],
+        "subApplications": [
+          "Wireless RF SoCs (24/32/38.4/40/48 MHz) & Compact IoT Modules",
+          "Wearables & Medical Patch Sensors"
+        ],
+        "targetInterfaces": ["BLE / Wi-Fi / Thread RF SoC"],
+        "designWinDrivers": "Ultra-thin Kyocera ceramic package with strong reflow reliability."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X11"],
+        "defaultPriority": ["low-cost", "miniature"],
+        "dropInCaveats": [
+          "Exact 1.6×1.2×0.40 mm drop-in to Mercury X11 (24–96 MHz Fund, -40~+85°C/+125°C). Confirm custom CL if 6–7 pF."
+        ],
+        "mercuryAdvantageInternal": "Exact 1612 drop-in via Mercury X11 with wider temp (-40~+85°C vs -30~+85°C) and wider frequency up to 96 MHz.",
+        "knownGapConditions": ["CL < 8 pF (confirm custom CL)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/mhz/cx1612db.html",
+        "localPdf": "sources/kyocera_avx/kyocera_CX1612DB_crystal.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-cx2016db",
+      "series": "CX2016DB",
+      "aliases": ["CX2016SB", "Kyocera CX2016DB"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Miniature 2016 Consumer/Industrial MHz Crystal",
+      "status": "Active",
+      "frequency": "16 ~ 60 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 16, "max": 60 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.50 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.50, "pins": 4, "mountType": "SMD", "vendorCode": "2016" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [10, 15, 20, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [6, 7, 8, 10, 12, 16, 18],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad 2.0×1.6 mm SMD",
+      "keyFeatures": "Mainstream 2.0×1.6×0.50 mm ceramic SMD crystal (replaces EOL CX2016SB)",
+      "tags": ["quartz", "smd", "passive", "miniature", "low-cost", "industrial"],
+      "applications": {
+        "verticals": ["consumer", "industrial", "medical", "telecom"],
+        "subApplications": [
+          "Consumer & Industrial MCUs, USB-C Hubs & Audio/Video",
+          "Wi-Fi / BLE / Sub-GHz IoT Wireless Modules"
+        ],
+        "targetInterfaces": ["MCU HSE Clock (16/24/26/40 MHz)", "USB-C / Wireless"],
+        "designWinDrivers": "Cost-effective mainstream 2016 ceramic SMD crystal."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X21"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "100% 2.0×1.6×0.50 mm drop-in to Mercury X21 (16–64 MHz Fund)."
+        ],
+        "mercuryAdvantageInternal": "Exact pin-for-pin drop-in via Mercury X21 at competitive pricing & agile Taiwan supply.",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/mhz/cx2016db.html",
+        "localPdf": "sources/kyocera_avx/kyocera_CX2016DB_crystal.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-cx2016sa",
+      "series": "CX2016SA",
+      "aliases": ["Kyocera CX2016SA"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Automotive AEC-Q200 2016 MHz Crystal",
+      "status": "Active",
+      "frequency": "16 ~ 60 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 16, "max": 60 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.50 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.50, "pins": 4, "mountType": "SMD", "vendorCode": "2016" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [15, 20, 30, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 150,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [8, 10, 12, 16],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 Grade 1 (-40~+125°C) & Grade 0 (-40~+150°C)",
+      "pinout": "4-pad 2.0×1.6 mm metal-lid SMD",
+      "keyFeatures": "AEC-Q200 automotive 2016 metal-lid crystal up to +125°C/+150°C",
+      "tags": ["quartz", "smd", "passive", "automotive", "aec-q", "125c"],
+      "applications": {
+        "verticals": ["automotive"],
+        "subApplications": [
+          "Automotive ADAS Radar/Camera Modules & V2X",
+          "TPMS, BLE/UWB Digital Key & Powertrain ECUs"
+        ],
+        "targetInterfaces": ["Automotive MCU / RF Clock (16–60 MHz)"],
+        "designWinDrivers": "Grade 1 / Grade 0 (+150°C) AEC-Q200 qualification in compact 2016."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X21"],
+        "defaultPriority": ["aec-q", "125c"],
+        "dropInCaveats": [
+          "For Grade 1 (-40~+125°C): direct 2016 drop-in to Mercury X21 (Temp Code L, IATF 16949 factory); confirm PPAP/AEC-Q200 package. For Grade 0 (+150°C): flag as Spec-Gap."
+        ],
+        "mercuryAdvantageInternal": "Direct Grade 1 drop-in via Mercury X21 (Temp Code L, grounded metal lid); flag +150°C Grade 0 honestly.",
+        "knownGapConditions": ["+150°C Grade 0 automotive rating"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/mhz/cx2016sa.html",
+        "localPdf": "sources/kyocera_avx/kyocera_CX2016SA_auto_crystal.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-cx3225gb",
+      "series": "CX3225GB",
+      "aliases": ["CX3225SB", "CX3225FB", "CX2520DB", "CX2520SB", "CX5032GB", "CX5032SB"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Mainstream 3225 MHz Crystal (incl. EOL 2520/5032 Crosswalk)",
+      "status": "Active",
+      "frequency": "12 ~ 54 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 12, "max": 54 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.85 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.85, "pins": 4, "mountType": "SMD", "vendorCode": "3225" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.60 mm) [EOL CX2520DB]", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.60, "pins": 4, "mountType": "SMD", "vendorCode": "2520" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 0.90 mm) [EOL CX5032GB]", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 0.90, "pins": 4, "mountType": "SMD", "vendorCode": "5032" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [15, 20, 25, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [8, 10, 12, 16, 18],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad 3.2×2.5 mm SMD (GB ceramic cap; SB metal lid)",
+      "keyFeatures": "Workhorse Kyocera 3225 crystal (also crosswalks EOL CX2520DB & CX5032GB)",
+      "tags": ["quartz", "smd", "passive", "low-cost", "industrial", "telecom"],
+      "applications": {
+        "verticals": ["industrial", "consumer", "telecom", "medical"],
+        "subApplications": [
+          "Laptops, Displays, Networking Switches & Industrial PLCs",
+          "Ethernet PHYs (25 MHz) & Embedded MCUs (12/16/24/27/48 MHz)"
+        ],
+        "targetInterfaces": ["MCU Clock", "Ethernet PHY 25 MHz", "USB / Audio"],
+        "designWinDrivers": "High-volume ceramic-cap workhorse; EOL of CX2520DB/CX5032GB drives immediate second-sourcing."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X32", "X22", "MJ"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "100% drop-in: CX3225GB/SB -> Mercury X32 (lower 0.70 mm metal-lid profile vs 0.85 mm!); EOL CX2520DB -> Mercury X22; EOL CX5032GB -> Mercury MJ!"
+        ],
+        "mercuryAdvantageInternal": "HIGH-CONVERSION CROSS: Direct drop-in for CX3225GB (lower 0.70 mm grounded metal lid!) AND active drop-in rescue for customers hit by Kyocera's EOL of CX2520DB & CX5032GB!",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/mhz/cx3225gb.html",
+        "localPdf": "sources/kyocera_avx/kyocera_CX3225GB_crystal.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-cx3225sa",
+      "series": "CX3225SA",
+      "aliases": ["CX3225GA", "CX3225CA", "Kyocera CX3225SA", "Kyocera CX3225GA"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Automotive AEC-Q200 3225 MHz Crystal",
+      "status": "Active",
+      "frequency": "8 ~ 54 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 8, "max": 54 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.80 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "3225" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [15, 20, 30, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 150,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [8, 10, 12, 16, 18],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 Grade 1 (-40~+125°C) & Grade 0 (-40~+150°C)",
+      "pinout": "4-pad metal lid (CX3225SA/CA) or 2-pad ceramic cap (CX3225GA)",
+      "keyFeatures": "AEC-Q200 3225 automotive crystal down to 8 MHz, Grade 1 (+125°C) & Grade 0 (+150°C)",
+      "tags": ["quartz", "smd", "passive", "automotive", "aec-q", "125c"],
+      "applications": {
+        "verticals": ["automotive", "industrial"],
+        "subApplications": [
+          "Automotive Powertrain ECUs, BMS, ADAS & Infotainment",
+          "CAN-FD, LIN & 100BASE-T1 Automotive Ethernet"
+        ],
+        "targetInterfaces": ["Automotive MCU (8–25 MHz)", "CAN-FD", "Automotive Ethernet"],
+        "designWinDrivers": "8 MHz fundamental start + AEC-Q200 Grade 0 (+150°C) qualification."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X32"],
+        "defaultPriority": ["aec-q", "125c"],
+        "dropInCaveats": [
+          "For CX3225SA/CA Grade 1 (+125°C): direct 4-pad drop-in to Mercury X32 (Temp Code L, 8–96 MHz, IATF 16949). PAD CHECK: CX3225GA is 2-pad (verify vs 4-pad X32). Flag +150°C Grade 0 as Spec-Gap."
+        ],
+        "mercuryAdvantageInternal": "Direct 4-pad Grade 1 drop-in for CX3225SA via Mercury X32 (Temp Code L); check 2-pad GA layout & +150°C Grade 0 honestly.",
+        "knownGapConditions": ["+150°C Grade 0 automotive rating", "2-pad PCB layout on CX3225GA"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/mhz/cx3225sa.html",
+        "localPdf": "sources/kyocera_avx/kyocera_CX3225SA_auto_crystal.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-st3215fb",
+      "series": "ST3215FB",
+      "aliases": ["ST3215SB", "DT3215DB", "DT2012SB", "ST2012SB", "DT1610SB", "ST1610SB"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "32.768 kHz Tuning Fork Crystal (3215 / 2012 / 1610)",
+      "status": "Active",
+      "frequency": "32.768 kHz",
+      "freqRangesMHz": [{ "min": 0.032768, "max": 0.032768 }],
+      "packages": [
+        { "dimCode": "3215", "dimensions": "3.2 x 1.5 (H: 0.85 mm)", "lengthMm": 3.2, "widthMm": 1.5, "heightMm": 0.85, "pins": 2, "mountType": "SMD", "vendorCode": "3215" },
+        { "dimCode": "2012", "dimensions": "2.0 x 1.2 (H: 0.60 mm)", "lengthMm": 2.0, "widthMm": 1.2, "heightMm": 0.60, "pins": 2, "mountType": "SMD", "vendorCode": "2012" },
+        { "dimCode": "1610", "dimensions": "1.6 x 1.0 (H: 0.50 mm)", "lengthMm": 1.6, "widthMm": 1.0, "heightMm": 0.50, "pins": 2, "mountType": "SMD", "vendorCode": "1610" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [20],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [6, 7, 9, 12.5],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "2-pad SMD tuning fork crystal",
+      "keyFeatures": "32.768 kHz RTC crystals: ST3215FB/DT3215DB (3215), DT2012SB (2012), DT1610SB (1610) — replaces EOL ST3215SB/ST2012SB",
+      "tags": ["quartz", "smd", "passive", "32.768khz", "rtc", "low-power", "medical", "wearable"],
+      "applications": {
+        "verticals": ["consumer", "medical", "industrial"],
+        "subApplications": [
+          "MCU Real-Time Clocks (RTC) & Low-Power Sleep Clocks",
+          "Smart Meters, Wearables & Medical Sensors"
+        ],
+        "targetInterfaces": ["MCU LSE 32.768 kHz", "RTC IC"],
+        "designWinDrivers": "Low-CL 6/7 pF options and broad 3215/2012/1610 lineup."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X3215", "X2012"],
+        "defaultPriority": ["low-cost", "low-power"],
+        "dropInCaveats": [
+          "Exact 2-pad drop-in: ST3215FB / EOL ST3215SB -> Mercury X3215; DT2012SB / EOL ST2012SB -> Mercury X2012. Note: DT1610SB (1610) is smaller than Mercury's 2012 minimum."
+        ],
+        "mercuryAdvantageInternal": "Great EOL-rescue drop-in for discontinued ST3215SB/ST2012SB via Mercury X3215 & X2012.",
+        "knownGapConditions": ["DT1610SB 1.6×1.0 mm (1610) footprint"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/khz/st3215fb.html",
+        "localPdf": "sources/kyocera_avx/kyocera_ST3215FB_32khz.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-kc1612a",
+      "series": "KC1612A",
+      "aliases": ["Kyocera KC1612A"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Ultra-Miniature 1612 Low-Voltage (1.0–1.8V) CMOS SPXO",
+      "status": "Active",
+      "frequency": "4.8 ~ 100 MHz",
+      "freqRangesMHz": [{ "min": 4.8, "max": 100 }],
+      "packages": [
+        { "dimCode": "1612", "dimensions": "1.65 x 1.25 (H: 0.70 mm)", "lengthMm": 1.65, "widthMm": 1.25, "heightMm": 0.70, "pins": 4, "mountType": "SMD", "vendorCode": "1612" }
+      ],
+      "voltages": ["1.0", "1.2", "1.8"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [30, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 1000,
+      "powerTyp": "3 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad 1.6×1.2 mm SMD CMOS XO",
+      "keyFeatures": "Native 1.0V/1.2V/1.8V ultra-small 1612 active CMOS SPXO up to +125°C",
+      "tags": ["quartz", "smd", "cmos", "miniature", "ultra-low-voltage", "low-power", "125c"],
+      "applications": {
+        "verticals": ["consumer", "medical", "industrial"],
+        "subApplications": [
+          "Smartphones, AR/VR Glasses & Ultra-Compact Wearables",
+          "Sub-1.8V AI Edge SoCs & Portable Medical Devices"
+        ],
+        "targetInterfaces": ["1.0V/1.2V/1.8V SoC Master Clock"],
+        "designWinDrivers": "Rare 1.0V/1.2V native rail in 1612 active oscillator footprint."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HU22", "H21"],
+        "defaultPriority": ["low-power", "miniature"],
+        "dropInCaveats": [
+          "FOOTPRINT SPEC-GAP: Mercury does not catalog a 1612 active XO. For 1.0V/1.2V rail -> step up to Mercury HU22 (2520, 1.0V/1.2V, 1.0 mA typ); for 1.8V in 2016 -> Mercury H21."
+        ],
+        "mercuryAdvantageInternal": "Honest 1612 active XO gap; highlight Mercury HU22 (1.0V/1.2V) if PCB can fit 2520.",
+        "knownGapConditions": ["1612 active XO footprint (smallest Mercury XO is 2016 H21; smallest 1.0V XO is 2520 HU22)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/spxo/kc1612a.html",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-kc-z",
+      "series": "KC2520Z",
+      "aliases": ["KC2016Z", "KC3225Z", "KC5032Z", "KC7050Z", "KC2520B", "KC3225A", "KC5032A", "KC7050A"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Mainstream Multi-Voltage CMOS SPXO (2016 – 7050)",
+      "status": "Active",
+      "frequency": "0.5 ~ 170 MHz",
+      "freqRangesMHz": [{ "min": 0.5, "max": 170 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.80 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "2016" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.80 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "2520" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.80 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "3225" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 4, "mountType": "SMD", "vendorCode": "5032" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.20 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.20, "pins": 4, "mountType": "SMD", "vendorCode": "7050" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3", "1.8~3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [15, 20, 25, 30, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 1000,
+      "powerTyp": "3.5 ~ 12.5 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad std: Pin1=INH/OE, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Wide-voltage (1.71–3.63V) 0.5–170 MHz CMOS SPXO across 2016–7050 (replaces EOL KC2520B / KC3225A)",
+      "tags": ["quartz", "smd", "cmos", "low-cost", "industrial", "telecom", "105c", "125c"],
+      "applications": {
+        "verticals": ["industrial", "telecom", "consumer", "medical"],
+        "subApplications": [
+          "Ethernet Switches, Base Stations & Industrial Controllers",
+          "FPGA Boards, Storage Arrays & Consumer/IoT Devices"
+        ],
+        "targetInterfaces": ["Ethernet 25/50/125 MHz", "MCU / FPGA Master Clock"],
+        "designWinDrivers": "Single-SKU 1.71–3.63V multi-voltage rail up to 170 MHz & +125°C."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["H21", "H22", "H32", "H53", "SWO", "HTF22", "HTF32", "HTF53", "HY22", "HY32"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Direct 4-pad drop-in across all 5 footprints: H21 (2016), H22 (2520), H32 (3225), H53 (5032), SWO (7050). Note: verify fixed VDD (1.8/2.5/3.3V) vs multi-voltage rail, +125°C (use HY22/32/53/57 <=50 MHz), and >160 MHz."
+        ],
+        "mercuryAdvantageInternal": "Direct drop-in across all 5 packages—plus ideal second-source rescue for EOL KC2520B / KC3225A sockets!",
+        "knownGapConditions": ["freqMHz > 160 CMOS", "2016 +125°C"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/spxo/kc2520z.html",
+        "localPdf": "sources/kyocera_avx/kyocera_KC2520Z_cmos_xo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-kc-k",
+      "series": "KC3225K",
+      "aliases": ["KC2016K", "KC2520K", "KC5032K", "KC7050K", "KC2520M", "Kyocera KC3225K"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Commercial MHz & 32.768 kHz CMOS SPXO (2016 – 7050)",
+      "status": "Active",
+      "frequency": "32.768 kHz & 1.5 ~ 125 MHz",
+      "freqRangesMHz": [{ "min": 0.032768, "max": 0.032768 }, { "min": 1.5, "max": 125 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.80 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "2016" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.80 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "2520" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.80 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "3225" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 4, "mountType": "SMD", "vendorCode": "5032" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.20 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.20, "pins": 4, "mountType": "SMD", "vendorCode": "7050" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3", "1.8~3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [20, 25, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 1000,
+      "powerTyp": "28 µA typ (32.768 kHz) / 5–15 mA (MHz)",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad std: Pin1=INH/OE, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Standard MHz CMOS XO and micro-amp (28 µA) 32.768 kHz active clock across 2016–7050",
+      "tags": ["quartz", "smd", "cmos", "low-cost", "low-power", "32.768khz", "rtc"],
+      "applications": {
+        "verticals": ["consumer", "medical", "industrial"],
+        "subApplications": [
+          "32.768 kHz Multi-Load RTC Clocks (Notebooks, Medical & Industrial)",
+          "General-Purpose Consumer/Industrial MCUs & Audio"
+        ],
+        "targetInterfaces": ["32.768 kHz Active RTC Clock", "MCU Main Clock"],
+        "designWinDrivers": "28 µA 32.768 kHz active CMOS clock across all 5 standard footprints."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HUA22", "HUA32", "HUA53", "HUA57", "H21", "H22", "H32", "H53", "SWO"],
+        "defaultPriority": ["low-power", "low-cost"],
+        "dropInCaveats": [
+          "32.768 kHz OUTPERFORMANCE: Mercury HUA22/32/53/57 draw just 6 µA @ 1.2V (nearly 5x LOWER current than Kyocera KC-K's 28 µA!) and support up to +105°C! For MHz KC-K -> H21/H22/H32/H53/SWO."
+        ],
+        "mercuryAdvantageInternal": "HUGE WIN on 32.768 kHz: Mercury HUA22/32/53/57 cut supply current ~4.5x (6 µA vs 28 µA on KC-K) with wide 1.2–3.3V & +105°C!",
+        "knownGapConditions": ["2016 32.768 kHz active XO (Mercury HUA starts at 2520; ME21T is 2012 D-TCXO)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/spxo/kc3225k.html",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-mc-z",
+      "series": "MC2520Z",
+      "aliases": ["MC2016Z", "MC3225Z", "MC5032Z", "MC7050Z", "Kyocera MC2520Z", "Kyocera MC3225Z"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Automotive AEC-Q100/Q200 CMOS SPXO (2016 – 7050)",
+      "status": "Active",
+      "frequency": "0.5 ~ 170 MHz",
+      "freqRangesMHz": [{ "min": 0.5, "max": 170 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.80 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "2016" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.80 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "2520" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.80 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "3225" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 4, "mountType": "SMD", "vendorCode": "5032" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.20 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.20, "pins": 4, "mountType": "SMD", "vendorCode": "7050" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3", "1.8~3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [20, 30, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 1000,
+      "powerTyp": "4 ~ 14 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q100 / AEC-Q200 Grade 1 (-40~+125°C)",
+      "pinout": "4-pad std: Pin1=INH/OE, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Dedicated AEC-Q100/Q200 Grade 1 (-40~+125°C) multi-voltage CMOS SPXO across 2016–7050",
+      "tags": ["quartz", "smd", "cmos", "automotive", "aec-q", "125c"],
+      "applications": {
+        "verticals": ["automotive"],
+        "subApplications": [
+          "Automotive ADAS Cameras, LiDAR & Domain Controllers",
+          "EV BMS, Infotainment, Telematics & 100BASE-T1 Automotive Ethernet"
+        ],
+        "targetInterfaces": ["Automotive MCU / Ethernet (25/50 MHz)", "CAN-FD (20/40 MHz)"],
+        "designWinDrivers": "AEC-Q100/Q200 Grade 1 qualification with wide 1.71–3.63V operation."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HY22", "HY32", "HY53", "HY57"],
+        "defaultPriority": ["aec-q", "125c"],
+        "dropInCaveats": [
+          "Direct Car-Grade drop-in for 2520/3225/5032/7050 <=50 MHz via Mercury HY22/HY32/HY53/HY57 (-40~+125°C, 150 fs typ jitter — 6x cleaner than MC-Z ~1 ps!, IATF 16949).",
+          "Flag MC2016Z (2016 +125°C) or >50 MHz at +125°C honestly."
+        ],
+        "mercuryAdvantageInternal": "HERO CROSS: Mercury HY22/HY32/HY53/HY57 deliver 150 fs typ jitter (vs ~1 ps on MC-Z!) at -40~+125°C under IATF 16949!",
+        "knownGapConditions": ["MC2016Z 2016 +125°C AEC-Q", "freqMHz > 50 at +125°C"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/spxo/mc2520z.html",
+        "localPdf": "sources/kyocera_avx/kyocera_MC2520Z_auto_xo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-kc-f",
+      "series": "KC3225F",
+      "aliases": ["KC2016F", "KC2520F", "KC3225L", "KC3225P", "KC5032L", "KC5032P", "KC7050L", "KC7050P"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Non-PLL Differential SPXO (50 fs) + Legacy L/P Crosswalk",
+      "status": "Active",
+      "frequency": "100 ~ 156.25 MHz (Legacy L/P up to 212.5 MHz)",
+      "freqRangesMHz": [{ "min": 100, "max": 212.5 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.70 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.70, "pins": 6, "mountType": "SMD", "vendorCode": "2016" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.80 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.80, "pins": 6, "mountType": "SMD", "vendorCode": "2520" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 1.00 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 1.00, "pins": 6, "mountType": "SMD", "vendorCode": "3225" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm) [Legacy L/P]", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 6, "mountType": "SMD", "vendorCode": "5032" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.50 mm) [Legacy L/P]", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.50, "pins": 6, "mountType": "SMD", "vendorCode": "7050" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["LVDS", "LVPECL", "HCSL"],
+      "stabilityPpmOptions": [15, 20, 25, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 50,
+      "powerTyp": "35 ~ 60 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "6-pad differential: Pin1=INH, Pin2=NC, Pin3=GND, Pin4=OUT+, Pin5=OUT-, Pin6=VDD",
+      "keyFeatures": "Non-PLL ~50 fs typ differential SPXO (LVDS/LVPECL/HCSL) in 2016/2520/3225 (replaces legacy KC-L/P)",
+      "tags": ["quartz", "smd", "differential", "ultra-low-jitter", "high-freq", "105c", "telecom"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "PCIe Gen 4 / Gen 5 / Gen 6 Servers & Data Center Switches",
+          "100G / 400G Ethernet, FPGA SerDes & Optical Transceivers"
+        ],
+        "targetInterfaces": ["100 MHz PCIe HCSL", "125 / 156.25 MHz LVDS/LVPECL"],
+        "designWinDrivers": "Non-PLL low-power ~50 fs jitter in miniature 2016/2520/3225."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HDEK226", "HDEK326", "HPEK226", "HPEK326", "HCEK226", "HCEK326", "HCLK226", "HCLK326", "HDWH216", "HPWH216", "HDEK536", "HPEK536"],
+        "defaultPriority": ["ultra-low-jitter"],
+        "dropInCaveats": [
+          "Direct 6-pad drop-in via Mercury H_EK (98 fs, -40~+105°C across 2520–7050), HCLK (11 mA LPHCSL), and HDWH216/HPWH216 (2016, 156–312 MHz). Verify strict <80 fs or +125°C specs honestly."
+        ],
+        "mercuryAdvantageInternal": "Direct drop-in for legacy EOL KC-L/P sockets AND cost-competitive 98 fs alternative to KC-F in 2520/3225!",
+        "knownGapConditions": ["Strict <80 fs jitter budget (KC-F is ~50 fs vs H_EK 98 fs)", "+125°C differential ceiling"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/spxo/kc3225f.html",
+        "localPdf": "sources/kyocera_avx/kyocera_KC3225F_diff_xo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-kc-x",
+      "series": "KC3225X",
+      "aliases": ["KC2016X", "KC2520X", "Kyocera KC3225X", "Kyocera KC2520X"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Ultra-Low Phase Noise 30–40 fs Differential SPXO",
+      "status": "Active",
+      "frequency": "100 ~ 312.5 MHz (100, 125, 156.25, 312.5 MHz)",
+      "freqRangesMHz": [{ "min": 100, "max": 312.5 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.70 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.70, "pins": 6, "mountType": "SMD", "vendorCode": "2016" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.80 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.80, "pins": 6, "mountType": "SMD", "vendorCode": "2520" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 1.00 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 1.00, "pins": 6, "mountType": "SMD", "vendorCode": "3225" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["LVDS", "LVPECL"],
+      "stabilityPpmOptions": [15, 20, 25, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 35,
+      "powerTyp": "40 ~ 65 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "6-pad differential: Pin1=INH, Pin2=NC, Pin3=GND, Pin4=OUT+, Pin5=OUT-, Pin6=VDD",
+      "keyFeatures": "Industry-leading 30 fs (@ 312.5 MHz) / 40 fs (@ 156.25 MHz) non-PLL differential SPXO up to +125°C",
+      "tags": ["quartz", "smd", "differential", "ultra-low-jitter", "high-freq", "105c", "125c", "telecom"],
+      "applications": {
+        "verticals": ["telecom"],
+        "subApplications": [
+          "AI / GPU Servers & 400G / 800G / 1.6T Optical Modules (OSFP / QSFP-DD)",
+          "Coherent Optics & Flagship Data Center Core Switches"
+        ],
+        "targetInterfaces": ["156.25 / 312.5 MHz 800G/1.6T PAM4 SerDes"],
+        "designWinDrivers": "Extreme 30–40 fs non-PLL jitter with +125°C thermal headroom in 2016/2520/3225."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HDEK326", "HPEK326", "HDEK226", "HPEK226", "HDWH216", "HPWH216"],
+        "defaultPriority": ["ultra-low-jitter"],
+        "dropInCaveats": [
+          "JITTER & TEMP CHECK: KC-X delivers 30–40 fs typ up to +125°C; Mercury flagship H_EK delivers 98 fs typ (-157 dBc/Hz floor) up to +105°C. Meets 100G/400G Ethernet cleanly, but verify strict <50 fs 800G/1.6T optical margins."
+        ],
+        "mercuryAdvantageInternal": "Honest ultra-low jitter benchmark: pitch H_EK (98 fs, cost-effective) where link margin permits ~100 fs (100G/400G), and flag strict <50 fs 1.6T sockets honestly.",
+        "knownGapConditions": ["Ultra-extreme 30–40 fs jitter tier (Mercury H_EK is 98 fs typ)", "+125°C differential rating"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/spxo/kc3225x.html",
+        "localPdf": "sources/kyocera_avx/kyocera_KC3225X_ulj_xo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-kv-eol",
+      "series": "KV7050L",
+      "aliases": ["KV5032L", "KV3225L", "KV7050A", "Kyocera KV7050L", "Kyocera KV5032L", "Kyocera KV3225L"],
+      "technology": "Quartz",
+      "category": "VCXO",
+      "subCategory": "Legacy / EOL SMD VCXO (3225 / 5032 / 7050)",
+      "status": "EOL",
+      "frequency": "1 ~ 170 MHz",
+      "freqRangesMHz": [{ "min": 1, "max": 170 }],
+      "packages": [
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.70 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.70, "pins": 6, "mountType": "SMD", "vendorCode": "7050" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.30 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.30, "pins": 6, "mountType": "SMD", "vendorCode": "5032" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 1.00 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 1.00, "pins": 6, "mountType": "SMD", "vendorCode": "3225" }
+      ],
+      "voltages": ["3.3", "5.0"],
+      "outputs": ["CMOS", "LVPECL"],
+      "stabilityPpmOptions": [50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 600,
+      "powerTyp": "35 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±50 to ±100 ppm APR",
+      "aecQ": null,
+      "pinout": "6-pad SMD VCXO",
+      "keyFeatures": "DISCONTINUED (EOL ~late 2023) Kyocera VCXO line — prime drop-in replacement opportunity for Mercury!",
+      "tags": ["quartz", "smd", "vcxo", "eol", "pll", "telecom"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "Legacy Telecom PLL Clock Recovery & SONET/SDH",
+          "Broadcast Video Genlock & Base Station Redesigns Hit by Kyocera VCXO EOL"
+        ],
+        "targetInterfaces": ["Analog Vc PLL Loop (1–170 MHz)"],
+        "designWinDrivers": "Legacy installed base now requiring active drop-in EOL replacements."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["G576", "G536", "G326", "GTQN576", "GTQN536", "GTQN326", "GPQN576", "GPQN536", "GPQN326"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "PRIME EOL REPLACEMENT: Kyocera discontinued KV3225L/KV5032L/KV7050L! Mercury G326/G536/G576 (CMOS <=50 MHz), GTQN (CMOS <=250 MHz), and GPQN (LVPECL) are active, drop-in 6-pad replacements! (Verify 5.0V legacy rail — Mercury SMD VCXOs use 1.8/2.5/3.3V.)"
+        ],
+        "mercuryAdvantageInternal": "GOLDMINE EOL RESCUE: Kyocera exited standard SMD VCXOs—Mercury offers active long-lifecycle 6-pad drop-in replacements (G/GTQN/GPQN/G_JFN) with fast Taiwan delivery!",
+        "knownGapConditions": ["5.0V legacy supply rail on SMD VCXO"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://global.kyocera.com/prdct/electro/support/discontinued/crystal.html",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-kt1612a",
+      "series": "KT1612A",
+      "aliases": ["Kyocera KT1612A"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "Ultra-Miniature 1612 Clipped Sine TCXO / VCTCXO",
+      "status": "Active",
+      "frequency": "19.2 ~ 76.8 MHz",
+      "freqRangesMHz": [{ "min": 19.2, "max": 76.8 }],
+      "packages": [
+        { "dimCode": "1612", "dimensions": "1.65 x 1.25 (H: 0.60 mm)", "lengthMm": 1.65, "widthMm": 1.25, "heightMm": 0.60, "pins": 4, "mountType": "SMD", "vendorCode": "1612" }
+      ],
+      "voltages": ["1.2", "1.8", "2.8", "3.0", "3.3"],
+      "outputs": ["Clipped Sine Wave"],
+      "stabilityPpmOptions": [0.5, 1.0, 1.5, 2.0],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": null,
+      "powerTyp": "1.5 mA max",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±8 to ±15 ppm",
+      "aecQ": "AEC-Q200",
+      "pinout": "4-pad 1.6×1.2 mm TCXO",
+      "keyFeatures": "Ultra-thin 0.55–0.60 mm 1612 TCXO with 1.1–3.3V options, -164 dBc/Hz phase noise & AEC-Q200",
+      "tags": ["quartz", "smd", "tcxo", "miniature", "gnss", "low-power", "automotive"],
+      "applications": {
+        "verticals": ["consumer", "automotive", "telecom"],
+        "subApplications": [
+          "Smartphones, Multi-Band GNSS & 5G RF Front-Ends",
+          "Wearables & Compact Automotive Telematics"
+        ],
+        "targetInterfaces": ["GNSS / 5G RF IC (26/38.4/52 MHz)"],
+        "designWinDrivers": "Ultra-thin 1612 footprint + 1.1V low-voltage + AEC-Q200."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["(V)M21S"],
+        "defaultPriority": ["miniature", "low-power"],
+        "dropInCaveats": [
+          "FOOTPRINT SPEC-GAP: Mercury's smallest MHz TCXO is (V)M21S (2016, 2.05×1.65 mm, 1.8–3.3V, -40~+85°C). Requires PCB update from 1612 to 2016."
+        ],
+        "mercuryAdvantageInternal": "Honest 1612 TCXO gap; propose (V)M21S (2016) on next-gen PCBs.",
+        "knownGapConditions": ["1612 MHz TCXO footprint", "+105°C AEC-Q200 TCXO"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/tcxo/kt1612a.html",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-kt2016k",
+      "series": "KT2016K",
+      "aliases": ["Kyocera KT2016K"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "2016 GNSS & Automotive Clipped Sine TCXO",
+      "status": "Active",
+      "frequency": "19.2 ~ 60 MHz",
+      "freqRangesMHz": [{ "min": 19.2, "max": 60 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.80 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "2016" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["Clipped Sine Wave", "CMOS"],
+      "stabilityPpmOptions": [0.5, 1.0, 1.5, 2.0],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": null,
+      "powerTyp": "0.8 ~ 2.0 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±8 to ±15 ppm",
+      "aecQ": "AEC-Q200 (-40~+105°C option)",
+      "pinout": "4-pad 2.0×1.6 mm TCXO/VCTCXO",
+      "keyFeatures": "High-volume 2016 GNSS/V2X TCXO (-139 dBc/Hz @ 1 kHz, ±0.5–2.0 ppm, AEC-Q200)",
+      "tags": ["quartz", "smd", "tcxo", "vctcxo", "gnss", "low-power", "automotive", "telecom"],
+      "applications": {
+        "verticals": ["automotive", "telecom", "consumer", "industrial"],
+        "subApplications": [
+          "GNSS / GPS Modules & Cellular IoT (LTE-M / NB-IoT / 5G RedCap)",
+          "Automotive V2X, Navigation & ADAS Telematics"
+        ],
+        "targetInterfaces": ["GNSS / Cellular RF IC (19.2/26/38.4/52 MHz)"],
+        "designWinDrivers": "Low phase noise (-139 dBc/Hz @ 1 kHz) + AEC-Q200 in 2016."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["(V)M21S", "M211T"],
+        "defaultPriority": ["low-power"],
+        "dropInCaveats": [
+          "For -40~+85°C (<=52 MHz): direct 2016 drop-in to Mercury (V)M21S (lower 0.70 mm height vs 0.80 mm!). Flag +105°C AEC-Q200 option honestly."
+        ],
+        "mercuryAdvantageInternal": "Direct lower-profile drop-in (0.70 mm vs 0.80 mm) via Mercury (V)M21S for -40~+85°C GNSS/IoT.",
+        "knownGapConditions": ["+105°C AEC-Q200 TCXO option"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/tcxo/kt2016k.html",
+        "localPdf": "sources/kyocera_avx/kyocera_KT2016K_tcxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-kt2520k",
+      "series": "KT2520K",
+      "aliases": ["KT2520F", "KT2520P", "Kyocera KT2520K"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "2520 Ultra-Low-Power & Auto TCXO / VCTCXO",
+      "status": "Active",
+      "frequency": "10 ~ 60 MHz",
+      "freqRangesMHz": [{ "min": 10, "max": 60 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.80 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "2520" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["Clipped Sine Wave"],
+      "stabilityPpmOptions": [0.5, 1.0, 1.5, 2.0],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": null,
+      "powerTyp": "0.8 mA typ @ 26 MHz",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±8 to ±15 ppm",
+      "aecQ": "AEC-Q200 (AEC-Q100 IC opt)",
+      "pinout": "4-pad 2.5×2.0 mm TCXO/VCTCXO",
+      "keyFeatures": "2.5×2.0×0.80 mm 800 µA ultra-low-current TCXO (10–60 MHz, ±0.5–2.0 ppm, AEC-Q200)",
+      "tags": ["quartz", "smd", "tcxo", "vctcxo", "gnss", "low-power", "automotive", "industrial"],
+      "applications": {
+        "verticals": ["automotive", "industrial", "telecom", "consumer"],
+        "subApplications": [
+          "GNSS, Industrial LoRa / Sub-GHz & Cellular IoT Modules",
+          "Automotive Telematics / eCall & Navigation"
+        ],
+        "targetInterfaces": ["10 / 19.2 / 26 / 38.4 MHz RF Reference"],
+        "designWinDrivers": "10 MHz lower reach + 800 µA current + AEC-Q200."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["(V)M22S", "M221T"],
+        "defaultPriority": ["low-power"],
+        "dropInCaveats": [
+          "100% height & footprint drop-in for -40~+85°C (10–52 MHz): Mercury (V)M22S (2.5×2.0×0.80 mm, 1.8–3.3V, Clipped Sine). Flag +105°C AEC-Q option honestly."
+        ],
+        "mercuryAdvantageInternal": "Exact 2520 drop-in via Mercury (V)M22S across 10–52 MHz.",
+        "knownGapConditions": ["+105°C AEC-Q200 TCXO option"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/tcxo/kt2520k.html",
+        "localPdf": "sources/kyocera_avx/kyocera_KT2520K_tcxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-kt3225",
+      "series": "KT3225K",
+      "aliases": ["KT3225T", "Kyocera KT3225K", "Kyocera KT3225T"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "3225 MHz TCXO (KT3225K) & 32.768 kHz D-TCXO (KT3225T)",
+      "status": "Active",
+      "frequency": "10 ~ 52 MHz (KT3225K) & 32.768 kHz (KT3225T)",
+      "freqRangesMHz": [{ "min": 10, "max": 52 }, { "min": 0.032768, "max": 0.032768 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 1.00 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 1.00, "pins": 4, "mountType": "SMD", "vendorCode": "3225" }
+      ],
+      "voltages": ["1.8", "2.5", "3.0", "3.3"],
+      "outputs": ["Clipped Sine Wave", "CMOS"],
+      "stabilityPpmOptions": [0.5, 1.0, 2.0, 3.8, 5.0],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": null,
+      "powerTyp": "1.5 ~ 2.0 mA (MHz) / µA (KT3225T 32.768 kHz)",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "Optional Vc",
+      "aecQ": null,
+      "pinout": "4-pad 3225 TCXO / D-TCXO",
+      "keyFeatures": "3225 MHz TCXO (KT3225K) & 32.768 kHz ±3.8/±5.0 ppm Smart-Meter D-TCXO (KT3225T)",
+      "tags": ["quartz", "smd", "tcxo", "32.768khz", "rtc", "low-power", "industrial", "medical"],
+      "applications": {
+        "verticals": ["industrial", "medical", "telecom"],
+        "subApplications": [
+          "Smart Electric / Gas / Water Utility Meter Precision RTCs (KT3225T 32.768 kHz)",
+          "Industrial Wireless Modules & RF Telemetry (KT3225K)"
+        ],
+        "targetInterfaces": ["32.768 kHz Precision RTC", "10–52 MHz RF Reference"],
+        "designWinDrivers": "Dedicated ±3.8/±5.0 ppm 32.768 kHz smart-meter D-TCXO in 3225."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["MER32T", "ME32T", "(V)M32S", "(V)M32T"],
+        "defaultPriority": ["low-power"],
+        "dropInCaveats": [
+          "HERO CROSS on KT3225T (32.768 kHz): Mercury MER32T (3.2×2.5×0.90 mm, 0.8 µA typ, ±5.0 ppm, wide 1.8–5.0V!) or ME32T (4-pad 3225) match directly! For KT3225K (MHz) -> Mercury (V)M32S / (V)M32T."
+        ],
+        "mercuryAdvantageInternal": "STANDOUT SMART-METER CROSS: Mercury MER32T (0.8 µA, 1.8–5.0V, ±5 ppm) & ME32T (4-pad) go head-to-head with Kyocera KT3225T!",
+        "knownGapConditions": ["±3.8 ppm tighter bin on KT3225T (Mercury ME32T/MER32T standard is ±5.0 ppm)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/tcxo/",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "kyocera-kt5032f-kt7050",
+      "series": "KT5032F",
+      "aliases": ["KT7050", "KT7050A", "KT7050B", "Kyocera KT5032F", "Kyocera KT7050"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "Stratum-3 Precision TCXO / VCTCXO (5032 / 7050)",
+      "status": "Active",
+      "frequency": "10 ~ 44.8 MHz",
+      "freqRangesMHz": [{ "min": 10, "max": 44.8 }],
+      "packages": [
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.70 mm) 10-pad", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.70, "pins": 10, "mountType": "SMD", "vendorCode": "5032" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.70 mm) 4/10-pad", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.70, "pins": 10, "mountType": "SMD", "vendorCode": "7050" }
+      ],
+      "voltages": ["3.0", "3.3", "5.0"],
+      "outputs": ["Clipped Sine Wave", "CMOS"],
+      "stabilityPpmOptions": [0.1, 0.28, 0.5],
+      "stabilityPpbOptions": [100, 280],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": null,
+      "powerTyp": "6 ~ 10 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±5 to ±12 ppm",
+      "aecQ": null,
+      "pinout": "10-pad 5032 (KT5032F) or 10/4-pad 7050 (KT7050A/B) Stratum-3 TCXO",
+      "keyFeatures": "±100 ppb / ±280 ppb Stratum-3 precision TCXO up to +105°C for 5G small cells & IEEE 1588 PTP",
+      "tags": ["quartz", "smd", "tcxo", "vctcxo", "ultra-high-stability", "holdover", "ptp", "telecom", "smart-grid"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "5G Small Cells, SyncE / IEEE 1588 PTP & Stratum-3 Holdover",
+          "Base Stations & Precision Test Instrumentation"
+        ],
+        "targetInterfaces": ["10 / 12.8 / 20 / 25.6 MHz Stratum-3 Timing"],
+        "designWinDrivers": "±100 ppb / ±280 ppb stability up to +105°C."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["OC51T", "OC51S", "(V)M53S", "(V)M572S"],
+        "defaultPriority": ["holdover", "miniature"],
+        "dropInCaveats": [
+          "SPEC-GAP WARNING: KT5032F/KT7050 deliver ±100–280 ppb Stratum-3 stability up to +105°C. Mercury standard (V)M53S/(V)M572S are ±1.0 ppm (-40~+85°C); upgrade to Mercury OC51T/OC51S Mini SMD OCXO (±20 ppb, 9.7×7.5 mm, 0.4W) or request custom factory TCXO."
+        ],
+        "mercuryAdvantageInternal": "Honest Stratum-3 TCXO gap; pitch Mercury OC51T/OC51S (±20 ppb mini OCXO) where 9.7×7.5 mm fits.",
+        "knownGapConditions": ["±100–280 ppb Stratum-3 stability in 5032/7050 TCXO", "+105°C Stratum-3 TCXO"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://ele.kyocera.com/en/products/el/crystal/tcxo/kt5032f.html",
+        "localPdf": "sources/kyocera_avx/kyocera_KT5032F_stratum3_tcxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    }
+  ]
+}

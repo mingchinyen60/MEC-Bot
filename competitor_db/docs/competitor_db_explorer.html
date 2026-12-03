@@ -52,6 +52,9 @@
     .b-sitime { background: #ede9fe; color: #5b21b6; }
     .b-txc { background: #e0f2fe; color: #0c4a6e; }
     .b-ndk { background: #dcfce7; color: #166534; }
+    .b-abracon { background: #ffedd5; color: #9a3412; }
+    .b-taitien { background: #cffafe; color: #155e75; }
+    .b-kyocera_avx { background: #fce7f3; color: #9d174d; }
     .b-mems { background: #fae8ff; color: #86198f; }
     .b-quartz { background: #f1f5f9; color: #334155; }
     .b-vert { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
@@ -86,7 +89,7 @@
   <div class="hdr-inner">
     <div>
       <h1>Mercury Crystal — Competitor Cross-Reference Database &amp; Architecture Explorer</h1>
-      <p>SiTime (MEMS) · TXC Corporation (Quartz) · NDK (Quartz) · Crystals, XOs, VCXOs, TCXOs &amp; Application Intelligence</p>
+      <p>SiTime (MEMS) · TXC · NDK · Abracon · Taitien · Kyocera AVX · Crystals, XOs, VCXOs, TCXOs &amp; Application Intelligence</p>
     </div>
     <div class="nav-btns">
       <button class="nav-btn active" id="tabCatalogBtn" onclick="switchTab('catalog')">1. Competitor DB &amp; Applications</button>
@@ -111,10 +114,13 @@
         <div class="fld">
           <label>Competitor Vendor</label>
           <select id="fVendor" onchange="renderCatalog()">
-            <option value="">All Vendors</option>
+            <option value="">All Vendors (6)</option>
             <option value="sitime">SiTime (MEMS)</option>
             <option value="txc">TXC Corporation</option>
             <option value="ndk">NDK (Japan)</option>
+            <option value="abracon">Abracon (USA)</option>
+            <option value="taitien">Taitien Electronics (Taiwan)</option>
+            <option value="kyocera_avx">Kyocera AVX (Japan/USA)</option>
           </select>
         </div>
         <div class="fld">
@@ -160,7 +166,7 @@
   <div class="pane" id="simPane">
     <div class="card">
       <h2 style="margin:0 0 6px;font-size:18px;">Live Competitor MPN Decoder &amp; Hybrid Cross-Reference Simulator</h2>
-      <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">Paste any SiTime, TXC, or NDK series or full orderable MPN to inspect exact code decoding, application fit, side-by-side spec comparison, honest compatibility grading, and generated Mercury Crystal official orderable MPNs.</p>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">Paste any SiTime, TXC, NDK, Abracon, Taitien, or Kyocera AVX series or full orderable MPN to inspect exact code decoding, application fit, side-by-side spec comparison, honest compatibility grading, and generated Mercury Crystal official orderable MPNs.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <input id="simInput" style="flex:1;min-width:260px;padding:10px 14px;border:2px solid #cbd5e1;border-radius:10px;font-size:14.5px;font-family:var(--mono);" value="SiT9501AI-2B3-33N156.250000" />
         <button class="btn" onclick="runSim()">Decode &amp; Cross-Reference →</button>
@@ -168,14 +174,19 @@
       <div class="chip-row">
         <button class="chip" onclick="setSim('SiT8008BI-73-33E-48.000000')">SiTime SiT8008 (2016 XO)</button>
         <button class="chip" onclick="setSim('SiT9501AI-2B3-33N156.250000')">SiTime SiT9501 (3225 LVDS)</button>
-        <button class="chip" onclick="setSim('SiT8924BA-23-33E-25.000000')">SiTime SiT8924 (AEC-Q +125°C)</button>
         <button class="chip" onclick="setSim('SiT5356AI-FQ-33E0-10.000000')">SiTime SiT5356 (Stratum-3 Gap)</button>
         <button class="chip" onclick="setSim('7C-48.000MBE-T')">TXC 7C-48.000MBE-T (5032 XO)</button>
         <button class="chip" onclick="setSim('7M-24.000MAAJ-T')">TXC 7M-24.000MAAJ-T (3225 Xtal)</button>
-        <button class="chip" onclick="setSim('7L-26.000MB-T')">TXC 7L (2520 TCXO)</button>
         <button class="chip" onclick="setSim('NX3225GA-25.000M-STD-CRG-2')">NDK NX3225GA (3225 Xtal)</button>
         <button class="chip" onclick="setSim('NP3225SB-156.250M 3.3V -40 to +105C')">NDK NP3225SB (100fs LVDS)</button>
-        <button class="chip" onclick="setSim('NT1612AA-26.000M')">NDK NT1612AA (1612 TCXO Gap)</button>
+        <button class="chip" onclick="setSim('AX3DBF1-156.2500T')">Abracon AX3 (ClearClock LVDS)</button>
+        <button class="chip" onclick="setSim('ASD6-24.000MHZ-LC-T')">Abracon ASD6 (1.0V 2520 XO)</button>
+        <button class="chip" onclick="setSim('AST3TQ53-T-24.576MHz-5-C')">Abracon AST3TQ53 (Stratum-3 Gap)</button>
+        <button class="chip" onclick="setSim('XYCDDLNANF-40.000000')">Taitien XY (2520 Xtal)</button>
+        <button class="chip" onclick="setSim('OAETGLVANF-156.250000')">Taitien OA-U (3225 LVDS)</button>
+        <button class="chip" onclick="setSim('CX3225GB24000D0PESZZ')">Kyocera CX3225GB (3225 Xtal)</button>
+        <button class="chip" onclick="setSim('MC2520Z25.0000C1ZXSH')">Kyocera MC2520Z (AEC-Q +125°C)</button>
+        <button class="chip" onclick="setSim('KV7050L25.0000C3G000')">Kyocera KV7050L (EOL VCXO Rescue)</button>
       </div>
     </div>
     <div id="simOutput"></div>
@@ -189,7 +200,7 @@
       <div class="flow-steps">
         <div class="flow-step"><h4>1. Modular Vendor Data</h4><p><code>vendors/*.json</code> stores verified specs, packages, <strong>applications served</strong>, curated Mercury links &amp; gap rules (1 file = 1 vendor).</p></div>
         <div class="flow-step"><h4>2. Schema &amp; Catalog Build</h4><p><code>build_competitor_db.ps1</code> validates JSON fields, verifies every Mercury series exists in <code>mercury_catalog.js</code>, checks local PDFs, compiles UMD bundle.</p></div>
-        <div class="flow-step"><h4>3. Deterministic MPN Decoder</h4><p><code>mercury_competitor_cross.js</code> decodes SiTime, TXC, NDK (&amp; pluggable vendor plugins) into structured freq, package, VDD, temp, stability &amp; CL slots.</p></div>
+        <div class="flow-step"><h4>3. Deterministic MPN Decoder</h4><p><code>mercury_competitor_cross.js</code> decodes SiTime, TXC, NDK, Abracon, Taitien &amp; Kyocera AVX (&amp; future plugins) into structured freq, package, VDD, temp, stability &amp; CL slots.</p></div>
         <div class="flow-step"><h4>4. Hybrid Parametric Scoring</h4><p><code>mercury_fae_engine.js</code> merges decoded slots + user overrides, ranks all 286 Mercury series, and constructs exact verified orderable Mercury MPNs.</p></div>
         <div class="flow-step"><h4>5. Honest Grading &amp; Dual-Safe UI</h4><p>Grades <strong>Drop-In / Near-Cross / Spec-Gap</strong>, renders side-by-side spec diff &amp; applications, hides internal battlecards &amp; local PDFs in Public Mode.</p></div>
       </div>
@@ -207,8 +218,9 @@
         <thead><tr><th>Gap Category</th><th>Competitor Example</th><th>Mercury Standard Catalog Reality</th><th>Chatbot Guidance</th></tr></thead>
         <tbody>
           <tr><td><strong>CSP / SOT23-5 Packages</strong></td><td>SiT1532, SiT1552, SiT2018</td><td>Ceramic SMD only (min 2012 32kHz D-TCXO, 2520 AEC-Q XO)</td><td>Flag layout gap; suggest <code>ME21T</code>/<code>MER32T</code>/<code>HY22</code> for next PCB spin.</td></tr>
-          <tr><td><strong>1612 MHz TCXO</strong></td><td>NDK NT1612AA</td><td>Smallest MHz TCXO is 2016 (<code>(V)M21S</code>)</td><td>Flag 1612 gap; recommend 2016 <code>(V)M21S</code> with pad update notice.</td></tr>
-          <tr><td><strong>Stratum-3 ±100–280 ppb TCXO</strong></td><td>SiT5356, TXC 7P / 7N</td><td>Standard TCXO ±1.0 ppm; Mini SMD OCXO <code>OC51</code> is ±20 ppb (9.7×7.5 mm)</td><td>Flag Stratum-3 gap; suggest <code>OC51T/S</code> upgrade or custom factory TCXO RFQ.</td></tr>
+          <tr><td><strong>1612 MHz TCXO / Active XO</strong></td><td>NDK NT1612AA, Kyocera KT1612A / KC1612A, Abracon ASCO, Taitien O3</td><td>Smallest MHz TCXO is 2016 (<code>(V)M21S</code>); smallest active XO is 2016 (<code>H21</code>)</td><td>Flag 1612 gap; recommend 2016 equivalent with pad update notice.</td></tr>
+          <tr><td><strong>1210 MHz / 1610 kHz Xtal</strong></td><td>Kyocera CX1210DB / DT1610SB, Abracon ABS05</td><td>Smallest MHz Xtal is 1612 (<code>X11</code>); smallest 32kHz Xtal is 2012 (<code>X2012</code>)</td><td>Flag ultra-miniature crystal gap; surface <code>X11</code> / <code>X2012</code>.</td></tr>
+          <tr><td><strong>Stratum-3 ±50–280 ppb TCXO</strong></td><td>SiT5356, TXC 7P/7N, Abracon AST3TQ, Taitien TW/TL, Kyocera KT5032F</td><td>Standard TCXO ±1.0 ppm; Mini SMD OCXO <code>OC51</code> is ±20 ppb (9.7×7.5 mm)</td><td>Flag Stratum-3 gap; suggest <code>OC51T/S</code> upgrade or custom factory TCXO RFQ.</td></tr>
           <tr><td><strong>Grade 0 (+150°C) Auto</strong></td><td>SiT8924 (G/H), NDK NX3225GD</td><td>Max +125°C Grade 1 (<code>HY</code> series &amp; Crystal Temp Code <code>L</code>)</td><td>Flag Grade 0 gap; surface +125°C options + Factory Qualification RFQ.</td></tr>
           <tr><td><strong>+125°C Diff / +105°C TCXO</strong></td><td>SiT9396, NDK NT2016SE</td><td>Diff <code>H_EK</code> max +105°C; TCXO <code>(V)M</code> catalog max +85°C</td><td>Flag temp gap honestly; recommend cabin-grade or factory customization.</td></tr>
         </tbody>
@@ -254,7 +266,7 @@ function renderKPIs() {
   const byCat = {};
   DB.series.forEach(x => { byCat[x.category] = (byCat[x.category] || 0) + 1; });
   document.getElementById('kpiGrid').innerHTML = `
-    <div class="kpi"><span>Competitor Vendors</span><strong>${s.vendorCount || DB.vendors.length}</strong><small>SiTime · TXC · NDK (extensible)</small></div>
+    <div class="kpi"><span>Competitor Vendors</span><strong>${s.vendorCount || DB.vendors.length}</strong><small>SiTime · TXC · NDK · Abracon · Taitien · Kyocera AVX</small></div>
     <div class="kpi"><span>Competitor Series Indexed</span><strong>${s.seriesCount || DB.series.length}</strong><small>Xtal: ${byCat['Quartz Crystal']||0} · XO: ${byCat['Clock Oscillator']||0} · VCXO: ${byCat['VCXO']||0} · TCXO: ${byCat['TCXO/VCTCXO']||0}</small></div>
     <div class="kpi"><span>Linked Local Audit PDFs</span><strong>${s.verifiedLocalPdfs || 0}</strong><small>Verified %PDF- in sources/ (local-only)</small></div>
     <div class="kpi"><span>Mercury Target Catalog</span><strong>${Engine.CATALOG.length}</strong><small>100% validated preferredMercurySeries</small></div>
@@ -298,7 +310,9 @@ function renderCatalog() {
   document.getElementById('filterSummary').textContent = `Showing ${list.length} of ${DB.series.length} competitor product series`;
 
   document.getElementById('seriesGrid').innerHTML = list.map(item => {
-    const vCls = item.vendorId === 'sitime' ? 'b-sitime' : (item.vendorId === 'txc' ? 'b-txc' : 'b-ndk');
+    const vClsMap = { sitime: 'b-sitime', txc: 'b-txc', ndk: 'b-ndk', abracon: 'b-abracon', taitien: 'b-taitien', kyocera_avx: 'b-kyocera_avx' };
+    const vCls = vClsMap[item.vendorId] || 'b-quartz';
+    const simPrefix = item.vendorId === 'txc' ? 'TXC ' : (item.vendorId === 'taitien' ? 'Taitien ' : '');
     const pkgs = asArr(item.packages).map(p => p.dimCode).join(', ');
     const verts = asArr(item.applications && item.applications.verticals);
     const subApps = asArr(item.applications && item.applications.subApplications);
@@ -316,7 +330,7 @@ function renderCatalog() {
           ${item.aecQ ? `<span class="badge" style="background:#fef3c7;color:#92400e;">AEC-Q</span>` : ''}
           <div class="s-title" style="margin-top:4px;">${esc(item.series)} <span style="font-size:12px;font-weight:600;color:var(--muted);">— ${esc(item.subCategory)}</span></div>
         </div>
-        <button class="btn btn-sm" onclick="testInSim('${esc(item.vendorId === 'txc' ? 'TXC ' + item.series : item.series)}')">Cross →</button>
+        <button class="btn btn-sm" onclick="testInSim('${esc(simPrefix + item.series)}')">Cross →</button>
       </div>
       <div class="meta-row">
         <div class="meta-box"><span>Frequency</span><strong>${esc(item.frequency)}</strong></div>
@@ -361,7 +375,7 @@ function runSim() {
   const cx = res.competitorCross;
   const out = document.getElementById('simOutput');
   if (!cx) {
-    out.innerHTML = `<div class="card">No competitor part detected in <code>${esc(q)}</code>. Try a SiTime (<code>SiT8008...</code>), TXC (<code>7C-48.000MBE-T</code>, <code>TXC 7M</code>), or NDK (<code>NX3225GA-25.000M</code>) part number.</div>`;
+    out.innerHTML = `<div class="card">No competitor part detected in <code>${esc(q)}</code>. Try SiTime (<code>SiT8008...</code>), TXC (<code>7C-48.000MBE-T</code>), NDK (<code>NX3225GA-25.000M</code>), Abracon (<code>AX3DBF1-156.2500T</code>), Taitien (<code>XYCDDLNANF-40.000000</code>), or Kyocera AVX (<code>KC3225X156.250L3KK00</code>).</div>`;
     return;
   }
   const top = res.recommendations && res.recommendations[0];

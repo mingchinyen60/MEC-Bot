@@ -125,9 +125,12 @@ This automatically:
 
 ## Recommended Next Vendors Roadmap
 
+*(Completed: **SiTime**, **TXC**, **NDK**, **Abracon**, **Taitien**, **Kyocera AVX** — 6 vendors, 109 series.)*
+
 | Priority | Competitor | High-Value Series to Add Next |
 | :---: | :--- | :--- |
 | **P1** | **Epson (Seiko Epson)** | `FA-128`, `FA-20H`, `FA-238`/`FA-238A`, `FC-135`/`FC-12M`, `SG-210STF`, `SG-8018`, `SG-8101`, `SG-310SCF`, `TG-5035`, `TG2016SBN` |
-| **P1** | **Abracon** | `ABM8`/`ABM8G`/`ABM8W`, `ABM11`, `ABM12`, `ABS07`, `ASE`/`ASV`/`ASD`/`ASFL1`, `ASADV`/`AX3`/`AX5`/`AX7`, `ASTX`/`AST3TQ` |
-| **P2** | **Kyocera AVX** | `CX1612`, `CX2016`, `CX2520`, `CX3225`, `ST3215SB`, `KC2016K`, `KC2520K`, `KC3225K`, `KC5032K`, `KT2016K`, `KT2520K` |
-| **P2** | **Taitien** | `OX`/`OY`/`OZ`/`OW` CMOS XOs, `OA-U` (50 fs Diff XO), `TT`/`TY` TCXOs, `VT`/`VY` VCXOs, `NI`/`NJ` OCXOs |
+| **P1** | **ECS Inc. International** | `ECS-1612MV`, `ECS-2016MV`, `ECS-2520MV`, `ECS-3225MV`, `ECS-2520S33`, `ECS-327MV`, `ECS-TXO-2016/2520/3225` |
+| **P2** | **IQD Frequency Products** | `IQXC-24/25/42`, `IQXO-540/542/690`, `IQXV` VCXOs, `IQXT-200/300` TCXOs, `IQOV` OCXOs |
+| **P2** | **Jauch Quartz** | `JXS21/22/32/53` Crystals, `JO22/32/53/75` Oscillators, `JT21/22/32/53` TCXOs |
+| **P3** | **Murata / KDS (Daishinku)** | KDS `DSX1612/211G/321G`, `DSO211/221/321`, `DSB211/221/321` TCXOs; Murata `XRCGB`/`XRCHA` resonators |

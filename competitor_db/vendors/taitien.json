@@ -1,0 +1,952 @@
+{
+  "schemaVersion": "1.0.0",
+  "vendor": {
+    "id": "taitien",
+    "name": "Taitien",
+    "fullName": "Taitien Electronics Co., Ltd.",
+    "aliases": ["Taitien", "Taitien Electronics", "泰藝", "泰藝電子", "泰艺"],
+    "technology": "Quartz",
+    "website": "https://www.taitien.com",
+    "headquarters": "Taipei / Taoyuan, Taiwan",
+    "positioning": "Direct Taiwan peer benchmark known for 50 fs ultra-low jitter differential XOs (-U), 2.1 GHz FASTXO/FASTVCXO (-M), Stratum-3 TCXOs (TP/TW/TL/TT), OCXOs, and AEC-Q200/Q100 automotive timing.",
+    "generalCrossNotes": [
+      "Reverse-Alphabetical Package Convention: Taitien encodes package size in the 2nd character — 3=1612, Z=2016, Y=2520, X=3225, V/W=5032, T=7050 (Diff: B=2520, A=3225, W=5032, T/D=7050).",
+      "Taiwan Quartz-to-Quartz Direct Drop-In: Mercury and Taitien share identical ceramic SMD footprints and Taiwan manufacturing heritage; Mercury differentiates with Next-Day H_JFN/G_JFN (150 fs, 2.1 GHz), competitive Tier-1 volume pricing, and agile customization.",
+      "Honest Gap Checks: Taitien -U series reaches 50 fs typ (vs Mercury H_EK 98 fs) and TW/TL/TT cover ±50–280 ppb Stratum-3 TCXOs (where Mercury suggests OC51 ±20 ppb mini OCXO or custom factory review)."
+    ],
+    "decoderType": "taitien"
+  },
+  "series": [
+    {
+      "id": "taitien-x3",
+      "series": "X3",
+      "aliases": ["X3 Type", "Taitien X3"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Ultra-Miniature 1612 MHz Crystal",
+      "status": "Active",
+      "frequency": "24 ~ 54 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 24, "max": 54 }],
+      "packages": [
+        { "dimCode": "1612", "dimensions": "1.65 x 1.25 (H: 0.30 mm)", "lengthMm": 1.65, "widthMm": 1.25, "heightMm": 0.30, "pins": 4, "mountType": "SMD", "vendorCode": "X3" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [5, 10, 15, 20, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [6, 7, 8, 9, 10, 12, 16, 18, 20],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad 1.6×1.2 mm SMD (Pads 1&3=Xtal, 2&4=GND)",
+      "keyFeatures": "Ultra-thin 1.65×1.25×0.30 mm ceramic SMD crystal with ±5/±10 ppm wireless tolerance",
+      "tags": ["quartz", "smd", "passive", "miniature", "low-cost", "wearable", "medical"],
+      "applications": {
+        "verticals": ["consumer", "medical", "industrial"],
+        "subApplications": [
+          "BLE / Wi-Fi / Zigbee RF SoCs & Smartwatches",
+          "Medical Wearables & Ultra-Thin IoT Modules"
+        ],
+        "targetInterfaces": ["Wireless RF SoC (24/32/38.4/40 MHz)"],
+        "designWinDrivers": "0.30 mm ultra-low height and tight ±5/±10 ppm wireless tolerance."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X11"],
+        "defaultPriority": ["low-cost", "miniature"],
+        "dropInCaveats": [
+          "Direct 1612 drop-in to Mercury X11 (24–96 MHz, H: 0.40 mm max vs 0.30 mm on X3; confirm custom CL < 8 pF if 6/7 pF)."
+        ],
+        "mercuryAdvantageInternal": "Direct 1612 drop-in via Mercury X11 with wider 24–96 MHz coverage.",
+        "knownGapConditions": ["CL < 8 pF (confirm custom CL)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_crystals.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-xz",
+      "series": "XZ",
+      "aliases": ["XZ Type", "Taitien XZ"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Miniature 2016 Automotive & IoT MHz Crystal",
+      "status": "Active",
+      "frequency": "16 ~ 100 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 16, "max": 100 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.05 x 1.65 (H: 0.45 mm)", "lengthMm": 2.05, "widthMm": 1.65, "heightMm": 0.45, "pins": 4, "mountType": "SMD", "vendorCode": "XZ" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [10, 15, 20, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [6, 7, 8, 9, 10, 12, 16, 18, 20],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 (-40~+125°C, PPAP available)",
+      "pinout": "4-pad 2.0×1.6 mm SMD",
+      "keyFeatures": "2.05×1.65×0.45 mm AEC-Q200 automotive & IoT crystal up to 100 MHz",
+      "tags": ["quartz", "smd", "passive", "miniature", "low-cost", "automotive", "aec-q", "125c"],
+      "applications": {
+        "verticals": ["automotive", "consumer", "industrial"],
+        "subApplications": [
+          "Automotive ECUs, Infotainment & Digital Key Modules",
+          "BLE / Wi-Fi IoT Modules & USB/MCU Reference Clocks"
+        ],
+        "targetInterfaces": ["MCU HSE Clock (16/24/26/40 MHz)", "Automotive CAN/LIN"],
+        "designWinDrivers": "2016 AEC-Q200 +125°C capability with wide frequency coverage."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X21"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Direct 2016 drop-in to Mercury X21 (16–64 MHz Fund, Temp Code L up to +125°C). If freq > 64 MHz, confirm custom X21 or X11."
+        ],
+        "mercuryAdvantageInternal": "Direct Taiwan-to-Taiwan drop-in via Mercury X21 (Temp Code L, IATF 16949).",
+        "knownGapConditions": ["freqMHz > 64 in 2016 footprint"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_crystals.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-xy",
+      "series": "XY",
+      "aliases": ["XY Type", "Taitien XY"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "2520 Automotive & Industrial MHz Crystal",
+      "status": "Active",
+      "frequency": "12 ~ 54 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 12, "max": 54 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.55 x 2.05 (H: 0.50 mm)", "lengthMm": 2.55, "widthMm": 2.05, "heightMm": 0.50, "pins": 4, "mountType": "SMD", "vendorCode": "XY" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [5, 10, 15, 20, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [6, 7, 8, 9, 10, 12, 16, 18, 20],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 (-40~+125°C)",
+      "pinout": "4-pad 2.5×2.0 mm SMD",
+      "keyFeatures": "High-volume 2.5×2.0 mm AEC-Q200 automotive & wireless SMD crystal",
+      "tags": ["quartz", "smd", "passive", "low-cost", "automotive", "aec-q", "industrial", "125c"],
+      "applications": {
+        "verticals": ["automotive", "industrial", "consumer", "telecom"],
+        "subApplications": [
+          "C-V2X, Automotive CAN/LIN & 100BASE-T1 Ethernet PHYs",
+          "Wi-Fi / BLE Wireless Modules & Industrial MCUs"
+        ],
+        "targetInterfaces": ["MCU HSE (12/16/24 MHz)", "25 MHz Ethernet PHY"],
+        "designWinDrivers": "Mainstream 2520 AEC-Q200 low-ESR footprint."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X22"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Direct 2520 drop-in to Mercury X22 (12–80 MHz Fund, H: 0.60 mm, Temp Code L up to +125°C)."
+        ],
+        "mercuryAdvantageInternal": "100% pin-for-pin drop-in via Mercury X22 with wider fundamental range (up to 80 MHz).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_crystals.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-xx",
+      "series": "XX",
+      "aliases": ["XX Type", "Taitien XX"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Standard 3225 Automotive & Industrial MHz Crystal",
+      "status": "Active",
+      "frequency": "8 ~ 100 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 8, "max": 100 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.20 x 2.50 (H: 0.70 mm)", "lengthMm": 3.20, "widthMm": 2.50, "heightMm": 0.70, "pins": 4, "mountType": "SMD", "vendorCode": "XX" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [5, 10, 15, 20, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [6, 7, 8, 9, 10, 12, 16, 18, 20, 30, 32],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 (-40~+125°C)",
+      "pinout": "4-pad 3.2×2.5 mm SMD",
+      "keyFeatures": "Industry-workhorse 3.2×2.5×0.70 mm AEC-Q200 & industrial crystal (8–100 MHz)",
+      "tags": ["quartz", "smd", "passive", "low-cost", "automotive", "aec-q", "industrial", "125c"],
+      "applications": {
+        "verticals": ["automotive", "industrial", "telecom", "consumer"],
+        "subApplications": [
+          "Automotive ADAS, Connected Car & Infotainment ECUs",
+          "Ethernet 25 MHz PHYs, Industrial PLCs & IoT Gateways"
+        ],
+        "targetInterfaces": ["MCU Clock (8–25 MHz)", "Ethernet PHY", "CAN-FD"],
+        "designWinDrivers": "Broad 8–100 MHz range in 3225 AEC-Q200 package."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X32"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Exact 3.2×2.5×0.70 mm drop-in to Mercury X32 (8–96 MHz Fund, 50–200 MHz 3rd OT, Temp Code L up to +125°C)."
+        ],
+        "mercuryAdvantageInternal": "Height-identical (0.70 mm) drop-in via Mercury X32 backed by IATF 16949.",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_crystals.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-xv",
+      "series": "XV",
+      "aliases": ["XV Type", "XS", "Taitien XV", "Taitien XS"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Standard 5032 MHz Crystal",
+      "status": "Active",
+      "frequency": "8 ~ 80 MHz (Fund & 3rd OT)",
+      "freqRangesMHz": [{ "min": 8, "max": 80 }],
+      "packages": [
+        { "dimCode": "5032", "dimensions": "5.00 x 3.20 (H: 0.80 mm)", "lengthMm": 5.00, "widthMm": 3.20, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "XV" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [10, 15, 20, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [8, 10, 12, 16, 18, 20, 30, 32],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 (-40~+125°C)",
+      "pinout": "4-pad (XV) or 2-pad (XS) 5.0×3.2 mm SMD",
+      "keyFeatures": "5.0×3.2×0.80 mm AEC-Q200 & industrial ceramic crystal",
+      "tags": ["quartz", "smd", "passive", "low-cost", "automotive", "industrial", "125c"],
+      "applications": {
+        "verticals": ["automotive", "industrial", "consumer"],
+        "subApplications": [
+          "EV Chargers, Automotive Body & Powertrain ECUs",
+          "Industrial Displays, Power Control & Legacy 5032 Boards"
+        ],
+        "targetInterfaces": ["MCU Clock (8–25 MHz)", "Industrial Control"],
+        "designWinDrivers": "Low ESR at 8–12 MHz with AEC-Q200 +125°C rating."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["MJ"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Direct 5032 drop-in to Mercury MJ (8–52 MHz Fund, 50–200 MHz 3rd OT, H: 0.90 mm). Check 2-pad (XS) vs 4-pad (XV/MJ) land pattern."
+        ],
+        "mercuryAdvantageInternal": "Direct 5032 drop-in via Mercury MJ with Temp Code L (+125°C).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_crystals.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-xd",
+      "series": "XD",
+      "aliases": ["XD Series", "Taitien XD", "XD 3215", "XD 2012"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "32.768 kHz SMD Tuning Fork Crystal",
+      "status": "Active",
+      "frequency": "32.768 kHz",
+      "freqRangesMHz": [{ "min": 0.032768, "max": 0.032768 }],
+      "packages": [
+        { "dimCode": "3215", "dimensions": "3.2 x 1.5 (H: 0.90 mm)", "lengthMm": 3.2, "widthMm": 1.5, "heightMm": 0.90, "pins": 2, "mountType": "SMD", "vendorCode": "3215" },
+        { "dimCode": "2012", "dimensions": "2.0 x 1.2 (H: 0.60 mm)", "lengthMm": 2.0, "widthMm": 1.2, "heightMm": 0.60, "pins": 2, "mountType": "SMD", "vendorCode": "2012" },
+        { "dimCode": "1610", "dimensions": "1.6 x 1.0 (H: 0.50 mm)", "lengthMm": 1.6, "widthMm": 1.0, "heightMm": 0.50, "pins": 2, "mountType": "SMD", "vendorCode": "1610" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [20],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [6, 7, 9, 12.5],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 options (-40~+125°C)",
+      "pinout": "2-pad SMD tuning fork crystal",
+      "keyFeatures": "32.768 kHz tuning fork crystal in 3215, 2012, 1610 & 1210 packages with AEC-Q200 options",
+      "tags": ["quartz", "smd", "passive", "32.768khz", "rtc", "low-power", "medical", "automotive"],
+      "applications": {
+        "verticals": ["consumer", "medical", "automotive", "industrial"],
+        "subApplications": [
+          "RTC Sleep Clocks, Smart Meters & Medical Wearables",
+          "Automotive Body Control & Telematics RTC"
+        ],
+        "targetInterfaces": ["MCU LSE 32.768 kHz", "External RTC IC"],
+        "designWinDrivers": "Broad kHz footprint lineup with AEC-Q200 automotive options."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X3215", "X2012"],
+        "defaultPriority": ["low-cost", "low-power"],
+        "dropInCaveats": [
+          "Direct 2-pad drop-in: XD 3215 -> Mercury X3215; XD 2012 -> Mercury X2012. Note: XD 1610 / 1210 are smaller than Mercury's minimum 2012 kHz footprint (Spec-Gap)."
+        ],
+        "mercuryAdvantageInternal": "Direct 3215 & 2012 drop-in via Mercury X3215 and X2012.",
+        "knownGapConditions": ["XD 1610 / 1210 sub-2012 kHz footprints"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_crystals.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-oz-o3",
+      "series": "OZ",
+      "aliases": ["OZ Type", "O3", "O3 Type", "Taitien OZ", "Taitien O3"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Miniature 2016 (OZ) & 1612 (O3) CMOS XO",
+      "status": "Active",
+      "frequency": "1.5 ~ 60 MHz (OZ: 1.5–50 MHz; O3: 3–60 MHz)",
+      "freqRangesMHz": [{ "min": 1.5, "max": 60 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.05 x 1.65 (H: 0.75 mm)", "lengthMm": 2.05, "widthMm": 1.65, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "OZ" },
+        { "dimCode": "1612", "dimensions": "1.60 x 1.20 (H: 0.80 mm)", "lengthMm": 1.60, "widthMm": 1.20, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "O3" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [20, 25, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 400,
+      "powerTyp": "4 ~ 8 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 (-40~+125°C) on OZ",
+      "pinout": "4-pad std: Pin1=OE, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Miniature 2016 (OZ, AEC-Q200) and 1612 (O3) CMOS clock oscillators",
+      "tags": ["quartz", "smd", "cmos", "miniature", "low-cost", "automotive"],
+      "applications": {
+        "verticals": ["consumer", "medical", "automotive", "industrial"],
+        "subApplications": [
+          "Compact MCU / SoC Clocks & Wearables",
+          "Automotive Cameras & Sensors (OZ 2016)"
+        ],
+        "targetInterfaces": ["MCU Clock", "Camera Sensor Clock"],
+        "designWinDrivers": "Ultra-compact 1612/2016 footprint with AEC-Q200 option on OZ."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["H21", "HTF21", "HY22"],
+        "defaultPriority": ["low-cost", "miniature"],
+        "dropInCaveats": [
+          "For OZ 2016 (-40~+85°C): direct drop-in to Mercury H21 / HTF21.",
+          "SPEC-GAP WARNING: Mercury does not catalog a 1612 active XO (O3 -> step up to H21 2016) or a 2016 +125°C AEC-Q XO (OZ +125°C -> HY22 2520)."
+        ],
+        "mercuryAdvantageInternal": "Direct 2016 drop-in via H21/HTF21 for -40~+85°C; flag O3 1612 and OZ +125°C gaps honestly.",
+        "knownGapConditions": ["O3 1612 active XO footprint", "OZ 2016 +125°C AEC-Q200"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_oscillators.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-oy",
+      "series": "OY",
+      "aliases": ["OY Type", "Taitien OY"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "2520 Ultra-Low-Voltage & Automotive CMOS XO",
+      "status": "Active",
+      "frequency": "1 ~ 125 MHz",
+      "freqRangesMHz": [{ "min": 1, "max": 125 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.80 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "OY" }
+      ],
+      "voltages": ["1.0", "1.2", "1.8", "2.5", "3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [10, 15, 20, 25, 30, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 300,
+      "powerTyp": "3 ~ 12 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 (-40~+125°C)",
+      "pinout": "4-pad std: Pin1=OE, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "2.5×2.0×0.80 mm CMOS XO supporting 0.9–3.3V ultra-low voltages, 300 fs jitter, & AEC-Q200 +125°C",
+      "tags": ["quartz", "smd", "cmos", "low-cost", "low-power", "ultra-low-voltage", "automotive", "aec-q", "125c"],
+      "applications": {
+        "verticals": ["automotive", "consumer", "industrial", "medical"],
+        "subApplications": [
+          "Automotive Infotainment, Body Control & 100BASE-T1 Ethernet",
+          "1.0V / 1.2V Battery-Powered IoT & Wearable Medical Monitors",
+          "FPGA / SoC Reference Clocks (24/25/50/125 MHz)"
+        ],
+        "targetInterfaces": ["1.0V–3.3V SoC Clock", "Ethernet PHY", "CAN-FD"],
+        "designWinDrivers": "Ultra-wide voltage coverage (down to 0.9/1.0/1.2V) + 300 fs jitter + AEC-Q200."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["H22", "HU22", "HY22", "HJN22", "HTF22"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Direct 2520 drop-in: Standard -> H22; 1.0V/1.2V ultra-low voltage -> Mercury HU22; Automotive -40~+125°C (<=50 MHz) -> Mercury HY22 (150 fs — 2x cleaner jitter than OY's 300 fs!)."
+        ],
+        "mercuryAdvantageInternal": "FULL-SPECTRUM MATCH: Mercury H22 (volume), HU22 (1.0V/1.2V), and HY22 (150 fs Car Grade -40~+125°C) cover every OY tier cleanly.",
+        "knownGapConditions": ["0.9V supply rail (Mercury HU22 starts at 1.0V)", "freqMHz > 50 at +125°C"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_oscillators.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-ox-ov",
+      "series": "OX",
+      "aliases": ["OX Type", "OV", "OV Type", "Taitien OX", "Taitien OV"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Standard 3225 (OX) & 5032 (OV) CMOS XO",
+      "status": "Active",
+      "frequency": "1.25 ~ 160 MHz (OX: 1.25–100 MHz; OV: 0.0137–160 MHz)",
+      "freqRangesMHz": [{ "min": 0.0137, "max": 160 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.95 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.95, "pins": 4, "mountType": "SMD", "vendorCode": "OX" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 4, "mountType": "SMD", "vendorCode": "OV" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [10, 20, 25, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -55,
+      "maxTempC": 125,
+      "jitterFsTyp": 1000,
+      "powerTyp": "10 ~ 25 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 (-55~+125°C on OX)",
+      "pinout": "4-pad std: Pin1=OE, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Workhorse 3225 (OX, AEC-Q200 up to +125°C) & 5032 (OV, up to 160 MHz) CMOS XOs",
+      "tags": ["quartz", "smd", "cmos", "low-cost", "industrial", "automotive", "125c"],
+      "applications": {
+        "verticals": ["industrial", "automotive", "aerospace-defense", "telecom"],
+        "subApplications": [
+          "Harsh-Environment Industrial Automation & Control Planes",
+          "Automotive ECUs & Ethernet / PCIe Control Clocks (OX)",
+          "Defense / Extended-Temp (-55°C) Embedded Boards (OX)"
+        ],
+        "targetInterfaces": ["MCU / FPGA Clock", "Ethernet 25/50/125 MHz"],
+        "designWinDrivers": "Reliable 3225/5032 CMOS XOs with -55~+125°C option on OX."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["H32", "H53", "HY32", "HY53", "HTF32", "HTF53"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "100% pin-for-pin drop-in: OX (3225) -> Mercury H32 / HY32 (+125°C Car Grade); OV (5032) -> Mercury H53 / HTF53. Flag -55°C cold-start military option if specifically ordered."
+        ],
+        "mercuryAdvantageInternal": "Direct Taiwan-to-Taiwan drop-in via Mercury H32/H53 (volume) and HY32/HY53 (Car Grade +125°C, 150 fs).",
+        "knownGapConditions": ["-55°C military cold-end rating on OX"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_oscillators.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-ob-u",
+      "series": "OB-U",
+      "aliases": ["OB", "OB Type", "Taitien OB", "Taitien OB-U"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "2520 Ultra-Low Jitter Differential XO (50 fs)",
+      "status": "Active",
+      "frequency": "100 ~ 320 MHz (OB: up to 220 MHz)",
+      "freqRangesMHz": [{ "min": 100, "max": 320 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.90 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.90, "pins": 6, "mountType": "SMD", "vendorCode": "OB" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["LVPECL", "LVDS", "HCSL"],
+      "stabilityPpmOptions": [20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 50,
+      "powerTyp": "30 ~ 65 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "6-pad differential: Pin1=OE, Pin2=NC, Pin3=GND, Pin4=OUT+, Pin5=OUT-, Pin6=VDD",
+      "keyFeatures": "50 fs typ RMS jitter @ 156.25 MHz in compact 2520 differential package, up to +125°C",
+      "tags": ["quartz", "smd", "differential", "ultra-low-jitter", "high-freq", "105c", "125c", "telecom"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "400G / 800G PAM4 QSFP-DD & OSFP Optical Transceivers",
+          "AI Server SerDes & PCIe Gen 5 / Gen 6 HCSL Clocks"
+        ],
+        "targetInterfaces": ["156.25 / 312.5 MHz PAM4 Optical SerDes", "100 MHz PCIe Gen 5/6"],
+        "designWinDrivers": "50 fs ultra-low jitter in tiny 2520 optical-transceiver footprint."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HDEK226", "HPEK226", "HCEK226", "HCLK226", "HDWH226", "HPWH226"],
+        "defaultPriority": ["ultra-low-jitter"],
+        "dropInCaveats": [
+          "Direct 6-pad 2520 drop-in to Mercury HDEK226 / HPEK226 / HCEK226 (98 fs typ, -40~+105°C) or HCLK226 (LPHCSL, 11 mA). Check jitter margin if customer strictly requires <80 fs (OB-U is 50 fs typ) or +125°C."
+        ],
+        "mercuryAdvantageInternal": "Direct 2520 cross via Mercury H_EK226 (98 fs, +105°C) & HCLK226 (11 mA LPHCSL); honestly verify strict <80 fs 800G optical budgets.",
+        "knownGapConditions": ["Strict <80 fs jitter budget (OB-U is 50 fs vs H_EK 98 fs)", "+125°C differential ceiling"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_oscillators.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-oa-u",
+      "series": "OA-U",
+      "aliases": ["OA", "OA-M", "OA Type", "Taitien OA", "Taitien OA-U", "Taitien OA-M"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "3225 Ultra-Low Jitter (50 fs) & 1.5 GHz Differential XO",
+      "status": "Active",
+      "frequency": "10 ~ 1500 MHz (OA: 13.5–220 MHz; OA-U: 100–220 MHz; OA-M: 10–1500 MHz)",
+      "freqRangesMHz": [{ "min": 10, "max": 1500 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.90 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.90, "pins": 6, "mountType": "SMD", "vendorCode": "OA" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["LVPECL", "LVDS", "HCSL", "CML"],
+      "stabilityPpmOptions": [20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 50,
+      "powerTyp": "30 ~ 65 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q100/Q200 variants available on OA",
+      "pinout": "6-pad differential: Pin1=OE, Pin2=NC, Pin3=GND, Pin4=OUT+, Pin5=OUT-, Pin6=VDD",
+      "keyFeatures": "Taitien flagship 3225 differential XO: OA-U (50 fs), OA (150 fs + AEC-Q), OA-M (FASTXO up to 1.5 GHz)",
+      "tags": ["quartz", "smd", "differential", "ultra-low-jitter", "high-freq", "105c", "telecom", "automotive"],
+      "applications": {
+        "verticals": ["telecom", "industrial", "automotive"],
+        "subApplications": [
+          "100G / 400G / 800G Ethernet Switches, Fibre Channel & SAN",
+          "FPGA High-Speed Transceivers & Optical Line Cards",
+          "Automotive ADAS SerDes & PCIe (OA AEC-Q variant)"
+        ],
+        "targetInterfaces": ["156.25 / 312.5 / 644.53 MHz SerDes", "100 MHz PCIe"],
+        "designWinDrivers": "50 fs flagship phase noise (OA-U) + 1.5 GHz programmable reach (OA-M)."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HDEK326", "HPEK326", "HCEK326", "HDJFN328", "HPJFN328", "HCJFN328", "HQJFN328", "HDQN326", "HPQN326"],
+        "defaultPriority": ["ultra-low-jitter"],
+        "dropInCaveats": [
+          "Direct 3225 cross: <=250 MHz -> Mercury H_EK326 (98 fs, -40~+105°C, beats OA 150 fs; verify <80 fs on OA-U); 10–1500 MHz (OA-M 600 fs) -> Mercury H_JFN328 (150 fs, up to 2.1 GHz, Next-Day — 4x cleaner than OA-M!) or H_QN326 (6-pad, 0.6 ps)."
+        ],
+        "mercuryAdvantageInternal": "Mercury H_JFN328 CRUSHES Taitien OA-M (150 fs vs 600 fs, up to 2.1 GHz vs 1.5 GHz, Next-Day samples!), while H_EK326 (98 fs) directly competes with OA/OA-U.",
+        "knownGapConditions": ["Strict <80 fs jitter on OA-U (50 fs vs H_EK 98 fs)", "+125°C AEC-Q100 differential OA"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_oscillators.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-ow-ot",
+      "series": "OW",
+      "aliases": ["OW-U", "OW-M", "OT", "OT-U", "OT-M", "OD-M", "Taitien OW", "Taitien OT"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "5032 (OW) & 7050 (OT/OD-M) High-Freq Differential XO",
+      "status": "Active",
+      "frequency": "10 ~ 2100 MHz (OW/OT-U: 100–220 MHz 50 fs; OW-M: 1.5 GHz; OD-M: 2.1 GHz 150 fs)",
+      "freqRangesMHz": [{ "min": 10, "max": 2100 }],
+      "packages": [
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.25 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.25, "pins": 6, "mountType": "SMD", "vendorCode": "OW" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.50 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.50, "pins": 6, "mountType": "SMD", "vendorCode": "OT" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["LVPECL", "LVDS", "HCSL", "CML"],
+      "stabilityPpmOptions": [20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 150,
+      "powerTyp": "40 ~ 75 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "6-pad differential (OW/OT) or 8-pad (OD-M 7050 2.1 GHz)",
+      "keyFeatures": "5032/7050 differential XOs spanning 50 fs (-U), 1.5 GHz (-M), and 2.1 GHz 150 fs (OD-M)",
+      "tags": ["quartz", "smd", "differential", "ultra-low-jitter", "high-freq", "105c", "telecom"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "100G / 400G Optical Line Cards & SONET/SDH",
+          "Enterprise SAS/SATA Servers & RF Test Instrumentation (OD-M 2.1 GHz)"
+        ],
+        "targetInterfaces": ["156.25 / 312.5 / 644.53 / 1000+ MHz SerDes"],
+        "designWinDrivers": "Broad 5032/7050 differential portfolio up to 2.1 GHz."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HDEK536", "HDEK576", "HPEK536", "HPEK576", "HCEK536", "HCEK576", "HDJFN538", "HDJFN578", "HPJFN538", "HPJFN578", "HQJFN578"],
+        "defaultPriority": ["ultra-low-jitter"],
+        "dropInCaveats": [
+          "Exact pin-for-pin drop-in: OW/OT -> Mercury H_EK536/576 (98 fs, +105°C); OD-M (8-pad 7050 2.1 GHz 150 fs) -> EXACT 8-pad drop-in to Mercury H_JFN578 (150 fs, 2.1 GHz, Next-Day, up to +105°C — beats OD-M +85°C!)."
+        ],
+        "mercuryAdvantageInternal": "DIRECT 8-PAD DROP-IN on OD-M via Mercury H_JFN578 (same 150 fs, 2.1 GHz, 8-pad 7050, PLUS wider +105°C temp & Next-Day samples!).",
+        "knownGapConditions": ["Strict <80 fs jitter on OW-U / OT-U"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_oscillators.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-va-m",
+      "series": "VA-M",
+      "aliases": ["VA", "VA-M Type", "Taitien VA-M"],
+      "technology": "Quartz",
+      "category": "VCXO",
+      "subCategory": "3225 FASTVCXO (CMOS & Differential up to 1.5 GHz)",
+      "status": "Active",
+      "frequency": "10 ~ 1500 MHz (CMOS: 10–250 MHz; LVPECL/LVDS: 10–1500 MHz)",
+      "freqRangesMHz": [{ "min": 10, "max": 1500 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.90 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.90, "pins": 6, "mountType": "SMD", "vendorCode": "VA" }
+      ],
+      "voltages": ["2.5", "3.3"],
+      "outputs": ["CMOS", "LVPECL", "LVDS"],
+      "stabilityPpmOptions": [20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 600,
+      "powerTyp": "35 ~ 60 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±50 to ±100 ppm APR",
+      "aecQ": null,
+      "pinout": "6-pad differential / 4-pad CMOS 3225 VCXO",
+      "keyFeatures": "Compact 3225 programmable VCXO up to 1.5 GHz, 0.6 ps typ jitter",
+      "tags": ["quartz", "smd", "vcxo", "differential", "low-jitter", "high-freq", "telecom"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "Compact SyncE / OTN Line Cards & PLL Clock Cleanup",
+          "4K SDI Broadcast Video Genlock & FPGA Jitter Attenuation"
+        ],
+        "targetInterfaces": ["Analog Vc PLL Loop (10–1500 MHz)"],
+        "designWinDrivers": "1.5 GHz differential VCXO packed into compact 3225."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["GDQN326", "GPQN326", "GTQN326", "GDQF326", "GPQF326", "GTQF326", "G326"],
+        "defaultPriority": ["low-jitter"],
+        "dropInCaveats": [
+          "100% 6-pad 3225 spec match: Mercury GDQN326 / GPQN326 / GTQN326 (10–1500 MHz Diff / 10–250 MHz CMOS, 0.6 ps typ jitter) or quick-turn G_QF326!"
+        ],
+        "mercuryAdvantageInternal": "IDENTICAL 3225 1.5 GHz 0.6 ps spec via Mercury GDQN326/GPQN326/GTQN326 (and quick-turn G_QF326).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/vcxo/",
+        "localPdf": "sources/taitien/taitien_model_guide_vcxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-vw-vj",
+      "series": "VW",
+      "aliases": ["VW-M", "VJ-M", "Taitien VW", "Taitien VJ-M"],
+      "technology": "Quartz",
+      "category": "VCXO",
+      "subCategory": "5032 Differential & 2.1 GHz FASTVCXO",
+      "status": "Active",
+      "frequency": "10 ~ 2100 MHz (VW-M: 10–1500 MHz; VJ-M: 15–2100 MHz 150 fs)",
+      "freqRangesMHz": [{ "min": 10, "max": 2100 }],
+      "packages": [
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.25 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.25, "pins": 6, "mountType": "SMD", "vendorCode": "VW" }
+      ],
+      "voltages": ["2.5", "3.3"],
+      "outputs": ["LVPECL", "LVDS", "HCSL", "CML", "CMOS"],
+      "stabilityPpmOptions": [25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 150,
+      "powerTyp": "45 ~ 70 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±50 to ±250 ppm APR",
+      "aecQ": null,
+      "pinout": "6-pad 5032 differential VCXO",
+      "keyFeatures": "5032 wideband VCXO: VW-M (1.5 GHz, 0.6 ps) & VJ-M (2.1 GHz, 150–250 fs)",
+      "tags": ["quartz", "smd", "vcxo", "differential", "ultra-low-jitter", "high-freq", "telecom"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "5G Fronthaul / Backhaul PLLs & Optical OTN/DWDM Muxponders",
+          "High-Frequency ADC/DAC Clock Synthesis & Test Instrumentation"
+        ],
+        "targetInterfaces": ["Differential PLL Loop (15–2100 MHz)"],
+        "designWinDrivers": "2.1 GHz wideband VCXO at 150 fs jitter in 5032."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["GDJFN538", "GPJFN538", "GCJFN538", "GQJFN538", "GDQN536", "GPQN536", "GTQN536"],
+        "defaultPriority": ["ultra-low-jitter"],
+        "dropInCaveats": [
+          "Exact electrical match: VW-M -> Mercury GDQN536/GPQN536 (6-pad, 10–1500 MHz, 0.6 ps); VJ-M -> Mercury G_JFN538 (15–2100 MHz, 150 fs, Next-Day! Note 8-pad vs 6-pad check)."
+        ],
+        "mercuryAdvantageInternal": "Direct match across both tiers: G_QN536 (6-pad 1.5 GHz) and G_JFN538 (150 fs, 2.1 GHz, Next-Day prototypes!).",
+        "knownGapConditions": ["8-pad (G_JFN538) vs 6-pad (VJ-M) land pattern check above 1.5 GHz"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/vcxo/",
+        "localPdf": "sources/taitien/taitien_model_guide_vcxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-vt",
+      "series": "VT",
+      "aliases": ["VT-M", "VT-A", "VT Type", "Taitien VT"],
+      "technology": "Quartz",
+      "category": "VCXO",
+      "subCategory": "7050 CMOS & Differential VCXO",
+      "status": "Active",
+      "frequency": "1.5 ~ 1500 MHz (VT CMOS: 1.5–170 MHz; VT-M Diff: 10–1500 MHz)",
+      "freqRangesMHz": [{ "min": 1.5, "max": 1500 }],
+      "packages": [
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.75 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.75, "pins": 6, "mountType": "SMD", "vendorCode": "VT" }
+      ],
+      "voltages": ["2.5", "3.3"],
+      "outputs": ["CMOS", "LVPECL", "LVDS"],
+      "stabilityPpmOptions": [20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 600,
+      "powerTyp": "30 ~ 65 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±50 to ±100 ppm APR",
+      "aecQ": null,
+      "pinout": "6-pad 7050 VCXO",
+      "keyFeatures": "Standard 7.0×5.0 mm telecom/broadcast VCXO (CMOS & LVPECL/LVDS up to 1.5 GHz)",
+      "tags": ["quartz", "smd", "vcxo", "differential", "low-jitter", "telecom"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "SONET/SDH Carrier Telecom Shelves & Legacy 7050 VCXO Sockets",
+          "Studio Broadcast Audio / Video PLL Genlock"
+        ],
+        "targetInterfaces": ["Analog Vc PLL Loop", "Telecom 19.44 / 155.52 / 156.25 MHz"],
+        "designWinDrivers": "Proven 7050 telecom VCXO with CMOS and differential variants."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["G576", "GTQN576", "GDQN576", "GPQN576", "GDJFN578", "GPJFN578"],
+        "defaultPriority": ["low-jitter"],
+        "dropInCaveats": [
+          "100% 6-pad 7050 drop-in: CMOS <=50 MHz -> G576; CMOS >50 MHz -> GTQN576; Diff 10–1500 MHz -> GDQN576/GPQN576 (0.6 ps) or upgrade to GDJFN578/GPJFN578 (150 fs, Next-Day!)."
+        ],
+        "mercuryAdvantageInternal": "Direct 7050 drop-in via Mercury G576 / G_QN576, with 4x jitter upgrade on G_JFN578 (150 fs, Next-Day).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/vcxo/",
+        "localPdf": "sources/taitien/taitien_model_guide_vcxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-tz-ty",
+      "series": "TY",
+      "aliases": ["TY-J", "TZ", "Taitien TY", "Taitien TZ"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "Miniature 2520 (TY) & 2016 (TZ) GNSS & Auto TCXO",
+      "status": "Active",
+      "frequency": "10 ~ 52 MHz (TY-J CMOS: 9.5–60 MHz)",
+      "freqRangesMHz": [{ "min": 9.5, "max": 60 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.70 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.70, "pins": 4, "mountType": "SMD", "vendorCode": "TY" },
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.70 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.70, "pins": 4, "mountType": "SMD", "vendorCode": "TZ" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["Clipped Sine Wave", "CMOS"],
+      "stabilityPpmOptions": [0.5, 1.0, 2.0, 2.5],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": null,
+      "powerTyp": "1.5 ~ 2.0 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±5 ppm min (VCTCXO)",
+      "aecQ": "AEC-Q200 on TY (-40~+85°C/+105°C)",
+      "pinout": "4-pad 2520/2016 TCXO/VCTCXO",
+      "keyFeatures": "Ultra-thin 0.70 mm 2016 (TZ) & 2520 (TY Clipped Sine / TY-J CMOS) TCXOs with AEC-Q200 option",
+      "tags": ["quartz", "smd", "tcxo", "vctcxo", "gnss", "low-power", "automotive", "telecom"],
+      "applications": {
+        "verticals": ["automotive", "telecom", "consumer", "industrial"],
+        "subApplications": [
+          "Connected Car, C-V2X & Automotive GNSS/Telematics (TY)",
+          "Drones, IoT Asset Trackers & LoRa Gateways (TZ / TY-J)"
+        ],
+        "targetInterfaces": ["GNSS RF IC (19.2/26/38.4 MHz)", "C-V2X / Cellular Baseband"],
+        "designWinDrivers": "Ultra-thin 0.70 mm profile + AEC-Q200 option + CMOS option (TY-J)."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["(V)M22S", "M221T", "(V)M21S", "M211T"],
+        "defaultPriority": ["low-power"],
+        "dropInCaveats": [
+          "Direct 4-pad drop-in for -40~+85°C: TZ (2016) -> (V)M21S (0.70 mm exact!); TY (2520 Clipped Sine) -> (V)M22S; TY-J (2520 CMOS) -> M221T (9.5–60 MHz exact!). Flag +105°C AEC-Q200 automotive variant as Spec-Gap."
+        ],
+        "mercuryAdvantageInternal": "Exact 2016/2520 match including CMOS TY-J -> M221T (same 9.5–60 MHz range!); flag +105°C AEC-Q honestly.",
+        "knownGapConditions": ["+105°C AEC-Q200 automotive TCXO option on TY"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_oscillators.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-tx-tp",
+      "series": "TX",
+      "aliases": ["TX-J", "TX-D", "TP", "Taitien TX", "Taitien TP"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "3225 Standard/Auto TCXO (TX) & Stratum-3 TCXO (TP)",
+      "status": "Active",
+      "frequency": "10 ~ 52 MHz (TX-J CMOS: 9.5–60 MHz; TX-D: 32.768 kHz)",
+      "freqRangesMHz": [{ "min": 9.5, "max": 60 }, { "min": 0.032768, "max": 0.032768 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.90 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.90, "pins": 4, "mountType": "SMD", "vendorCode": "TX" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["Clipped Sine Wave", "CMOS"],
+      "stabilityPpmOptions": [0.5, 1.0, 2.0, 2.5],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": null,
+      "powerTyp": "2 ~ 6 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±5 to ±10 ppm",
+      "aecQ": "AEC-Q200 on TX",
+      "pinout": "4-pad 3225 TCXO/VCTCXO",
+      "keyFeatures": "3225 Clipped Sine (TX), CMOS (TX-J), 32.768 kHz (TX-D), and ±100–280 ppb Stratum-3 (TP)",
+      "tags": ["quartz", "smd", "tcxo", "vctcxo", "gnss", "telecom", "industrial", "automotive"],
+      "applications": {
+        "verticals": ["telecom", "industrial", "automotive", "aerospace-defense"],
+        "subApplications": [
+          "5G Small Cells, Femtocells & IEEE 1588 PTP (TP Stratum-3)",
+          "ADAS, C-V2X, GNSS & Smart Utility Meters (TX / TX-D 32.768 kHz)"
+        ],
+        "targetInterfaces": ["10/19.2/26/38.4 MHz RF Ref", "32.768 kHz RTC (TX-D)"],
+        "designWinDrivers": "Complete 3225 TCXO family from GNSS (±0.5 ppm) to Stratum-3 (±100 ppb) & 32 kHz."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["(V)M32S", "(V)M32T", "M321T", "MER32T", "OC51T"],
+        "defaultPriority": ["low-power"],
+        "dropInCaveats": [
+          "Direct 3225 drop-in: TX (Clipped Sine) -> (V)M32S; TX-J (CMOS) -> (V)M32T / M321T; TX-D (32.768 kHz) -> Mercury MER32T (0.8 µA, 1.8–5.0V!).",
+          "SPEC-GAP on TP (±100–280 ppb Stratum-3) or +105°C AEC-Q200 TX: flag honestly and suggest OC51 mini OCXO or factory review."
+        ],
+        "mercuryAdvantageInternal": "Direct 3225 match for TX/TX-J, and Mercury MER32T (0.8 µA, 1.8–5.0V) is a standout match for TX-D 32.768 kHz TCXO!",
+        "knownGapConditions": ["TP ±100–280 ppb Stratum-3 stability in 3225", "+105°C AEC-Q200 TX variant"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_oscillators.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "taitien-tw-tl-tt",
+      "series": "TW",
+      "aliases": ["TL", "TT", "TV", "Taitien TW", "Taitien TL", "Taitien TT"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "Stratum-3 Precision TCXO (5032 TW/TL & 7050 TT)",
+      "status": "Active",
+      "frequency": "10 ~ 52 MHz",
+      "freqRangesMHz": [{ "min": 10, "max": 52 }],
+      "packages": [
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.85 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.85, "pins": 4, "mountType": "SMD", "vendorCode": "TW" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.90 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.90, "pins": 4, "mountType": "SMD", "vendorCode": "TT" }
+      ],
+      "voltages": ["2.5", "3.3"],
+      "outputs": ["CMOS", "Clipped Sine Wave"],
+      "stabilityPpmOptions": [0.05, 0.1, 0.14, 0.28],
+      "stabilityPpbOptions": [50, 100, 140, 280],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": null,
+      "powerTyp": "6 ~ 10 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±5 ppm min",
+      "aecQ": "AEC-Q200 options on TW",
+      "pinout": "4-pad 5032 (TW/TL) or 4/10-pad 7050 (TT) Stratum-3 TCXO",
+      "keyFeatures": "GR-1244/GR-253 Stratum-3 precision TCXO: ±50 to ±280 ppb over -40~+85°C/+105°C",
+      "tags": ["quartz", "smd", "tcxo", "vctcxo", "ultra-high-stability", "holdover", "ptp", "telecom", "smart-grid"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "5G gNodeB / Macro Base Stations & Microwave Backhaul",
+          "IEEE 1588v2 PTP Grandmaster / Boundary Clocks & Stratum-3 Timing",
+          "GNSS Disciplined References & Smart Grid Substations"
+        ],
+        "targetInterfaces": ["10 / 19.2 / 20 / 25 / 30.72 MHz Stratum-3 Sync"],
+        "designWinDrivers": "±50 ppb to ±280 ppb Stratum-3 holdover performance in 5032/7050."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["OC51T", "OC51S", "(V)M53S", "(V)M572S"],
+        "defaultPriority": ["holdover", "miniature"],
+        "dropInCaveats": [
+          "SPEC-GAP WARNING: Taitien TW/TL/TT deliver ±50–280 ppb Stratum-3 stability. Mercury standard (V)M53S/(V)M572S are ±1.0 ppm; step up to Mercury OC51T/OC51S Mini SMD OCXO (±20 ppb, 9.7×7.5 mm, 0.4W) or request custom Stratum-3 factory review."
+        ],
+        "mercuryAdvantageInternal": "Honest Stratum-3 TCXO gap (Taitien's core telecom strength). Where 9.7×7.5 mm fits, pitch Mercury OC51T/OC51S (±20 ppb, 2.5x–14x tighter stability!).",
+        "knownGapConditions": ["±50–280 ppb Stratum-3 stability in 5032/7050 TCXO", "+105°C Stratum-3 TCXO"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.taitien.com/products/",
+        "localPdf": "sources/taitien/taitien_model_guide_oscillators.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    }
+  ]
+}

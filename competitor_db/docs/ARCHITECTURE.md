@@ -1,7 +1,7 @@
 # Mercury Crystal — Competitor Product Database & Cross-Reference Architecture
 
-**Version:** 1.0.0  
-**Initial Vendors Covered:** SiTime (MEMS), TXC Corporation (Quartz), NDK / Nihon Dempa Kogyo (Quartz)  
+**Version:** 1.1.0  
+**Vendors Covered (6 Vendors · 109 Series):** SiTime (MEMS), TXC Corporation (Quartz), NDK / Nihon Dempa Kogyo (Quartz), Abracon (Quartz & MEMS), Taitien Electronics (Quartz), Kyocera AVX (Quartz)  
 **Product Lines Covered:** Quartz Crystal (MHz & 32.768 kHz), Clock Oscillator (CMOS, Differential LVPECL/LVDS/HCSL/LPHCSL, SSXO, 32.768 kHz), VCXO, TCXO / VCTCXO / Super-TCXO, and Automotive AEC-Q100/Q200 variants.
 
 ---
@@ -15,16 +15,23 @@ c:\Users\MEC-User\Documents\Data\Analysis\
 ├── competitor_db/
 │   ├── schema/
 │   │   └── competitor_product.schema.json    # JSON Schema (Draft 2020-12) contract
-│   ├── vendors/                              # Modular pure-data source files (1 file = 1 vendor)
+│   ├── vendors/                              # Modular pure-data source files (1 file = 1 vendor, 109 series total)
 │   │   ├── sitime.json                       # 17 series (MEMS XO, Diff, SSXO, 32kHz, VCXO, Super-TCXO, Auto)
 │   │   ├── txc.json                          # 18 series (MHz/kHz Crystals, CMOS/Diff XO, VCXO, TCXO, Auto)
-│   │   └── ndk.json                          # 16 series (MHz/kHz Crystals, CMOS/Diff SPXO, VCXO, TCXO, Auto)
-│   ├── sources/                              # LOCAL-ONLY official reference PDFs (audit trail; NEVER deployed publicly)
+│   │   ├── ndk.json                          # 16 series (MHz/kHz Crystals, CMOS/Diff SPXO, VCXO, TCXO, Auto)
+│   │   ├── abracon.json                      # 21 series (ABM/ABS Crystals, AS* CMOS/MEMS/1.0V, ClearClock AX/AK, ASTX/AST3TQ/ASGTX)
+│   │   ├── taitien.json                      # 18 series (X3~XV/XD Crystals, OZ~OV/OA-U/OB-U/OW XOs, VA/VW/VT VCXOs, TY/TX/TW TCXOs)
+│   │   └── kyocera_avx.json                  # 19 series (CX/ST/DT Crystals, KC/MC XOs, KV EOL VCXOs, KT TCXOs)
+│   ├── sources/                              # LOCAL-ONLY official reference PDFs (44 verified PDFs; NEVER deployed publicly)
 │   │   ├── sitime/
 │   │   ├── txc/                              # 23 verified official TXC datasheets
-│   │   └── ndk/                              # 8 verified official NDK datasheets + master catalog
+│   │   ├── ndk/                              # 8 verified official NDK datasheets + master catalog
+│   │   ├── abracon/                          # 13 verified official Abracon datasheets
+│   │   ├── taitien/
+│   │   └── kyocera_avx/
 │   ├── scripts/
-│   │   ├── fetch_reference_pdfs.ps1          # Downloads & verifies %PDF- headers for local reference library
+│   │   ├── fetch_reference_pdfs.ps1          # Downloads & verifies %PDF- headers (Phase 1: SiTime, TXC, NDK)
+│   │   ├── fetch_phase2_pdfs.ps1             # Downloads & verifies %PDF- headers (Phase 2: Abracon, Taitien, Kyocera AVX)
 │   │   └── build_competitor_db.ps1           # Validates schema + Mercury catalog integrity -> compiles UMD bundle
 │   ├── docs/
 │   │   ├── ARCHITECTURE.md                   # This document (structure, MPN rules, algorithm, gaps, security)
@@ -81,6 +88,16 @@ Customers paste either a **series name** (`SiT8008`, `TXC 7C`, `NDK NX3225GA`) o
 4. **NDK MPN Parser (`\b(NX|NZ|NT|NP|NV)(\d{4})([A-Z]{0,3})...`)**:
    - Extracts exact 4-digit metric footprint (`1612`, `2016`, `2520`, `3215`, `3225`, `5032`, `7050`) directly from the series prefix.
    - Maps Differential Output suffixes (`NP...SA`=LVPECL, `SB`=LVDS, `SC`=HCSL) and Automotive AEC-Q suffixes (`SH`/`SHA`/`GD`=+125°C, `NT2016SE`=+105°C).
+5. **Abracon MPN Parser (`ABM*`/`ABS*`, `AX*`/`AK*`, `AS*`, `ASTX*`/`ASVTX*`/`AST3TQ*`/`ASGTX`)**:
+   - Decodes `ABM12/11/10/8/3B` & `ABS07/06/05` frequency, load cap (`4..30 pF`), temp (`B/D/J/K/V` incl. Grade 0 +150°C), tolerance, and `-AIG` AEC-Q200.
+   - Decodes **ClearClock** (`AX3/5/7`, `AK2A/3A/5A/7A`, `AX5V/7V`) output (`P`=LVPECL, `D`=LVDS, `H`=HCSL, `C`=CML), voltage (`A`=3.3V, `B`=2.5V, `C`=1.8V), stability/temp, and frequency.
+   - Maps series-encoded voltages (`ASD6`=1.0V -> `HU22`, `ASD3`/`ASE3`=1.8V, `ASD2`/`ASE2`=2.5V), `ASCO` (1612 XO gap), MEMS (`ASDM`/`ASEMB`), Stratum-3 `AST3TQ`/`AST3TQ53`, and `ASGTX` (9070 gap).
+6. **Kyocera AVX MPN Parser (`CX*`/`ST*`/`DT*`, `KC*`/`MC*`/`KV*`, `KT*`)**:
+   - Extracts exact 4-digit metric footprint directly from prefix (`1210`..`7050`), 5-digit kHz crystal/TCXO frequency (`24000` -> 24 MHz, `32768` -> 32.768 kHz), CL code (`D0`=8pF, `F0`=10pF, `H0`=12pF, `P0`=18pF), AEC-Q (`SA`/`GA`/`MC`=+125°C), and oscillator `[Out][VDD][StabTemp]` codes.
+   - Explicitly flags EOL Kyocera families (`KV3225L/5032L/7050L` VCXO, `CX2520DB`/`CX5032GB`, `KC2520B`/`KC3225A`, `KC-L/P`, `ST3215SB`) as high-priority Mercury drop-in rescue opportunities.
+7. **Taitien MPN Parser (10-Char Prefix + `-XX.XXXXXX` + Tier Names)**:
+   - Decodes Taitien's **reverse-alphabetical** package code (`3`=1612, `Z`=2016, `Y`/`B`=2520, `X`/`A`=3225, `V`/`W`=5032, `T`/`D`=7050), byte-offset CL/VDD, stability (including Stratum-3 `TW`/`TL`/`TT`), temp (`C`=70, `L`=85, `J`=105, `H`/`F`=125°C), and output (`J`/`K`=CMOS, `L`=LVPECL, `V`=LVDS, `H`=HCSL, `S`=Clipped Sine).
+   - Matches hyphenated tier names (`OA-U`, `OB-U`, `OW-U`, `VA-M`, `VT-M`, `TY-J`, `TX-J`) unconditionally; protects bare 2-char codes (`XY`, `OY`, `TW`, etc.) behind `Taitien` / `泰藝` context to prevent false positives.
 
 ---
 
@@ -119,8 +136,10 @@ Customer Input (MPN / Series / Natural Language)
 | Competitor Feature | Example Series | Mercury Reality & Chatbot Behavior |
 | :--- | :--- | :--- |
 | **1.5×0.8 mm CSP / SOT23-5 Packages** | SiT1532, SiT1552, SiT2018 | Flags footprint gap; relaxes package to recommend Mercury ceramic SMD (`ME21T` 2012, `MER32T` 3225, `HY22` 2520) for PCB spin. |
-| **1612 MHz TCXO** | NDK NT1612AA | Flags footprint gap; recommends closest 2016 TCXO `(V)M21S` with layout-change notice. |
-| **Stratum-3 ±100–280 ppb TCXO** | SiT5356, TXC 7P / 7N | Flags stability gap; highlights Mercury standard `(V)M53S` (±1.0 ppm) vs. `OC51T`/`OC51S` Mini SMD OCXO (±20 ppb, 9.7×7.5 mm, 0.4W) or custom factory RFQ. |
+| **1612 MHz TCXO / Active XO** | NDK NT1612AA, Kyocera KT1612A / KC1612A, Abracon ASCO, Taitien O3 | Flags 1612 footprint gap; recommends closest 2016 `(V)M21S` TCXO or `H21`/`HTF21` XO with layout-change notice. |
+| **1210 MHz / 1610 kHz Crystal** | Kyocera CX1210DB / DT1610SB, Abracon ABS05, Taitien XD (1610) | Flags ultra-miniature crystal footprint gap; surfaces smallest Mercury `X11` (1612 MHz) or `X2012` (2012 32.768 kHz). |
+| **9070 Differential TCXO** | Abracon ASGTX (9.0×7.0 mm) | Flags 9070 package gap; suggests Mercury `OC51T`/`OC51S` Mini SMD OCXO (9.7×7.5 mm) or `H_EK` differential XO. |
+| **Stratum-3 ±50–280 ppb TCXO** | SiT5356, TXC 7P/7N, Abracon AST3TQ/53, Taitien TW/TL/TT, Kyocera KT5032F | Flags stability gap; highlights Mercury standard `(V)M53S` (±1.0 ppm) vs. `OC51T`/`OC51S` Mini SMD OCXO (±20 ppb, 9.7×7.5 mm, 0.4W) or custom factory RFQ. |
 | **Automotive Grade 0 (+150°C)** | SiT8924 (G/H), NDK NX3225GD | Flags +150°C gap; surfaces Mercury +125°C Grade 1 (`HY` / Crystal Temp Code `L`) + Factory Engineering review CTA. |
 | **+125°C Differential AEC-Q100** | SiT9396 / SiT9397 | Flags +125°C differential gap; recommends `H_EK` (98 fs, -40~+105°C) where cabin ambient ≤+105°C. |
 | **+105°C Automotive TCXO** | NDK NT2016SE, SiT5156 (+105°C) | Flags +105°C TCXO gap; recommends `(V)M21S` / `(V)M53S` (-40~+85°C) + Factory qualification notice. |
