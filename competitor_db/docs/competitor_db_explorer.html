@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercury Crystal — Competitor Cross-Reference Database &amp; Architecture Explorer</title>
+  <style>
+    :root {
+      --bg: #f1f5f9; --surface: #ffffff; --alt: #f8fafc; --ink: #0f172a; --muted: #475569;
+      --border: #e2e8f0; --primary: #0369a1; --primary-dark: #0c4a6e; --primary-soft: #e0f2fe;
+      --purple: #6d28d9; --purple-soft: #ede9fe; --green: #059669; --green-soft: #d1fae5;
+      --amber: #b45309; --amber-soft: #fef3c7; --red: #b91c1c; --red-soft: #fee2e2;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.55; }
+    header {
+      background: linear-gradient(135deg, #0b192c 0%, #1e1b4b 55%, #0369a1 100%);
+      color: #fff; padding: 20px 24px; border-bottom: 3px solid #38bdf8;
+    }
+    .hdr-inner { max-width: 1380px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    header h1 { margin: 0; font-size: 21px; font-weight: 800; }
+    header p { margin: 3px 0 0; font-size: 13px; color: #bae6fd; }
+    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 8px; padding: 7px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.24); }
+    .nav-btn.active { background: #fff; color: var(--primary-dark); border-color: #fff; }
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 18px 22px 44px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: 0 3px 12px rgba(15,23,42,0.05); }
+    .kpi span { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+    .kpi strong { display: block; font-size: 24px; font-weight: 900; color: var(--primary-dark); margin-top: 2px; }
+    .kpi small { font-size: 11.5px; color: var(--muted); }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; box-shadow: 0 4px 16px rgba(15,23,42,0.05); margin-bottom: 16px; }
+    .filters { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 10px; align-items: end; }
+    @media (max-width: 960px) { .filters { grid-template-columns: 1fr 1fr; } }
+    .fld label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+    .fld input, .fld select { width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; background: #fff; }
+    .series-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 14px; }
+    @media (max-width: 520px) { .series-grid { grid-template-columns: 1fr; } }
+    .s-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 16px; display: flex; flex-direction: column; gap: 9px; }
+    .s-card:hover { border-color: #7dd3fc; box-shadow: 0 6px 18px rgba(3,105,161,0.09); }
+    .s-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .s-title { font-size: 16.5px; font-weight: 900; color: var(--ink); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .b-sitime { background: #ede9fe; color: #5b21b6; }
+    .b-txc { background: #e0f2fe; color: #0c4a6e; }
+    .b-ndk { background: #dcfce7; color: #166534; }
+    .b-mems { background: #fae8ff; color: #86198f; }
+    .b-quartz { background: #f1f5f9; color: #334155; }
+    .b-vert { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .b-merc { background: #d1fae5; color: #065f46; font-family: var(--mono); }
+    .b-gap { background: #fee2e2; color: #991b1b; }
+    .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; }
+    .meta-box { background: var(--alt); border: 1px solid var(--border); border-radius: 7px; padding: 5px 8px; }
+    .meta-box span { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .app-box { background: #f8fafc; border-left: 3px solid #0284c7; padding: 7px 10px; border-radius: 6px; font-size: 12px; }
+    .caveat-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 7px; padding: 7px 10px; font-size: 11.8px; color: #78350f; }
+    .internal-box { background: #fefce8; border: 1.5px dashed #ca8a04; border-radius: 7px; padding: 8px 10px; font-size: 12px; color: #713f12; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { background: #f0f9ff; color: var(--primary-dark); border: 1px solid #7dd3fc; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .chip:hover { background: var(--primary); color: #fff; }
+    .btn { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 8px 15px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-sm { padding: 4px 10px; font-size: 11.5px; }
+    .btn-green { background: var(--green); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--alt); font-weight: 800; }
+    code { font-family: var(--mono); background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; color: #0c4a6e; }
+    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+    .flow-step { background: linear-gradient(180deg, #f0f9ff 0%, #fff 100%); border: 1.5px solid #bae6fd; border-radius: 10px; padding: 12px 14px; }
+    .flow-step h4 { margin: 0 0 4px; font-size: 13.5px; color: var(--primary-dark); }
+    .flow-step p { margin: 0; font-size: 12.2px; color: #334155; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <div>
+      <h1>Mercury Crystal — Competitor Cross-Reference Database &amp; Architecture Explorer</h1>
+      <p>SiTime (MEMS) · TXC Corporation (Quartz) · NDK (Quartz) · Crystals, XOs, VCXOs, TCXOs &amp; Application Intelligence</p>
+    </div>
+    <div class="nav-btns">
+      <button class="nav-btn active" id="tabCatalogBtn" onclick="switchTab('catalog')">1. Competitor DB &amp; Applications</button>
+      <button class="nav-btn" id="tabSimBtn" onclick="switchTab('sim')">2. Live MPN Cross Simulator</button>
+      <button class="nav-btn" id="tabArchBtn" onclick="switchTab('arch')">3. Architecture &amp; Algorithm</button>
+      <button class="nav-btn" id="modeBtn" onclick="toggleInternal()">🔒 Public Mode</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <!-- TAB 1: COMPETITOR CATALOG & APPLICATION EXPLORER -->
+  <div class="pane active" id="catalogPane">
+    <div class="card">
+      <div class="filters">
+        <div class="fld">
+          <label>Search Series, Alias, Application, Interface, or Mercury Equivalent</label>
+          <input id="qSearch" type="text" placeholder="e.g. SiT9501, 7M, NX3225GA, ADAS, 100G, GNSS, HDEK326..." oninput="renderCatalog()" />
+        </div>
+        <div class="fld">
+          <label>Competitor Vendor</label>
+          <select id="fVendor" onchange="renderCatalog()">
+            <option value="">All Vendors</option>
+            <option value="sitime">SiTime (MEMS)</option>
+            <option value="txc">TXC Corporation</option>
+            <option value="ndk">NDK (Japan)</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label>Product Line</label>
+          <select id="fCat" onchange="renderCatalog()">
+            <option value="">All Categories</option>
+            <option value="Quartz Crystal">Quartz Crystal</option>
+            <option value="Clock Oscillator">Clock Oscillator (XO / Diff / SSXO)</option>
+            <option value="VCXO">VCXO</option>
+            <option value="TCXO/VCTCXO">TCXO / VCTCXO</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label>Application Vertical</label>
+          <select id="fVert" onchange="renderCatalog()">
+            <option value="">All Verticals</option>
+            <option value="industrial">Industrial / IIoT</option>
+            <option value="automotive">Automotive (AEC-Q)</option>
+            <option value="medical">Medical / Wearables</option>
+            <option value="telecom">Telecom / Networking</option>
+            <option value="consumer">Consumer / Mobile</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label>Technology / Gaps</label>
+          <select id="fTech" onchange="renderCatalog()">
+            <option value="">All</option>
+            <option value="MEMS">MEMS Only</option>
+            <option value="Quartz">Quartz Only</option>
+            <option value="GAPS">Has Known Spec Gaps</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span id="filterSummary">Showing all competitor series</span>
+        <span>Tip: Toggle <strong>🔒 Public Mode / 🛠 Internal FAE Mode</strong> in the header to inspect internal BD battlecards &amp; local audit PDF paths.</span>
+      </div>
+    </div>
+    <div class="series-grid" id="seriesGrid"></div>
+  </div>
+
+  <!-- TAB 2: LIVE MPN DECODER & CROSS SIMULATOR -->
+  <div class="pane" id="simPane">
+    <div class="card">
+      <h2 style="margin:0 0 6px;font-size:18px;">Live Competitor MPN Decoder &amp; Hybrid Cross-Reference Simulator</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">Paste any SiTime, TXC, or NDK series or full orderable MPN to inspect exact code decoding, application fit, side-by-side spec comparison, honest compatibility grading, and generated Mercury Crystal official orderable MPNs.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input id="simInput" style="flex:1;min-width:260px;padding:10px 14px;border:2px solid #cbd5e1;border-radius:10px;font-size:14.5px;font-family:var(--mono);" value="SiT9501AI-2B3-33N156.250000" />
+        <button class="btn" onclick="runSim()">Decode &amp; Cross-Reference →</button>
+      </div>
+      <div class="chip-row">
+        <button class="chip" onclick="setSim('SiT8008BI-73-33E-48.000000')">SiTime SiT8008 (2016 XO)</button>
+        <button class="chip" onclick="setSim('SiT9501AI-2B3-33N156.250000')">SiTime SiT9501 (3225 LVDS)</button>
+        <button class="chip" onclick="setSim('SiT8924BA-23-33E-25.000000')">SiTime SiT8924 (AEC-Q +125°C)</button>
+        <button class="chip" onclick="setSim('SiT5356AI-FQ-33E0-10.000000')">SiTime SiT5356 (Stratum-3 Gap)</button>
+        <button class="chip" onclick="setSim('7C-48.000MBE-T')">TXC 7C-48.000MBE-T (5032 XO)</button>
+        <button class="chip" onclick="setSim('7M-24.000MAAJ-T')">TXC 7M-24.000MAAJ-T (3225 Xtal)</button>
+        <button class="chip" onclick="setSim('7L-26.000MB-T')">TXC 7L (2520 TCXO)</button>
+        <button class="chip" onclick="setSim('NX3225GA-25.000M-STD-CRG-2')">NDK NX3225GA (3225 Xtal)</button>
+        <button class="chip" onclick="setSim('NP3225SB-156.250M 3.3V -40 to +105C')">NDK NP3225SB (100fs LVDS)</button>
+        <button class="chip" onclick="setSim('NT1612AA-26.000M')">NDK NT1612AA (1612 TCXO Gap)</button>
+      </div>
+    </div>
+    <div id="simOutput"></div>
+  </div>
+
+  <!-- TAB 3: ARCHITECTURE & ALGORITHM -->
+  <div class="pane" id="archPane">
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">System Architecture &amp; Cross-Reference Pipeline</h2>
+      <p style="margin:0 0 10px;color:var(--muted);">Decoupled 5-stage deterministic pipeline connecting modular vendor JSON files to Mercury's 286-series official catalog with zero part-number hallucination.</p>
+      <div class="flow-steps">
+        <div class="flow-step"><h4>1. Modular Vendor Data</h4><p><code>vendors/*.json</code> stores verified specs, packages, <strong>applications served</strong>, curated Mercury links &amp; gap rules (1 file = 1 vendor).</p></div>
+        <div class="flow-step"><h4>2. Schema &amp; Catalog Build</h4><p><code>build_competitor_db.ps1</code> validates JSON fields, verifies every Mercury series exists in <code>mercury_catalog.js</code>, checks local PDFs, compiles UMD bundle.</p></div>
+        <div class="flow-step"><h4>3. Deterministic MPN Decoder</h4><p><code>mercury_competitor_cross.js</code> decodes SiTime, TXC, NDK (&amp; pluggable vendor plugins) into structured freq, package, VDD, temp, stability &amp; CL slots.</p></div>
+        <div class="flow-step"><h4>4. Hybrid Parametric Scoring</h4><p><code>mercury_fae_engine.js</code> merges decoded slots + user overrides, ranks all 286 Mercury series, and constructs exact verified orderable Mercury MPNs.</p></div>
+        <div class="flow-step"><h4>5. Honest Grading &amp; Dual-Safe UI</h4><p>Grades <strong>Drop-In / Near-Cross / Spec-Gap</strong>, renders side-by-side spec diff &amp; applications, hides internal battlecards &amp; local PDFs in Public Mode.</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 10px;">Verified Local Audit Reference Library &amp; Vendor Summary</h3>
+      <table>
+        <thead><tr><th>Vendor</th><th>Tech</th><th>HQ</th><th>Series Count</th><th>Product Lines</th><th>Strategic Positioning &amp; Cross Notes</th></tr></thead>
+        <tbody id="vendorTableBody"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 10px;">Honest Portfolio Gap Matrix (Auto-Flagged as <code>SPEC_GAP</code>)</h3>
+      <table>
+        <thead><tr><th>Gap Category</th><th>Competitor Example</th><th>Mercury Standard Catalog Reality</th><th>Chatbot Guidance</th></tr></thead>
+        <tbody>
+          <tr><td><strong>CSP / SOT23-5 Packages</strong></td><td>SiT1532, SiT1552, SiT2018</td><td>Ceramic SMD only (min 2012 32kHz D-TCXO, 2520 AEC-Q XO)</td><td>Flag layout gap; suggest <code>ME21T</code>/<code>MER32T</code>/<code>HY22</code> for next PCB spin.</td></tr>
+          <tr><td><strong>1612 MHz TCXO</strong></td><td>NDK NT1612AA</td><td>Smallest MHz TCXO is 2016 (<code>(V)M21S</code>)</td><td>Flag 1612 gap; recommend 2016 <code>(V)M21S</code> with pad update notice.</td></tr>
+          <tr><td><strong>Stratum-3 ±100–280 ppb TCXO</strong></td><td>SiT5356, TXC 7P / 7N</td><td>Standard TCXO ±1.0 ppm; Mini SMD OCXO <code>OC51</code> is ±20 ppb (9.7×7.5 mm)</td><td>Flag Stratum-3 gap; suggest <code>OC51T/S</code> upgrade or custom factory TCXO RFQ.</td></tr>
+          <tr><td><strong>Grade 0 (+150°C) Auto</strong></td><td>SiT8924 (G/H), NDK NX3225GD</td><td>Max +125°C Grade 1 (<code>HY</code> series &amp; Crystal Temp Code <code>L</code>)</td><td>Flag Grade 0 gap; surface +125°C options + Factory Qualification RFQ.</td></tr>
+          <tr><td><strong>+125°C Diff / +105°C TCXO</strong></td><td>SiT9396, NDK NT2016SE</td><td>Diff <code>H_EK</code> max +105°C; TCXO <code>(V)M</code> catalog max +85°C</td><td>Flag temp gap honestly; recommend cabin-grade or factory customization.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="../../chatbot/mercury_catalog.js"></script>
+<script src="../mercury_competitor_db.js"></script>
+<script src="../mercury_competitor_cross.js"></script>
+<script src="../../chatbot/mercury_fae_engine.js"></script>
+<script>
+const DB = window.MercuryCompetitorDB;
+const Cross = window.MercuryCompetitorCross;
+const Engine = window.MercuryFAEEngine;
+let internalMode = false;
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function asArr(v) { return v == null ? [] : (Array.isArray(v) ? v : [v]); }
+
+function switchTab(id) {
+  ['catalog','sim','arch'].forEach(k => {
+    document.getElementById(k + 'Pane').classList.toggle('active', k === id);
+    document.getElementById('tab' + k[0].toUpperCase() + k.slice(1) + 'Btn').classList.toggle('active', k === id);
+  });
+  if (id === 'sim') runSim();
+}
+
+function toggleInternal() {
+  internalMode = !internalMode;
+  const b = document.getElementById('modeBtn');
+  b.textContent = internalMode ? '🛠 Internal FAE Mode' : '🔒 Public Mode';
+  b.classList.toggle('active', internalMode);
+  renderCatalog();
+  if (document.getElementById('simPane').classList.contains('active')) runSim();
+}
+
+function renderKPIs() {
+  const s = DB.stats || {};
+  const byCat = {};
+  DB.series.forEach(x => { byCat[x.category] = (byCat[x.category] || 0) + 1; });
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi"><span>Competitor Vendors</span><strong>${s.vendorCount || DB.vendors.length}</strong><small>SiTime · TXC · NDK (extensible)</small></div>
+    <div class="kpi"><span>Competitor Series Indexed</span><strong>${s.seriesCount || DB.series.length}</strong><small>Xtal: ${byCat['Quartz Crystal']||0} · XO: ${byCat['Clock Oscillator']||0} · VCXO: ${byCat['VCXO']||0} · TCXO: ${byCat['TCXO/VCTCXO']||0}</small></div>
+    <div class="kpi"><span>Linked Local Audit PDFs</span><strong>${s.verifiedLocalPdfs || 0}</strong><small>Verified %PDF- in sources/ (local-only)</small></div>
+    <div class="kpi"><span>Mercury Target Catalog</span><strong>${Engine.CATALOG.length}</strong><small>100% validated preferredMercurySeries</small></div>
+  `;
+
+  document.getElementById('vendorTableBody').innerHTML = DB.vendors.map(v => {
+    const cnt = DB.series.filter(x => x.vendorId === v.id).length;
+    const cats = Array.from(new Set(DB.series.filter(x => x.vendorId === v.id).map(x => x.category))).join(', ');
+    return `<tr>
+      <td><strong>${esc(v.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(v.fullName)}</div></td>
+      <td><span class="badge ${v.technology === 'MEMS' ? 'b-mems' : 'b-quartz'}">${esc(v.technology)}</span></td>
+      <td>${esc(v.headquarters)}</td>
+      <td><strong>${cnt}</strong></td>
+      <td>${esc(cats)}</td>
+      <td style="font-size:12px;">${esc(v.positioning)}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderCatalog() {
+  const q = document.getElementById('qSearch').value.trim().toLowerCase();
+  const fv = document.getElementById('fVendor').value;
+  const fc = document.getElementById('fCat').value;
+  const fvert = document.getElementById('fVert').value;
+  const ft = document.getElementById('fTech').value;
+
+  const list = DB.series.filter(item => {
+    if (fv && item.vendorId !== fv) return false;
+    if (fc && item.category !== fc) return false;
+    if (fvert && !asArr(item.applications && item.applications.verticals).includes(fvert)) return false;
+    if (ft === 'MEMS' && item.technology !== 'MEMS') return false;
+    if (ft === 'Quartz' && item.technology !== 'Quartz') return false;
+    if (ft === 'GAPS' && !asArr(item.crossGuidance && item.crossGuidance.knownGapConditions).length) return false;
+    if (q) {
+      const hay = JSON.stringify(item).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('filterSummary').textContent = `Showing ${list.length} of ${DB.series.length} competitor product series`;
+
+  document.getElementById('seriesGrid').innerHTML = list.map(item => {
+    const vCls = item.vendorId === 'sitime' ? 'b-sitime' : (item.vendorId === 'txc' ? 'b-txc' : 'b-ndk');
+    const pkgs = asArr(item.packages).map(p => p.dimCode).join(', ');
+    const verts = asArr(item.applications && item.applications.verticals);
+    const subApps = asArr(item.applications && item.applications.subApplications);
+    const ifaces = asArr(item.applications && item.applications.targetInterfaces);
+    const pref = asArr(item.crossGuidance && item.crossGuidance.preferredMercurySeries);
+    const gaps = asArr(item.crossGuidance && item.crossGuidance.knownGapConditions);
+    const caveats = asArr(item.crossGuidance && item.crossGuidance.dropInCaveats);
+
+    return `<div class="s-card">
+      <div class="s-head">
+        <div>
+          <span class="badge ${vCls}">${esc(item.vendorName)}</span>
+          <span class="badge ${item.technology === 'MEMS' ? 'b-mems' : 'b-quartz'}">${esc(item.technology)}</span>
+          <span class="badge b-quartz">${esc(item.category)}</span>
+          ${item.aecQ ? `<span class="badge" style="background:#fef3c7;color:#92400e;">AEC-Q</span>` : ''}
+          <div class="s-title" style="margin-top:4px;">${esc(item.series)} <span style="font-size:12px;font-weight:600;color:var(--muted);">— ${esc(item.subCategory)}</span></div>
+        </div>
+        <button class="btn btn-sm" onclick="testInSim('${esc(item.vendorId === 'txc' ? 'TXC ' + item.series : item.series)}')">Cross →</button>
+      </div>
+      <div class="meta-row">
+        <div class="meta-box"><span>Frequency</span><strong>${esc(item.frequency)}</strong></div>
+        <div class="meta-box"><span>Packages</span><strong>${esc(pkgs)}</strong></div>
+        <div class="meta-box"><span>Output / VDD</span><strong>${esc(asArr(item.outputs).join('/') || 'Passive')} · ${esc(asArr(item.voltages).join('/') || 'Passive')}</strong></div>
+        <div class="meta-box"><span>Temp / Jitter</span><strong>${item.minTempC}~+${item.maxTempC}°C ${item.jitterFsTyp ? '· ' + item.jitterFsTyp + ' fs' : ''}</strong></div>
+      </div>
+      <div class="app-box">
+        <div style="font-weight:800;color:var(--primary-dark);margin-bottom:3px;">
+          Applications Served: ${verts.map(v => `<span class="badge b-vert">${esc(v.toUpperCase())}</span>`).join(' ')}
+        </div>
+        <div>${subApps.map(a => '• ' + esc(a)).join('<br>')}</div>
+        ${ifaces.length ? `<div style="margin-top:4px;font-size:11.5px;color:var(--muted);"><strong>Interfaces:</strong> ${esc(ifaces.join(' · '))}</div>` : ''}
+      </div>
+      <div>
+        <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:4px;">CURATED MERCURY EQUIVALENTS:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;">${pref.map(m => `<span class="badge b-merc">${esc(m)}</span>`).join('')}</div>
+      </div>
+      ${caveats.length ? `<div class="caveat-box"><strong>Caveats:</strong> ${esc(caveats[0])}</div>` : ''}
+      ${gaps.length ? `<div style="font-size:11.5px;color:var(--red);"><strong>⚑ Known Gaps:</strong> ${esc(gaps.join('; '))}</div>` : ''}
+      ${internalMode ? `<div class="internal-box">
+        <strong>🛠 Internal FAE Battlecard:</strong> ${esc(item.crossGuidance.mercuryAdvantageInternal)}
+        ${item.sourceRef && item.sourceRef.localPdf ? `<div style="margin-top:4px;font-family:var(--mono);font-size:11px;">Local PDF: competitor_db/${esc(item.sourceRef.localPdf)}</div>` : ''}
+      </div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function testInSim(query) {
+  document.getElementById('simInput').value = query;
+  switchTab('sim');
+}
+function setSim(query) {
+  document.getElementById('simInput').value = query;
+  runSim();
+}
+
+function runSim() {
+  const q = document.getElementById('simInput').value.trim();
+  const s = Engine.createSession('en');
+  const res = Engine.processTurn(s, q, { forceRecommend: true });
+  const cx = res.competitorCross;
+  const out = document.getElementById('simOutput');
+  if (!cx) {
+    out.innerHTML = `<div class="card">No competitor part detected in <code>${esc(q)}</code>. Try a SiTime (<code>SiT8008...</code>), TXC (<code>7C-48.000MBE-T</code>, <code>TXC 7M</code>), or NDK (<code>NX3225GA-25.000M</code>) part number.</div>`;
+    return;
+  }
+  const top = res.recommendations && res.recommendations[0];
+  const cmp = top ? Cross.buildComparison(cx, top) : null;
+
+  out.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div>
+          <span class="badge b-sitime">${esc(cx.vendorName)}</span>
+          <strong style="font-size:17px;margin-left:6px;"><code>${esc(cx.matchedPN)}</code> — ${esc(cx.subCategory)}</strong>
+        </div>
+        ${cmp ? `<span class="badge" style="background:${cmp.verdict.bg};color:${cmp.verdict.color};font-size:12.5px;padding:4px 12px;">${esc(cmp.verdict.en)}</span>` : ''}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+        ${(cx.decodedFields || []).map(f => `<span style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:3px 8px;font-size:12px;"><strong>${esc(f.field)}:</strong> <code>${esc(f.code)}</code> → ${esc(f.meaning)}</span>`).join('')}
+      </div>
+      <div class="app-box" style="margin-bottom:12px;">
+        <strong>🎯 Applications Served:</strong> ${(cx.applications.verticals || []).map(v => `<span class="badge b-vert">${esc(v.toUpperCase())}</span>`).join(' ')}
+        <div style="margin-top:4px;">${(cx.applications.subApplications || []).map(a => '• ' + esc(a)).join('<br>')}</div>
+      </div>
+      ${cmp ? `<div style="overflow-x:auto;border:1px solid var(--border);border-radius:8px;margin-bottom:12px;">
+        <table>
+          <thead><tr><th>Parameter</th><th>${esc(cx.vendorName)} ${esc(cx.competitorSeries)}</th><th>#1 Mercury: ${esc(top.item.series)}</th><th>Status</th></tr></thead>
+          <tbody>${cmp.rows.map(r => `<tr><td><strong>${esc(r.spec)}</strong></td><td>${esc(r.comp)}</td><td>${esc(r.merc)}</td><td><strong>${esc(r.status.toUpperCase())}</strong></td></tr>`).join('')}</tbody>
+        </table>
+      </div>` : ''}
+      ${(cx.gapReasons || []).length ? `<div style="background:#fee2e2;color:#991b1b;padding:10px 12px;border-radius:8px;margin-bottom:12px;font-size:12.5px;"><strong>⚑ Honest Spec Gaps Detected:</strong><ul style="margin:4px 0 0;padding-left:18px;">${cx.gapReasons.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
+      ${internalMode && cx.internalOnly ? `<div class="internal-box" style="margin-bottom:12px;"><strong>🛠 Internal FAE / BD Battlecard:</strong> ${esc(cx.internalOnly.mercuryAdvantage)} ${cx.internalOnly.localPdf ? '<br><code>Local Audit PDF: competitor_db/' + esc(cx.internalOnly.localPdf) + '</code>' : ''}</div>` : ''}
+      <h3 style="margin:12px 0 8px;">Top Mercury Crystal Cross Recommendations</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
+        ${(res.recommendations || []).map(r => `<div style="border:1.5px solid ${r.rank===1?'#0284c7':'#e2e8f0'};background:${r.rank===1?'#f0f9ff':'#fff'};border-radius:10px;padding:12px;">
+          <div style="font-weight:800;">#${r.rank} Series <code>${esc(r.item.series)}</code> (${r.score}% Match)</div>
+          <div style="font-family:var(--mono);font-size:15px;font-weight:900;color:var(--primary-dark);margin:6px 0;">${esc(r.mpn)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">${esc(r.item.dimensions)} · ${esc(r.item.output || 'Passive')} · ${esc(r.stabLabel)}</div>
+          <a class="btn btn-green btn-sm" href="${r.item.pdfUrl}" target="_blank" rel="noopener">Official Mercury PDF ↓</a>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+renderKPIs();
+renderCatalog();
+</script>
+</body>
+</html>

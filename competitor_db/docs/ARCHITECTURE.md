@@ -1,0 +1,137 @@
+# Mercury Crystal — Competitor Product Database & Cross-Reference Architecture
+
+**Version:** 1.0.0  
+**Initial Vendors Covered:** SiTime (MEMS), TXC Corporation (Quartz), NDK / Nihon Dempa Kogyo (Quartz)  
+**Product Lines Covered:** Quartz Crystal (MHz & 32.768 kHz), Clock Oscillator (CMOS, Differential LVPECL/LVDS/HCSL/LPHCSL, SSXO, 32.768 kHz), VCXO, TCXO / VCTCXO / Super-TCXO, and Automotive AEC-Q100/Q200 variants.
+
+---
+
+## 1. System Architecture & Folder Structure
+
+To guarantee **zero part-number hallucination**, **offline/Stage-2 portability** (`file:///` and `mercury-crystal.com`), and **effortless onboarding of future competitors** (Epson, Abracon, Kyocera AVX, Taitien, ECS, IQD, Jauch), the competitor database follows a strict **Data / Decoder / Engine** separation of concerns:
+
+```
+c:\Users\MEC-User\Documents\Data\Analysis\
+├── competitor_db/
+│   ├── schema/
+│   │   └── competitor_product.schema.json    # JSON Schema (Draft 2020-12) contract
+│   ├── vendors/                              # Modular pure-data source files (1 file = 1 vendor)
+│   │   ├── sitime.json                       # 17 series (MEMS XO, Diff, SSXO, 32kHz, VCXO, Super-TCXO, Auto)
+│   │   ├── txc.json                          # 18 series (MHz/kHz Crystals, CMOS/Diff XO, VCXO, TCXO, Auto)
+│   │   └── ndk.json                          # 16 series (MHz/kHz Crystals, CMOS/Diff SPXO, VCXO, TCXO, Auto)
+│   ├── sources/                              # LOCAL-ONLY official reference PDFs (audit trail; NEVER deployed publicly)
+│   │   ├── sitime/
+│   │   ├── txc/                              # 23 verified official TXC datasheets
+│   │   └── ndk/                              # 8 verified official NDK datasheets + master catalog
+│   ├── scripts/
+│   │   ├── fetch_reference_pdfs.ps1          # Downloads & verifies %PDF- headers for local reference library
+│   │   └── build_competitor_db.ps1           # Validates schema + Mercury catalog integrity -> compiles UMD bundle
+│   ├── docs/
+│   │   ├── ARCHITECTURE.md                   # This document (structure, MPN rules, algorithm, gaps, security)
+│   │   ├── ADDING_COMPETITORS.md             # Step-by-step playbook for adding new competitor vendors
+│   │   └── competitor_db_explorer.html       # Interactive offline HTML database browser & live cross simulator
+│   ├── competitor_db_compiled.json           # Unified JSON export for backend/PHP/Python analytics
+│   ├── mercury_competitor_db.js              # Compiled UMD data bundle (window.MercuryCompetitorDB)
+│   └── mercury_competitor_cross.js           # Canonical UMD MPN decoder & hybrid cross-reference adapter
+└── chatbot/
+    ├── mercury_catalog.js                    # Mercury 286-series official catalog (UMD)
+    ├── mercury_competitor_db.js              # Synced UMD competitor data bundle
+    ├── mercury_competitor_cross.js           # Synced UMD competitor decoder + comparison engine
+    ├── mercury_fae_engine.js                 # Core bilingual NLU, parametric scorer & MPN builder
+    ├── mercury_chatbot.html                  # Stage 1 Full-Page Studio + Dual-Safe Public/Internal FAE toggle
+    ├── mercury_chat_widget.js                # Stage 2 portable floating widget (always Public-safe)
+    └── sync_competitor_db.ps1                # One-command wrapper to recompile & sync competitor DB
+```
+
+---
+
+## 2. Data Model & Application Information Schema
+
+Every vendor file in `competitor_db/vendors/<vendor>.json` conforms to [`competitor_product.schema.json`](../schema/competitor_product.schema.json) and is validated by `build_competitor_db.ps1` against **Mercury's live 286-series catalog** (ensuring zero typos in `preferredMercurySeries`).
+
+### Key Schema Sections per Competitor Series
+
+| Section | Fields | Purpose in Chatbot & FAE Workflows |
+| :--- | :--- | :--- |
+| **Identity** | `id`, `series`, `aliases`, `technology`, `category`, `subCategory`, `status` | Exact prefix & alias lookup (`SiT8008`, `7M`, `NX3225GA`) plus MEMS vs. Quartz transition flagging. |
+| **Electrical & Mechanical** | `frequency`, `freqRangesMHz`, `packages[]`, `voltages`, `outputs`, `stabilityPpmOptions`, `stabilityPpbOptions`, `minTempC`, `maxTempC`, `jitterFsTyp`, `powerTyp`, `loadCapPfOptions`, `pullRangePpm`, `aecQ`, `pinout` | Feeds deterministic parametric slot mapping and generates the side-by-side Competitor vs. Mercury spec diff table. |
+| **Applications Served** | `applications.verticals`, `applications.subApplications`, `applications.targetInterfaces`, `applications.designWinDrivers` | Captures **which markets, end-equipment, protocols/ICs, and design reasons** each competitor solution serves—surfaced directly inside the chatbot cross card and HTML explorer so FAEs & BD immediately see the customer's application context. |
+| **Hybrid Cross Guidance** | `crossGuidance.preferredMercurySeries`, `defaultPriority`, `dropInCaveats`, `mercuryAdvantageInternal`, `knownGapConditions` | Curated engineering rules that complement parametric scoring, highlight mechanical/pinout caveats, isolate internal BD talking points, and flag honest portfolio gaps. |
+| **Audit Provenance** | `sourceRef.datasheetUrl`, `localPdf`, `localPdfVerified`, `verifiedDate` | Local audit trail verified against disk on every build. |
+
+---
+
+## 3. Deterministic MPN Decoding Algorithm
+
+Customers paste either a **series name** (`SiT8008`, `TXC 7C`, `NDK NX3225GA`) or a **full orderable competitor MPN**. The decoder (`MercuryCompetitorCross.decodeCompetitorPN`) runs a prioritized, false-positive-safe pipeline:
+
+1. **Custom Vendor Decoders (`registerVendorDecoder`)**: Hook for future vendor-specific parsers.
+2. **SiTime MPN Parser (`\bSiT\d{4,5}...`)**:
+   - **Revision + Temp Grade** (`SiT8008B`**`I`**): `C` = -20~+70°C, `I` = -40~+85°C, `E` = -40~+105°C, `A`/`M` = -40~+125°C (AEC-Q Grade 1), `G`/`H` = -40~+150°C (Grade 0).
+   - **Block 2 — Single-Ended** (e.g., `-73-`): Digit 1 = Package (`7`=2016, `1`=2520, `2`=3225, `3`/`5`=5032, `8`/`4`=7050), Digit 2 = Stability (`1`=±20, `2`=±25, `3`=±50, `8`=±30 ppm).
+   - **Block 2 — Differential** (e.g., `SiT9501AI-2B3-33N156.250000`): Char 1 = Output (`1`=LVPECL, `2`=LVDS, `3`=HCSL, `4`=LPHCSL), Char 2 = Package (`P`=2016, `A`=2520, `B`=3225, `C`=5032, `E`=7050), Char 3 = Stability.
+   - **Block 2 — Super-TCXO / CSP** (e.g., `FQ`, `FK`, `JE`/`J4`): Maps 10-pad 5032 Stratum-3 stability (`±100 ppb`) or `1.5×0.8 mm CSP`.
+   - **Block 3 — Supply & Pin 1** (e.g., `-33E-`, `-18S-`, `-YYN-`): `18`=1.8V, `25`=2.5V, `28`=2.8V, `30`=3.0V, `33`=3.3V, `XX`=2.5~3.3V, `YY`=1.8~3.3V; `E`=OE, `S`=Standby, `N`=NC.
+   - **Frequency**: Parses up to 6 decimal places (e.g., `48.000000` -> `48 MHz`, `32.768` on `SiT15xx` -> `32.768 kHz`).
+3. **TXC MPN Parser**:
+   - **Full MPN** (`7M-24.000MAAJ-T`, `7C-48.000MBE-T`, `7L-26.000MB-T`, `9HT10-32.768KDZF-T`): Unambiguous hyphenated frequency match.
+   - **Crystal Suffix `[Tol][Stab+Temp][CL]`**: Decodes tolerance (`A`=±30, `D`=±20, `E`=±10 ppm), stability/temp (`A/B/D`=-20~70°C, `F/G/H`=-40~85°C, `J/K`=-40~125°C), and Load Capacitance (`B`=6pF, `Y`=7pF, `V`=8pF, `Q`=10pF, `E`=12pF, `I`=16pF, `J`=18pF, `K`=20pF, `D`=12.5pF).
+   - **Oscillator Suffix `[VDD][Stab+Temp]`**: Decodes supply (`A`=5.0V, `B`=3.3V, `C`=2.5V, `D`=1.8V, `E`=2.8V) and stability/temp (`A/B/C`=-10~70°C, `D/E/F`=-40~85°C, `G`=+105°C, `H`=+125°C).
+   - **Bare 2-Char Series Protection**: Short TXC codes (`AM`, `AV`, `BB`, `7M`, `7C`) NEVER trigger on ordinary English text (e.g., *"I am seeking..."*). Bare series codes only match when TXC/TCX/台灣晶技 or explicit cross-reference intent is present.
+4. **NDK MPN Parser (`\b(NX|NZ|NT|NP|NV)(\d{4})([A-Z]{0,3})...`)**:
+   - Extracts exact 4-digit metric footprint (`1612`, `2016`, `2520`, `3215`, `3225`, `5032`, `7050`) directly from the series prefix.
+   - Maps Differential Output suffixes (`NP...SA`=LVPECL, `SB`=LVDS, `SC`=HCSL) and Automotive AEC-Q suffixes (`SH`/`SHA`/`GD`=+125°C, `NT2016SE`=+105°C).
+
+---
+
+## 4. Hybrid Cross-Reference Matching & Honest Verdict Grading
+
+Once decoded, the engine bridges directly into `MercuryFAEEngine`:
+
+```
+Customer Input (MPN / Series / Natural Language)
+       │
+       ▼
+[1] MercuryCompetitorCross.decodeCompetitorPN(text)
+       │  • Extracts category, freqMHz, dimCode, voltage, output, maxTempC, stability, CL
+       │  • Attaches applications, dropInCaveats, knownGapConditions, preferredMercurySeries
+       ▼
+[2] MercuryFAEEngine.extractSlotsFromText() + scoreCatalog()
+       │  • Merges decoded competitor specs with any extra user overrides (e.g. "switch to 1.8V")
+       │  • Filters & scores all 286 official Mercury series (boosts vetted preferredMercurySeries)
+       │  • Clarifies ONLY truly missing parameters (e.g. volume vs. quick-turn, or missing CL/VDD)
+       ▼
+[3] MercuryFAEEngine.buildOfficialMPN()
+       │  • Constructs exact, verified orderable Mercury P/N (zero hallucination)
+       ▼
+[4] MercuryCompetitorCross.buildComparison(cross, topRecommendation)
+       │  • Generates Side-by-Side Spec Diff Table (Match / ★ Better / ⚠ Check / ⚑ Gap)
+       │  • Assigns honest engineering verdict:
+       │      ✓ DROP_IN    — Same footprint, temp, output, tech; zero hard caveats
+       │      ⚠ NEAR_CROSS — Compatible electrical/footprint fit; check MEMS-vs-Quartz, Z-height, or 2-pad vs 4-pad
+       │      ⚑ SPEC_GAP   — Hard gap detected (footprint, Grade 0 +150°C, Stratum-3 ±100ppb, +125°C Diff XO)
+       ▼
+[5] Dual-Safe UI Rendering (Public Mode vs. Internal FAE Mode)
+```
+
+### Documented Honest Portfolio Gaps (Auto-Flagged as `SPEC_GAP`)
+
+| Competitor Feature | Example Series | Mercury Reality & Chatbot Behavior |
+| :--- | :--- | :--- |
+| **1.5×0.8 mm CSP / SOT23-5 Packages** | SiT1532, SiT1552, SiT2018 | Flags footprint gap; relaxes package to recommend Mercury ceramic SMD (`ME21T` 2012, `MER32T` 3225, `HY22` 2520) for PCB spin. |
+| **1612 MHz TCXO** | NDK NT1612AA | Flags footprint gap; recommends closest 2016 TCXO `(V)M21S` with layout-change notice. |
+| **Stratum-3 ±100–280 ppb TCXO** | SiT5356, TXC 7P / 7N | Flags stability gap; highlights Mercury standard `(V)M53S` (±1.0 ppm) vs. `OC51T`/`OC51S` Mini SMD OCXO (±20 ppb, 9.7×7.5 mm, 0.4W) or custom factory RFQ. |
+| **Automotive Grade 0 (+150°C)** | SiT8924 (G/H), NDK NX3225GD | Flags +150°C gap; surfaces Mercury +125°C Grade 1 (`HY` / Crystal Temp Code `L`) + Factory Engineering review CTA. |
+| **+125°C Differential AEC-Q100** | SiT9396 / SiT9397 | Flags +125°C differential gap; recommends `H_EK` (98 fs, -40~+105°C) where cabin ambient ≤+105°C. |
+| **+105°C Automotive TCXO** | NDK NT2016SE, SiT5156 (+105°C) | Flags +105°C TCXO gap; recommends `(V)M21S` / `(V)M53S` (-40~+85°C) + Factory qualification notice. |
+
+---
+
+## 5. Dual-Safe Deployment Security Model (Stage 1 Local vs. Stage 2 Public Website)
+
+1. **Competitor Source PDFs (`competitor_db/sources/`) are LOCAL-ONLY:**
+   - Never upload `competitor_db/sources/` to `mercury-crystal.com`. They serve strictly as an internal FAE audit & verification library.
+   - Public chatbot UI links **ONLY Mercury Crystal's official datasheets** (`https://www.mercury-crystal.com/upload/...`).
+2. **Public Mode vs. Internal FAE Mode:**
+   - **Public Website Mode (Default in `mercury_chatbot.html` and hardcoded in `mercury_chat_widget.js`):** Displays neutral technical decoding, applications served, side-by-side spec comparison, and honest caveats/gaps.
+   - **Internal FAE Mode (Toggleable in Stage 1 Studio):** Unlocks `internalOnly.mercuryAdvantage` (Quartz-vs-MEMS selling points, competitive battlecard positioning) and local reference PDF audit paths for Mercury Sales & FAE teams.

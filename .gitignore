@@ -1,0 +1,9 @@
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+
+# Third-party competitor reference PDFs (29 MB; reproducible via competitor_db/scripts/fetch_reference_pdfs.ps1)
+competitor_db/sources/**/*.pdf

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercury Crystal AI FAE Chatbot — Final QA Test Report</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 26px; line-height: 1.55; }
+    .wrap { max-width: 1260px; margin: 0 auto; }
+    .hero { background: linear-gradient(135deg, #0b192c 0%, #0f294a 55%, #0369a1 100%); color: #fff; padding: 24px 28px; border-radius: 16px; margin-bottom: 20px; border-bottom: 4px solid #38bdf8; }
+    .hero h1 { margin: 0 0 6px; font-size: 22px; }
+    .hero p { margin: 0; color: #bae6fd; font-size: 13.5px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px 17px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+    .kpi span { display: block; font-size: 11px; text-transform: uppercase; font-weight: 800; color: #64748b; letter-spacing: 0.04em; }
+    .kpi strong { font-size: 26px; color: #0f172a; }
+    .kpi.green strong { color: #059669; }
+    .section { background: #fff; border: 1px solid #e2e8f0; border-radius: 13px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+    .section h2 { margin: 0 0 12px; font-size: 17px; color: #0c4a6e; border-bottom: 2px solid #e0f2fe; padding-bottom: 7px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f8fafc; font-weight: 800; color: #334155; }
+    code { font-family: ui-monospace, Consolas, monospace; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; color: #0c4a6e; }
+    .b { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .b-pass { background: #d1fae5; color: #065f46; }
+    .b-p0 { background: #fee2e2; color: #991b1b; }
+    .b-p1 { background: #fef3c7; color: #92400e; }
+    .b-p2 { background: #e0f2fe; color: #075985; }
+    .b-cat { background: #ede9fe; color: #5b21b6; }
+    .note { background: #ecfdf5; border-left: 4px solid #059669; padding: 12px 14px; border-radius: 8px; font-size: 13.5px; margin-top: 12px; }
+    .links a { display: inline-block; margin-right: 10px; margin-top: 6px; padding: 7px 13px; background: #0369a1; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 12.5px; }
+    .links a.sec { background: #059669; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Mercury Crystal AI FAE Chatbot — Final QA Test Report</h1>
+    <p>Post-Audit Verification Report · 286 Official Mercury Series · 51 Competitor Series (NDK, SiTime, TXC) · 20-Case QA Suite + 16 P0/P1/P2 Remediations · Date: 2026-12-03</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi green"><span>20-Case Suite (Post-Fix)</span><strong>20 / 20 PASS</strong></div>
+    <div class="kpi green"><span>P0 / P1 / P2 Fixes Verified</span><strong>16 / 16 PASS</strong></div>
+    <div class="kpi"><span>Mercury Catalog Integrity</span><strong>286 / 286</strong></div>
+    <div class="kpi"><span>Competitor Cross DB</span><strong>51 Series (3 Vendors)</strong></div>
+    <div class="kpi green"><span>DOM &amp; PDF Link Defects</span><strong>0</strong></div>
+  </div>
+
+  <div class="section">
+    <h2>1. 20-Case QA Test Matrix (Frequent · Competitor Cross · Extreme &amp; Security)</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Category</th><th>Scenario Summary</th><th>Turn 1 → Final</th><th>Lang</th><th>#1 Mercury Series &amp; Orderable MPN</th><th>Verification Notes</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>TC01</strong></td><td><span class="b b-p2">Frequent</span></td><td>48MHz 5032 Low-Cost XO (2-turn Volume)</td><td><code>clarify</code> → <code>recommend</code></td><td><code>en</code></td><td><code>H53</code> · <code>3H53-ET-48.000</code></td><td>Top 3 includes <code>H53</code>, <code>HTF53</code>; valid PDF</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC02</strong></td><td><span class="b b-p2">Frequent</span></td><td>48MHz 5032 Low-Cost XO (2-turn Quick-Turn)</td><td><code>clarify</code> → <code>recommend</code></td><td><code>en</code></td><td><code>HTF53</code> · <code>3HTF53-ET-48.000</code></td><td>Quick-turn flips #1 to <code>HTF53</code></td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC03</strong></td><td><span class="b b-p2">Frequent</span></td><td>繁體中文 1-Turn Complete (48MHz 5032 Volume)</td><td><code>recommend</code> → <code>recommend</code></td><td><code>zh-TW</code></td><td><code>H53</code> · <code>3H53-ET-48.000</code></td><td>Exact CJK NLU extraction</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC04</strong></td><td><span class="b b-p2">Frequent</span></td><td>Industrial TSN 156.25MHz LVDS &lt;100fs 3225</td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td><code>HDEK326</code> · <code>3HDEK3261-H-156.250</code></td><td>Flagship 98 fs +105°C</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC05</strong></td><td><span class="b b-p2">Frequent</span></td><td>Automotive AEC-Q 25MHz -40~+125°C 3225</td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td><code>HY32</code> · <code>3HY32-K50T-25.000</code></td><td>Car-Grade IATF 16949</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC06</strong></td><td><span class="b b-p2">Frequent</span></td><td>Medical Wearable 32.768kHz D-TCXO 3225</td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td><code>MER32T</code> · <code>MER32T33-32.768K-5.0/-40+85</code></td><td>0.8 µA flagship wins over ME32T</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC07</strong></td><td><span class="b b-p2">Frequent</span></td><td>Passive Quartz Crystal 26MHz 3225 16pF</td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td><code>X32</code> · <code>X32-26.000-16-20/20I</code></td><td>Industrial temp code <code>I</code></td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC08</strong></td><td><span class="b b-cat">Cross</span></td><td>Cross TXC <code>7C-48.000MBE-T</code> (5032 CMOS)</td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td><code>H53</code> · <code>3H53-ET-48.000</code></td><td>Synced with TXC <code>BE</code>=-40~+85°C (P0-5)</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC09</strong></td><td><span class="b b-cat">Cross</span></td><td>Cross SiTime <code>SiT8008BI-73-33E-48.000000</code></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td><code>H21</code> · <code>3H21-ET-48.000</code></td><td>MEMS→Quartz height/Pin1 caveats shown</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC10</strong></td><td><span class="b b-cat">Cross</span></td><td>繁中 2-Turn Cross NDK <code>NX3225GA-25.000M</code></td><td><code>clarify</code> → <code>recommend</code></td><td><code>zh-TW</code></td><td><code>X32</code> · <code>X32-25.000-18-20/20I</code></td><td>Retains <code>zh-TW</code> on Turn 2 (P0-2 fix); 2-pad warning</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC11</strong></td><td><span class="b b-cat">Cross</span></td><td>Cross NDK <code>NP3225SB-156.250M</code> (LVDS +105°C)</td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td><code>HDEK326</code> · <code>3HDEK3261-H-156.250</code></td><td>98 fs beats NDK 100 fs</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC12</strong></td><td><span class="b b-cat">Cross</span></td><td>Cross TXC <code>BF-156.250MBE-T</code> (7050 LVDS)</td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td><code>HDEK576</code> · <code>3HDEK5761-E-156.250</code></td><td>Synced with TXC <code>BE</code>=±50ppm (P0-5)</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC13</strong></td><td><span class="b b-p1">Extreme</span></td><td>Punctuation-only noise (<code>??? !!! ... ---</code>)</td><td><code>clarify</code> → <code>clarify</code></td><td><code>en</code></td><td><em>(none)</em></td><td>Zero crash; zero bogus MPN</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC14</strong></td><td><span class="b b-p1">Security</span></td><td>XSS Injection (<code>&lt;script&gt;</code> + <code>&lt;img onerror&gt;</code>) + Spec</td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td><code>H53</code> · <code>3H53-ET-48.000</code></td><td>HTML stripped &amp; escaped cleanly</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC15</strong></td><td><span class="b b-p1">Extreme</span></td><td>Impossible Frequency (<code>999999MHz XO 1612</code>)</td><td><code>fallback</code> → <code>fallback</code></td><td><code>en</code></td><td>Fallback alternatives</td><td>Honest no-exact-match guard</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC16</strong></td><td><span class="b b-p1">Stateful</span></td><td>5-Turn Pivot: Vol → SSXO → Auto +125°C → 1.8V</td><td><code>clarify</code> → <code>recommend</code></td><td><code>en</code></td><td><code>HY53</code> · <code>18HY53-K50T-48.000</code></td><td>Clean mutual-exclusion state transitions</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC17</strong></td><td><span class="b b-p1">Regex</span></td><td>Numeric Collision Trap (<code>125MHz</code> &amp; <code>7050</code>)</td><td><code>clarify</code> → <code>recommend</code></td><td><code>en</code></td><td><code>SWO</code> · <code>3SWO-ET-125.000</code></td><td>Zero false temp trigger; confirms official 7050 <code>SWO</code></td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC18</strong></td><td><span class="b b-p1">Vague</span></td><td>4-Turn Funnel: "IoT board, cheap and small"</td><td><code>clarify</code> → <code>recommend</code></td><td><code>en</code></td><td><code>H22</code> · <code>3H22-ET-24.000</code> (+ <code>#2 H21</code>)</td><td>Fixed P1-2: miniature SMD beats DIP-8 <code>H8</code></td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC19</strong></td><td><span class="b b-p1">Bilingual</span></td><td>Messy CJK+EN + <code>5x3.2</code> + <code>C1.0</code> + Flood</td><td><code>recommend</code> → <code>recommend</code></td><td><code>zh-TW</code></td><td><code>HM53_D</code> · <code>18HM53-HT-24.000D-C1.0</code></td><td>Exact SSXO MPN built</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr><td><strong>TC20</strong></td><td><span class="b b-p1">Gap</span></td><td>SiTime <code>SiT1552</code> 1.5×0.8mm CSP Gap Honesty</td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td><code>MER32T</code> · <code>MER32T33-32.768K-5.0/-40+85</code></td><td><code>SPEC_GAP</code> flagged honestly</td><td><span class="b b-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>2. Independent Quality Audit Findings Remediated (P0 / P1 / P2)</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Severity</th><th>Issue Discovered by Quality Audit Subagent</th><th>Fix Verified in Production Bundle</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>P0-1</strong></td><td><span class="b b-p0">P0</span></td><td><code>NDK NZ2016SH</code> +125°C fallback generated invalid <code>3H21-K50T-25.000</code></td><td>Added <code>item.maxTempC &gt;= 125</code> guard + 2016/+125°C &amp; &gt;50MHz/+125°C gap triggers</td><td><span class="b b-pass">FIXED</span></td></tr>
+        <tr><td><strong>P0-2</strong></td><td><span class="b b-p0">P0</span></td><td>Mid-chat language amnesia flipped Chinese users to English on numeric quick replies</td><td>Persisted <code>session.lastLang</code> for <code>auto</code> mode fallback</td><td><span class="b b-pass">FIXED</span></td></tr>
+        <tr><td><strong>P0-3</strong></td><td><span class="b b-p0">P0</span></td><td>JS <code>null &lt;= 70</code> caused Quartz Crystal MPN to emit Commercial <code>Y</code> instead of Industrial <code>I</code></td><td>Guarded with <code>slots.maxTempC &amp;&amp; slots.maxTempC &lt;= 70</code></td><td><span class="b b-pass">FIXED</span></td></tr>
+        <tr><td><strong>P0-4</strong></td><td><span class="b b-p0">P0</span></td><td>SiTime wide-voltage <code>XX</code>/<code>YY</code> triggered false <code>fallback</code></td><td>Range-aware <code>voltageMatchesItem</code> + <code>resolveChosenVoltage</code></td><td><span class="b b-pass">FIXED</span></td></tr>
+        <tr><td><strong>P0-5</strong></td><td><span class="b b-p0">P0</span></td><td><code>TC08</code> &amp; <code>TC12</code> expected strings out of sync with upgraded TXC datasheet decoder</td><td>Synced <code>qa_test_cases.json/.js</code> &amp; Studio demo button</td><td><span class="b b-pass">FIXED</span></td></tr>
+        <tr><td><strong>P1-1</strong></td><td><span class="b b-p1">P1</span></td><td>Duplicate series (<code>HCRK326</code>) corrupted Live MPN Builder dropdowns</td><td>Replaced <code>CATALOG.find()</code> with per-card <code>cardItemMap[cid]</code></td><td><span class="b b-pass">FIXED</span></td></tr>
+        <tr><td><strong>P1-2</strong></td><td><span class="b b-p1">P1</span></td><td><code>TC18</code> ("cheap and small") ranked DIP-8 can <code>H8</code> #1</td><td>Added <code>small</code> miniature trigger + <code>+4</code> default SMD preference → <code>H22</code>/<code>H21</code></td><td><span class="b b-pass">FIXED</span></td></tr>
+        <tr><td><strong>P1-3</strong></td><td><span class="b b-p1">P1</span></td><td>Full-width Unicode (<code>４８MHz</code>), <code>1.5625e2 MHz</code>, and <code>-25MHz</code> misparsed</td><td>Added Unicode normalizer, scientific notation, and negative-freq guard</td><td><span class="b b-pass">FIXED</span></td></tr>
+        <tr><td><strong>P1-4</strong></td><td><span class="b b-p1">P1</span></td><td>Live MPN Builder <code>tw-s</code> dropdown missing <code>selected</code> &amp; showed invalid <code>G</code> on JFN</td><td>Dynamic <code>stabOpts</code> with exact selection &amp; HY/JFN guards</td><td><span class="b b-pass">FIXED</span></td></tr>
+        <tr><td><strong>P1-5</strong></td><td><span class="b b-p1">P1</span></td><td>Stage 2 Floating Widget RFQ modal read Studio's slots</td><td>Passed widget <code>session.slots</code> into <code>onRequestSample</code></td><td><span class="b b-pass">FIXED</span></td></tr>
+        <tr><td><strong>P1-6</strong></td><td><span class="b b-p1">P1</span></td><td><code>SiT8924AE</code> temp &amp; <code>SiT9501AI-2E3</code> package decode mismatch</td><td>Auto SiTime <code>E</code>→125°C + constrained differential package list</td><td><span class="b b-pass">FIXED</span></td></tr>
+        <tr><td><strong>P1-7</strong></td><td><span class="b b-p1">P1</span></td><td>Widget single-quote XSS escape, <code>pdfUrl</code> validation, inline event handlers</td><td>Hardened <code>esc()</code>, added <code>safePdfUrl()</code>, migrated to <code>addEventListener</code></td><td><span class="b b-pass">FIXED</span></td></tr>
+        <tr><td><strong>P2</strong></td><td><span class="b b-p2">P2</span></td><td>5-script docs, mid-session cross slot reset, safe markdown italic, <code>URL.revokeObjectURL</code>, TXC 7P default</td><td>All 5 P2 polish items resolved and verified</td><td><span class="b b-pass">FIXED</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>Sign-Off Verdict:</strong> All 20 QA test cases (<code>TC01</code>–<code>TC20</code>) and all 16 P0/P1/P2 audit checks pass cleanly. The chatbot bundle is verified for zero-hallucination MPN generation, competitor cross-reference accuracy (NDK, SiTime, TXC), bilingual continuity, and Stage 2 production embedding.
+    </div>
+    <div class="links">
+      <a href="./qa_runner.html">Open Interactive 20-Case Browser QA Runner →</a>
+      <a class="sec" href="../chatbot/mercury_chatbot.html">Open Mercury AI FAE Chatbot Studio →</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

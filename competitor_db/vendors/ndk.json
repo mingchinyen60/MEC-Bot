@@ -1,0 +1,869 @@
+{
+  "schemaVersion": "1.0.0",
+  "vendor": {
+    "id": "ndk",
+    "name": "NDK",
+    "fullName": "Nihon Dempa Kogyo Co., Ltd.",
+    "aliases": ["NDK", "Nihon Dempa Kogyo", "日本電波工業", "日本电波工业"],
+    "technology": "Quartz",
+    "website": "https://www.ndk.com",
+    "headquarters": "Tokyo, Japan",
+    "positioning": "Tier-1 Japanese quartz leader renowned for high-reliability synthetic quartz blanks, AEC-Q200/Q100 automotive leadership (+125°C/+150°C), ultra-low phase noise differential SPXOs, and mobile/GNSS TCXOs.",
+    "generalCrossNotes": [
+      "Direct Metric Footprint Mapping: NDK series names embed exact metric dimensions (e.g., NX3225 = 3.2×2.5 mm, NZ2520 = 2.5×2.0 mm, NT2016 = 2.0×1.6 mm), making footprint matching to Mercury deterministic and transparent.",
+      "High-Reliability & Automotive Check: NDK excels at +125°C (Grade 1) and +150°C (Grade 0) AEC-Q200/Q100 devices—always check suffix/temp grade carefully before claiming a drop-in cross.",
+      "Supply Chain & Agility Advantage: Mercury Taiwan offers faster prototype turnaround (Next-Day on H_JFN / G_JFN, quick-turn HTF) and flexible direct factory customization vs. longer Japanese Tier-1 lead times."
+    ],
+    "decoderType": "ndk"
+  },
+  "series": [
+    {
+      "id": "ndk-nx1612sa",
+      "series": "NX1612SA",
+      "aliases": ["NX1612AA", "NX1612SD", "NDK NX1612SA"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Ultra-Miniature 1612 MHz Crystal",
+      "status": "Active",
+      "frequency": "24 ~ 80 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 24, "max": 80 }],
+      "packages": [
+        { "dimCode": "1612", "dimensions": "1.6 x 1.2 (H: 0.35 mm)", "lengthMm": 1.6, "widthMm": 1.2, "heightMm": 0.35, "pins": 4, "mountType": "SMD", "vendorCode": "1612" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [10, 15, 20, 30],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [6, 7, 8, 9, 10, 12],
+      "pullRangePpm": null,
+      "aecQ": "NX1612AA variant supports AEC-Q200 (-40~+125°C)",
+      "pinout": "4-pad 1.6×1.2 mm SMD (Pads 1&3=Xtal, Pads 2&4=GND)",
+      "keyFeatures": "Ultra-compact 1.6×1.2×0.35 mm SMD crystal for wireless SoCs and wearables",
+      "tags": ["quartz", "smd", "passive", "miniature", "low-cost", "wearable", "medical"],
+      "applications": {
+        "verticals": ["consumer", "medical", "industrial", "automotive"],
+        "subApplications": [
+          "Smartphones, Wearables, TWS Earbuds & Medical Patches",
+          "BLE, Wi-Fi 6/7, UWB & Thread Wireless Modules (24/32/38.4/40 MHz)",
+          "Compact Automotive BLE/UWB Digital Key Modules (NX1612AA)"
+        ],
+        "targetInterfaces": ["Wireless RF SoC (24/32/38.4/40 MHz)", "UWB / BLE Transceiver"],
+        "designWinDrivers": "Ultra-low 0.35 mm profile and tight ±10 ppm stability in 1612 footprint."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X11"],
+        "defaultPriority": ["low-cost", "miniature"],
+        "dropInCaveats": [
+          "Direct 1612 drop-in to Mercury X11 (24–96 MHz, H: 0.40 mm vs 0.35 mm on NX1612SA). Verify exact CL (Mercury X11 standard 8–32 pF) and AEC-Q200 if crossing NX1612AA."
+        ],
+        "mercuryAdvantageInternal": "Direct 1612 cross via Mercury X11 with strong cost competitiveness and Taiwan supply agility.",
+        "knownGapConditions": ["CL < 8 pF (custom order verification)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/en/products/search/crystal/",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-nx2016sa",
+      "series": "NX2016SA",
+      "aliases": ["NX2016AA", "NX2016SB", "NDK NX2016SA"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Miniature 2016 MHz Crystal",
+      "status": "Active",
+      "frequency": "16 ~ 80 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 16, "max": 80 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.45 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.45, "pins": 4, "mountType": "SMD", "vendorCode": "2016" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [10, 15, 20, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [7, 8, 9, 10, 12, 16, 18],
+      "pullRangePpm": null,
+      "aecQ": "Automotive variants support AEC-Q200 (-40~+125°C)",
+      "pinout": "4-pad 2.0×1.6 mm SMD",
+      "keyFeatures": "Low-profile 2.0×1.6×0.45 mm ceramic SMD crystal for mobile, USB & wireless",
+      "tags": ["quartz", "smd", "passive", "miniature", "low-cost", "industrial", "medical"],
+      "applications": {
+        "verticals": ["consumer", "industrial", "medical", "automotive"],
+        "subApplications": [
+          "Wi-Fi / Bluetooth / Sub-GHz IoT Wireless Modules",
+          "USB Hubs, Type-C Controllers & Embedded MCUs",
+          "Medical Portable Monitors & Automotive In-Cabin Electronics"
+        ],
+        "targetInterfaces": ["MCU Clock (16/24/25 MHz)", "Wi-Fi/BLE (26/38.4/40 MHz)"],
+        "designWinDrivers": "Compact 2016 footprint with proven high-reliability Japanese quartz quality."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X21"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Direct 2016 drop-in to Mercury X21 (16–64 MHz Fund, H: 0.50 mm vs 0.45 mm). Note: if freq > 64 MHz, check X11 or custom X21."
+        ],
+        "mercuryAdvantageInternal": "Pin-for-pin drop-in via Mercury X21 at competitive pricing and shorter lead time.",
+        "knownGapConditions": ["freqMHz > 64 in 2016 footprint"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/images/products/catalog/c_NX2016SA_e.pdf",
+        "localPdf": "sources/ndk/ndk_NX2016SA_crystal.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-nx2520sa",
+      "series": "NX2520SA",
+      "aliases": ["NX2520GD", "NX2520SB", "NDK NX2520SA", "NDK NX2520GD"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Compact 2520 MHz Crystal (Std & Auto)",
+      "status": "Active",
+      "frequency": "12 ~ 80 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 12, "max": 80 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.55 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.55, "pins": 4, "mountType": "SMD", "vendorCode": "2520" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [10, 15, 20, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [8, 10, 12, 16, 18, 20],
+      "pullRangePpm": null,
+      "aecQ": "NX2520GD conforms to AEC-Q200 (-40~+125°C / +150°C)",
+      "pinout": "4-pad 2.5×2.0 mm SMD",
+      "keyFeatures": "2.5×2.0 mm standard & automotive crystal (NX2520SA industrial/mobile; NX2520GD AEC-Q200)",
+      "tags": ["quartz", "smd", "passive", "low-cost", "industrial", "automotive", "125c"],
+      "applications": {
+        "verticals": ["industrial", "automotive", "consumer", "telecom"],
+        "subApplications": [
+          "Wi-Fi / Bluetooth / Ethernet PHY Reference Crystals (25/26/40 MHz)",
+          "Industrial MCUs & Factory Automation Sensors",
+          "Automotive ECUs, CAN-FD & Car Infotainment (NX2520GD)"
+        ],
+        "targetInterfaces": ["MCU Clock (12/16/24 MHz)", "Ethernet PHY (25 MHz)", "Automotive CAN-FD"],
+        "designWinDrivers": "Broadly standardized 2520 crystal across both industrial and automotive BOMs."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X22"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Direct 2520 drop-in to Mercury X22 (12–80 MHz Fund, H: 0.60 mm, Temp Code L up to +125°C). If crossing NX2520GD at +150°C Grade 0, flag as Spec-Gap."
+        ],
+        "mercuryAdvantageInternal": "Direct pin-for-pin drop-in via Mercury X22 (12–80 MHz Fund, temp codes up to L=+125°C).",
+        "knownGapConditions": ["NX2520GD +150°C Grade 0 automotive variant"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/en/products/search/crystal/",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-nx3225ga",
+      "series": "NX3225GA",
+      "aliases": ["NX3225SA", "NX3225GB", "NX3225GD", "NDK NX3225GA", "NDK NX3225GD"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Standard & Automotive 3225 MHz Crystal",
+      "status": "Active",
+      "frequency": "8 ~ 60 MHz (NX3225GD: 7.98 ~ 12 MHz low-freq auto)",
+      "freqRangesMHz": [{ "min": 7.98, "max": 60 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "3225" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [15, 20, 30, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [8, 10, 12, 16, 18, 20],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 (-40~+125°C on GA/SA; up to +150°C on NX3225GD)",
+      "pinout": "2-pad (GA/GD) or 4-pad (SA) 3.2×2.5 mm SMD",
+      "keyFeatures": "Flagship 3.2×2.5×0.75 mm high-reliability industrial & AEC-Q200 automotive crystal",
+      "tags": ["quartz", "smd", "passive", "low-cost", "industrial", "automotive", "aec-q", "125c"],
+      "applications": {
+        "verticals": ["automotive", "industrial", "consumer", "medical"],
+        "subApplications": [
+          "Automotive Engine Control (ECM), Transmission, ABS & TPMS (NX3225GA/GD)",
+          "Industrial PLCs, Robotics & Motor Control MCUs",
+          "Ethernet PHYs, OA/AV Equipment & Medical Monitors"
+        ],
+        "targetInterfaces": ["Automotive MCU (8/16/20/24 MHz)", "Ethernet PHY (25 MHz)", "Industrial MCU"],
+        "designWinDrivers": "High solder-crack resistance, shock/vibration immunity, and AEC-Q200 up to +125°C/+150°C."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X32"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "PAD COUNT CHECK: NDK NX3225GA / NX3225GD are 2-pad 3.2×2.5 mm crystals, whereas Mercury X32 is a 4-pad 3.2×2.5 mm metal-lid crystal! Verify PCB pad layout before drop-in (NX3225SA is 4-pad drop-in).",
+          "If crossing NX3225GD at +150°C Grade 0, flag as Spec-Gap (Mercury X32 max catalog Temp Code L is +125°C)."
+        ],
+        "mercuryAdvantageInternal": "Direct 3225 cross via Mercury X32 (0.70 mm max height vs 0.75 mm, grounded metal lid for better EMI, temp code L up to +125°C). Always flag 2-pad (GA) vs 4-pad (SA/X32) land pattern check!",
+        "knownGapConditions": ["2-pad PCB land pattern (NX3225GA/GD vs 4-pad X32)", "+150°C Grade 0 (NX3225GD)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/images/products/catalog/c_NX3225GA_e.pdf",
+        "localPdf": "sources/ndk/ndk_NX3225GA_crystal.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-nx5032ga",
+      "series": "NX5032GA",
+      "aliases": ["NX5032SA", "NDK NX5032GA"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Standard 5032 MHz Crystal",
+      "status": "Active",
+      "frequency": "8 ~ 50 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 8, "max": 50 }],
+      "packages": [
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.00 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.00, "pins": 2, "mountType": "SMD", "vendorCode": "5032" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [20, 30, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [8, 10, 12, 16, 18, 20],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 option (-40~+125°C)",
+      "pinout": "2-pad (GA) or 4-pad (SA) 5.0×3.2 mm SMD",
+      "keyFeatures": "Rugged 5.0×3.2 mm SMD crystal for industrial & automotive low-ESR MCU clocks",
+      "tags": ["quartz", "smd", "passive", "low-cost", "industrial", "automotive"],
+      "applications": {
+        "verticals": ["industrial", "automotive", "consumer"],
+        "subApplications": [
+          "Industrial Drives, Power Inverters & Legacy Control Boards",
+          "Automotive Body ECUs & Powertrain Control (8–20 MHz)",
+          "AV Equipment & Industrial Printers"
+        ],
+        "targetInterfaces": ["MCU Clock (8–25 MHz)", "CAN / Automotive Bus"],
+        "designWinDrivers": "Low ESR at 8–12 MHz with high mechanical thermal-shock resilience."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["MJ"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Direct 5032 cross to Mercury MJ (8–52 MHz Fund, H: 0.90 mm vs 1.00 mm). Check 2-pad (NX5032GA) vs 4-pad (MJ) PCB land pattern."
+        ],
+        "mercuryAdvantageInternal": "Mercury MJ matches 5032 footprint with lower 0.9 mm profile and up to +125°C (Temp Code L).",
+        "knownGapConditions": ["2-pad PCB land pattern on NX5032GA (verify vs 4-pad MJ)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/en/products/search/crystal/",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-nx3215sa",
+      "series": "NX3215SA",
+      "aliases": ["NX2012SA", "NX2012SE", "NX1610SE", "NDK NX3215SA", "NDK NX2012SA"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "32.768 kHz SMD Tuning Fork Crystal",
+      "status": "Active",
+      "frequency": "32.768 kHz",
+      "freqRangesMHz": [{ "min": 0.032768, "max": 0.032768 }],
+      "packages": [
+        { "dimCode": "3215", "dimensions": "3.2 x 1.5 (H: 0.80 mm)", "lengthMm": 3.2, "widthMm": 1.5, "heightMm": 0.80, "pins": 2, "mountType": "SMD", "vendorCode": "3215" },
+        { "dimCode": "2012", "dimensions": "2.0 x 1.2 (H: 0.55 mm)", "lengthMm": 2.0, "widthMm": 1.2, "heightMm": 0.55, "pins": 2, "mountType": "SMD", "vendorCode": "2012" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [20],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive (0.5 µW max drive)",
+      "loadCapPfOptions": [6, 7, 9, 12.5],
+      "pullRangePpm": null,
+      "aecQ": "Automotive AEC-Q200 variants available",
+      "pinout": "2-pad SMD tuning fork crystal",
+      "keyFeatures": "Low-ESR 32.768 kHz RTC tuning fork crystal in 3215 (NX3215SA) and 2012 (NX2012SA/SE)",
+      "tags": ["quartz", "smd", "passive", "32.768khz", "rtc", "low-power", "medical", "wearable"],
+      "applications": {
+        "verticals": ["medical", "consumer", "industrial", "automotive"],
+        "subApplications": [
+          "Low-Power MCU Real-Time Clocks (RTC) & Sleep Timers",
+          "Medical Wearables, Smart Meters & Portable Monitors",
+          "BLE / Zigbee / LoRa Battery-Powered Sensors"
+        ],
+        "targetInterfaces": ["MCU LSE 32.768 kHz", "External RTC IC"],
+        "designWinDrivers": "Low ESR (70 kOhm typ) ensures fast MCU startup at ultra-low sleep currents."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X3215", "X2012"],
+        "defaultPriority": ["low-cost", "low-power"],
+        "dropInCaveats": [
+          "100% 2-pad drop-in: NX3215SA -> Mercury X3215; NX2012SA/SE -> Mercury X2012. Note: if crossing NX1610SE (1.6×1.0 mm), flag as footprint Spec-Gap (smallest Mercury kHz crystal is X2012 2.0×1.2 mm)."
+        ],
+        "mercuryAdvantageInternal": "Exact 3215 / 2012 drop-in via Mercury X3215 and X2012 with 7–12.5 pF CL options.",
+        "knownGapConditions": ["NX1610SE 1.6×1.0 mm footprint (smallest Mercury kHz crystal is 2012)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/images/products/catalog/c_NX3215SA_e.pdf",
+        "localPdf": "sources/ndk/ndk_NX3215SA_32khz.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-nz2016sh",
+      "series": "NZ2016SH",
+      "aliases": ["NZ2016SA", "NZ2016SEB", "NDK NZ2016SH"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Miniature 2016 CMOS SPXO (Std & Auto)",
+      "status": "Active",
+      "frequency": "1.5 ~ 160 MHz (NZ2016SH: 1.5–160 MHz)",
+      "freqRangesMHz": [{ "min": 1.5, "max": 160 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.70 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.70, "pins": 4, "mountType": "SMD", "vendorCode": "2016" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [25, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 150,
+      "powerTyp": "4 ~ 12 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q100/Q200 (-40~+125°C option)",
+      "pinout": "4-pad std: Pin1=OE/ST, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Ultra-small 2.0×1.6×0.70 mm low-jitter CMOS SPXO with optional -40~+125°C AEC-Q100",
+      "tags": ["quartz", "smd", "cmos", "miniature", "low-jitter", "automotive", "aec-q", "125c"],
+      "applications": {
+        "verticals": ["automotive", "industrial", "medical", "consumer"],
+        "subApplications": [
+          "Compact Automotive Cameras, ADAS Sensors & Infotainment",
+          "Industrial IoT Modules, Machine Vision & Robotics",
+          "Medical Handheld Diagnostics & Wearable Gateways"
+        ],
+        "targetInterfaces": ["MCU / SoC Clock", "Automotive Camera / SerDes", "Ethernet PHY"],
+        "designWinDrivers": "Combines tiny 2016 size with low phase jitter and +125°C AEC-Q capability."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["H21", "HTF21", "HY22"],
+        "defaultPriority": ["low-cost", "miniature"],
+        "dropInCaveats": [
+          "For -40~+85°C industrial/consumer: direct 2016 drop-in to Mercury H21 / HTF21 (verify >54 MHz max freq on H21).",
+          "SPEC-GAP WARNING: For +125°C AEC-Q100 in 2016 footprint, Mercury's smallest Car-Grade HY oscillator is HY22 (2520)—flag footprint gap if +125°C is mandatory."
+        ],
+        "mercuryAdvantageInternal": "Direct 2016 cross via H21/HTF21 for -40~+85°C; if +125°C automotive is needed, pitch HY22 (2520, 150 fs) or request factory check.",
+        "knownGapConditions": ["2016 footprint at +125°C AEC-Q100 (Mercury HY starts at 2520)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/en/products/search/oscillator/",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-nz2520sh",
+      "series": "NZ2520SH",
+      "aliases": ["NZ2520SHA", "NZ2520SA", "NZ2520SD", "NZ2520SB", "NDK NZ2520SH"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "2520 Low-Jitter & Automotive CMOS SPXO",
+      "status": "Active",
+      "frequency": "1.5 ~ 170 MHz",
+      "freqRangesMHz": [{ "min": 1.5, "max": 170 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.90 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.90, "pins": 4, "mountType": "SMD", "vendorCode": "2520" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [25, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 90,
+      "powerTyp": "4 ~ 15 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q100/Q200 (-40~+125°C)",
+      "pinout": "4-pad std: Pin1=OE/ST, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "2.5×2.0×0.90 mm flagship CMOS SPXO, 90 fs typ jitter @ 125 MHz, -40~+125°C AEC-Q100/200",
+      "tags": ["quartz", "smd", "cmos", "ultra-low-jitter", "automotive", "aec-q", "125c", "industrial", "telecom"],
+      "applications": {
+        "verticals": ["automotive", "telecom", "industrial", "medical"],
+        "subApplications": [
+          "Automotive Navigation, ADAS Cameras, Audio & 100BASE-T1 Ethernet",
+          "5G Wireless Modules, Base Stations & Networking Switches",
+          "Industrial Ethernet, Robotics & High-SNR Medical Imaging"
+        ],
+        "targetInterfaces": ["Automotive MCU / Ethernet (25/50 MHz)", "GbE 125 MHz CMOS", "High-SNR ADC/Audio"],
+        "designWinDrivers": "Ultra-low 90 fs CMOS phase jitter paired with AEC-Q100/200 +125°C in 2520."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HY22", "HJN22", "H22", "HTF22"],
+        "defaultPriority": ["low-jitter"],
+        "dropInCaveats": [
+          "Automotive -40~+125°C (<=50 MHz): 100% height & footprint drop-in to Mercury Car-Grade HY22 (2.5×2.0×0.9 mm, 150 fs typ jitter, IATF 16949)!",
+          "Industrial -40~+85°C: drop-in to Mercury HJN22 (ultra-low phase noise CMOS, <=60 MHz) or H22 (up to 160 MHz).",
+          "If crossing >50 MHz at +125°C, verify extended-freq HY capability with Mercury factory."
+        ],
+        "mercuryAdvantageInternal": "HERO CROSS: Mercury HY22 matches NZ2520SH's exact 2.5×2.0×0.9 mm footprint, -40~+125°C Car-Grade rating, and 150 fs jitter—with shorter Taiwan lead time and competitive cost!",
+        "knownGapConditions": ["freqMHz > 50 at +125°C AEC-Q100"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/en/products/search/oscillator/2855_NZ2520SH.html",
+        "localPdf": "sources/ndk/ndk_NZ2520SH_spxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-nz3225sa",
+      "series": "NZ3225SA",
+      "aliases": ["NZ3225SB", "NZ3225SH", "NZ5032SA", "NZ7050SA", "NDK NZ3225SA"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Standard 3225 / 5032 / 7050 CMOS SPXO",
+      "status": "Active",
+      "frequency": "1.5 ~ 160 MHz",
+      "freqRangesMHz": [{ "min": 1.5, "max": 160 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 1.00 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 1.00, "pins": 4, "mountType": "SMD", "vendorCode": "3225" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 4, "mountType": "SMD", "vendorCode": "5032" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.40 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.40, "pins": 4, "mountType": "SMD", "vendorCode": "7050" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3", "5.0"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [25, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 300,
+      "powerTyp": "5 ~ 25 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q100/Q200 options available (-40~+125°C)",
+      "pinout": "4-pad std: Pin1=OE/ST, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Standard industrial & automotive CMOS SPXOs across 3225, 5032, and 7050 packages",
+      "tags": ["quartz", "smd", "cmos", "low-cost", "industrial", "automotive", "125c"],
+      "applications": {
+        "verticals": ["industrial", "automotive", "telecom", "medical"],
+        "subApplications": [
+          "Industrial PLCs, Servo Controllers & Factory Automation",
+          "Automotive Body Control, CAN-FD & In-Cabin Systems",
+          "Networking Switches, Medical Monitors & Test Equipment"
+        ],
+        "targetInterfaces": ["General Purpose CMOS Clock (1.5–160 MHz)", "Ethernet 25/50/125 MHz"],
+        "designWinDrivers": "High-reliability mainstream SMD CMOS SPXOs across all standard footprints."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["H32", "H53", "SWO", "HY32", "HY53", "HY57", "HTF32", "HTF53", "HJN32"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "100% pin-for-pin & height-identical drop-in: Industrial (-40~+85°C) -> H32/H53/SWO; Automotive (-40~+125°C, <=50 MHz) -> HY32/HY53/HY57; Quick-Turn -> HTF32/53/57."
+        ],
+        "mercuryAdvantageInternal": "Seamless drop-in across 3225/5032/7050 with strong cost & lead-time advantage vs. NDK.",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/en/products/search/oscillator/",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-np3225sa",
+      "series": "NP3225SA",
+      "aliases": ["NP2520SA", "NP5032SA", "NDK NP3225SA"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Ultra-Low Jitter Differential LVPECL SPXO (90 fs)",
+      "status": "Active",
+      "frequency": "100 ~ 175 MHz (fundamental / high-freq quartz)",
+      "freqRangesMHz": [{ "min": 100, "max": 175 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.90 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.90, "pins": 6, "mountType": "SMD", "vendorCode": "3225" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.90 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.90, "pins": 6, "mountType": "SMD", "vendorCode": "2520" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 6, "mountType": "SMD", "vendorCode": "5032" }
+      ],
+      "voltages": ["2.5", "3.3"],
+      "outputs": ["LVPECL"],
+      "stabilityPpmOptions": [50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": 90,
+      "powerTyp": "55 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 compliant options",
+      "pinout": "6-pad differential: Pin1=OE, Pin2=NC, Pin3=GND, Pin4=OUT+, Pin5=OUT-, Pin6=VDD",
+      "keyFeatures": "90 fs typ RMS jitter @ 156.25 MHz, LVPECL output, -40~+105°C, 3225/2520/5032",
+      "tags": ["quartz", "smd", "differential", "lvpecl", "ultra-low-jitter", "high-freq", "105c", "telecom", "industrial"],
+      "applications": {
+        "verticals": ["telecom", "industrial", "automotive"],
+        "subApplications": [
+          "5G Base Stations, Optical Network Units (ONU) & Core Routers",
+          "100G / 400G Ethernet Switches & Data Center SerDes",
+          "Industrial Ethernet TSN & Automotive High-Speed Compute"
+        ],
+        "targetInterfaces": ["156.25 MHz 100GbE LVPECL", "125 / 150 / 155.52 MHz High-Speed SerDes"],
+        "designWinDrivers": "Sub-100 fs quartz fundamental/overtone LVPECL phase noise at +105°C."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HPEK326", "HPEK226", "HPEK536", "HPJFN328", "HPJFN538"],
+        "defaultPriority": ["ultra-low-jitter"],
+        "dropInCaveats": [
+          "Direct 6-pad LVPECL drop-in to Mercury flagship HPEK326 / HPEK226 / HPEK536 (98 fs typ @ 156.25 MHz, -157 dBc/Hz floor, -40~+105°C!)."
+        ],
+        "mercuryAdvantageInternal": "FLAGSHIP HEAD-TO-HEAD: Mercury HPEK (98 fs, -157 dBc/Hz, -40~+105°C) goes toe-to-toe with NDK NP3225SA (90 fs) at lower cost and faster delivery—plus HPJFN adds Next-Day samples!",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/images/products/catalog/c_NP3225SA_e.pdf",
+        "localPdf": "sources/ndk/ndk_NP3225SA_lvpecl.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-np3225sb",
+      "series": "NP3225SB",
+      "aliases": ["NP2520SB", "NP5032SB", "NP3225SC", "NDK NP3225SB"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Ultra-Low Jitter Differential LVDS SPXO (100 fs)",
+      "status": "Active",
+      "frequency": "100 ~ 220 MHz",
+      "freqRangesMHz": [{ "min": 100, "max": 220 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.90 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.90, "pins": 6, "mountType": "SMD", "vendorCode": "3225" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.90 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.90, "pins": 6, "mountType": "SMD", "vendorCode": "2520" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 6, "mountType": "SMD", "vendorCode": "5032" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["LVDS"],
+      "stabilityPpmOptions": [50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": 100,
+      "powerTyp": "30 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 compliant options",
+      "pinout": "6-pad differential: Pin1=OE, Pin2=NC, Pin3=GND, Pin4=OUT+, Pin5=OUT-, Pin6=VDD",
+      "keyFeatures": "100 fs typ RMS jitter @ 156.25 MHz, LVDS output, -40~+105°C, 3225/2520/5032",
+      "tags": ["quartz", "smd", "differential", "lvds", "ultra-low-jitter", "high-freq", "105c", "telecom", "industrial"],
+      "applications": {
+        "verticals": ["telecom", "industrial", "automotive"],
+        "subApplications": [
+          "10G / 25G / 100G Ethernet Switches, SmartNICs & Optical Modules",
+          "Industrial EtherCAT / TSN & High-Speed FPGA SerDes",
+          "PCIe & Data Center Storage Controllers"
+        ],
+        "targetInterfaces": ["156.25 / 125 / 200 MHz LVDS", "FPGA High-Speed Transceiver"],
+        "designWinDrivers": "100 fs LVDS quartz jitter at +105°C in compact 3225/2520 packages."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HDEK326", "HDEK226", "HDEK536", "HDJFN328", "HDJFN538"],
+        "defaultPriority": ["ultra-low-jitter"],
+        "dropInCaveats": [
+          "100% 6-pad LVDS drop-in to Mercury HDEK326 / HDEK226 / HDEK536 (98 fs typ @ 156.25 MHz — beats 100 fs! — up to +105°C)."
+        ],
+        "mercuryAdvantageInternal": "OUTPERFORMANCE CROSS: Mercury HDEK (98 fs typ, -157 dBc/Hz, -40~+105°C) beats NDK NP3225SB (100 fs) in exact 3225/2520/5032 footprints!",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/images/products/catalog/c_NP3225SB_e.pdf",
+        "localPdf": "sources/ndk/ndk_NP3225SB_lvds.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-nv2520sa",
+      "series": "NV2520SA",
+      "aliases": ["NV3225SA", "NV5032SA", "NV7050SA", "NDK NV2520SA", "NDK NV3225SA"],
+      "technology": "Quartz",
+      "category": "VCXO",
+      "subCategory": "Low-Noise CMOS VCXO (2520 / 3225 / 5032 / 7050)",
+      "status": "Active",
+      "frequency": "1.25 ~ 80 MHz",
+      "freqRangesMHz": [{ "min": 1.25, "max": 80 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.90 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.90, "pins": 4, "mountType": "SMD", "vendorCode": "2520" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.90 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.90, "pins": 6, "mountType": "SMD", "vendorCode": "3225" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 6, "mountType": "SMD", "vendorCode": "5032" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.60 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.60, "pins": 6, "mountType": "SMD", "vendorCode": "7050" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 300,
+      "powerTyp": "6 ~ 15 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±80 to ±100 ppm min",
+      "aecQ": null,
+      "pinout": "4-pad (NV2520SA) or 6-pad (NV3225SA/5032/7050: Pin1=Vc, Pin2=OE/NC, Pin3=GND, Pin4=OUT, Pin5=NC, Pin6=VDD)",
+      "keyFeatures": "Low phase noise (-145 dBc/Hz @ 1 kHz, -160 dBc/Hz @ 100 kHz), ±80–100 ppm pull range, low current",
+      "tags": ["quartz", "smd", "vcxo", "cmos", "pll", "low-phase-noise", "low-jitter"],
+      "applications": {
+        "verticals": ["consumer", "telecom", "industrial", "automotive"],
+        "subApplications": [
+          "Pro Audio / Hi-Fi DAC & Broadcast Video PLL Clock Recovery",
+          "Digital Still Cameras (DSC), Recorders & Car Navigation",
+          "Telecom CPE, xDSL & Industrial RF Synchronization"
+        ],
+        "targetInterfaces": ["Analog PLL Vc Loop", "24.576 / 27 / 74.25 MHz Audio/Video"],
+        "designWinDrivers": "Ultra-clean close-in phase noise with wide ±100 ppm pull in compact 2520/3225/5032."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["G226", "G326", "G536", "G576", "GTQN326", "GTQN536", "GTQN576", "GTJFN538", "GTJFN578"],
+        "defaultPriority": ["low-jitter"],
+        "dropInCaveats": [
+          "Direct 6-pad VCXO drop-in for 3225/5032/7050: <=50 MHz -> Mercury G326/G536/G576; 50–80 MHz -> GTQN326/536/576 or GTJFN538/578.",
+          "PIN COUNT CHECK on NV2520SA: NV2520SA can be 4-pad 2520, whereas Mercury G226 is 6-pad 2520—verify PCB footprint!"
+        ],
+        "mercuryAdvantageInternal": "Direct cross via Mercury G-series (1.25–50 MHz) and GTQN/GTJFN (10–250 MHz, 150 fs on JFN with Next-Day samples).",
+        "knownGapConditions": ["4-pad 2520 VCXO footprint (Mercury G226 is 6-pad)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/images/products/catalog/c_NV3225SA_e.pdf",
+        "localPdf": "sources/ndk/ndk_NV3225SA_vcxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-nt1612aa",
+      "series": "NT1612AA",
+      "aliases": ["NT1612SA", "NT1612", "NDK NT1612"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "Ultra-Miniature 1612 Clipped Sine TCXO",
+      "status": "Active",
+      "frequency": "19.2 ~ 52 MHz",
+      "freqRangesMHz": [{ "min": 19.2, "max": 52 }],
+      "packages": [
+        { "dimCode": "1612", "dimensions": "1.6 x 1.2 (H: 0.70 mm)", "lengthMm": 1.6, "widthMm": 1.2, "heightMm": 0.70, "pins": 4, "mountType": "SMD", "vendorCode": "1612" }
+      ],
+      "voltages": ["1.8", "2.8", "3.0"],
+      "outputs": ["Clipped Sine Wave"],
+      "stabilityPpmOptions": [0.5, 1.5, 2.0, 2.5],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "1.5 mA max",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad 1.6×1.2 mm TCXO",
+      "keyFeatures": "Ultra-miniature 1.6×1.2 mm Clipped Sine TCXO for smartphones & GNSS wearables",
+      "tags": ["quartz", "smd", "tcxo", "miniature", "gnss", "low-power", "wearable"],
+      "applications": {
+        "verticals": ["consumer", "industrial", "medical"],
+        "subApplications": [
+          "Smartphones, GPS Smartwatches & Wearable GNSS Trackers",
+          "Ultra-Compact NB-IoT / LTE-M / Cellular Modules"
+        ],
+        "targetInterfaces": ["GNSS IC (26/38.4/52 MHz)", "Cellular RF"],
+        "designWinDrivers": "Smallest 1612 TCXO footprint for dense mobile & wearable PCBs."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["(V)M21S"],
+        "defaultPriority": ["miniature", "low-power"],
+        "dropInCaveats": [
+          "FOOTPRINT SPEC-GAP: Mercury's smallest MHz TCXO is (V)M21S (2.05×1.65 mm, 2016)—Mercury does not offer a 1612 MHz TCXO in standard catalog. Requires PCB pad change to 2016."
+        ],
+        "mercuryAdvantageInternal": "Honest 1612 TCXO footprint gap. If next-gen PCB can fit 2016, Mercury (V)M21S matches ±1.0 ppm Clipped Sine across 10–52 MHz.",
+        "knownGapConditions": ["1612 MHz TCXO footprint (smallest Mercury TCXO is 2016 (V)M21S)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/en/products/tcxo/index.html",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-nt2016sa",
+      "series": "NT2016SA",
+      "aliases": ["NT2016SE", "NT2016SHA", "NT2016", "NDK NT2016SA", "NDK NT2016SE"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "2016 GNSS & Automotive Clipped Sine TCXO",
+      "status": "Active",
+      "frequency": "12 ~ 52 MHz",
+      "freqRangesMHz": [{ "min": 12, "max": 52 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.80 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "2016" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["Clipped Sine Wave"],
+      "stabilityPpmOptions": [0.5, 1.0, 1.5, 2.0, 2.5],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": null,
+      "powerTyp": "1.5 ~ 2.0 mA max",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "Optional AFC (±8 to ±15 ppm)",
+      "aecQ": "NT2016SE / NT2016SHA conform to AEC-Q100/Q200 (-40~+105°C)",
+      "pinout": "4-pad 2.0×1.6 mm TCXO: Pin1=GND/NC/Vc, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Compact 2.0×1.6×0.8 mm Clipped Sine TCXO (±0.5–2.5 ppm; NT2016SE automotive up to +105°C)",
+      "tags": ["quartz", "smd", "tcxo", "vctcxo", "miniature", "gnss", "low-power", "automotive", "telecom"],
+      "applications": {
+        "verticals": ["automotive", "telecom", "consumer", "industrial"],
+        "subApplications": [
+          "Automotive Telematics (T-Box), V2X & GNSS Navigation (NT2016SE)",
+          "GPS / GNSS Receivers, Drones & IoT Asset Trackers (NT2016SA)",
+          "Cellular Modules (4G/5G/NB-IoT) & LoRa Gateways"
+        ],
+        "targetInterfaces": ["GNSS RF IC (19.2/26/38.4/52 MHz)", "Cellular / V2X Transceiver"],
+        "designWinDrivers": "Compact 2016 footprint with ±0.5 ppm accuracy and automotive +105°C variant."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["(V)M21S", "M211T"],
+        "defaultPriority": ["miniature", "low-power"],
+        "dropInCaveats": [
+          "For -40~+85°C GNSS/IoT (NT2016SA): Direct 2016 drop-in to Mercury (V)M21S (10–52 MHz, H: 0.70 mm vs 0.80 mm, ±1.0 ppm Clipped Sine, 1.8–3.3V)!",
+          "SPEC-GAP WARNING on NT2016SE/SHA Automotive: Mercury (V)M21S standard catalog max temp is +85°C (not +105°C AEC-Q). Flag for Mercury factory review if +105°C AEC-Q is required."
+        ],
+        "mercuryAdvantageInternal": "Direct lower-profile drop-in (0.7 mm vs 0.8 mm) via Mercury (V)M21S for -40~+85°C GNSS/cellular designs; note +105°C automotive TCXO gap honestly.",
+        "knownGapConditions": ["+105°C AEC-Q100/200 TCXO (NT2016SE/SHA)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/images/products/catalog/c_NT2016SA_e.pdf",
+        "localPdf": "sources/ndk/ndk_NT2016SA_tcxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-nt2520sa",
+      "series": "NT2520SA",
+      "aliases": ["NT2520SB", "NT2520SD", "NT2520SE", "NDK NT2520SA"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "2520 Clipped Sine TCXO / VCTCXO",
+      "status": "Active",
+      "frequency": "13 ~ 52 MHz",
+      "freqRangesMHz": [{ "min": 13, "max": 52 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.80 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "2520" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["Clipped Sine Wave"],
+      "stabilityPpmOptions": [0.5, 1.0, 2.0, 2.5],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "1.5 ~ 2.0 mA max",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±9 to ±15 ppm AFC",
+      "aecQ": null,
+      "pinout": "4-pad 2.5×2.0 mm TCXO: Pin1=Vc/GND, Pin2=GND, Pin3=OUT (requires 1000pF DC-cut cap), Pin4=VDD",
+      "keyFeatures": "2.5×2.0×0.8 mm Clipped Sine TCXO/VCTCXO with optional AFC (±9–15 ppm), ±0.5–2.5 ppm",
+      "tags": ["quartz", "smd", "tcxo", "vctcxo", "gnss", "low-power", "telecom", "industrial"],
+      "applications": {
+        "verticals": ["telecom", "industrial", "consumer"],
+        "subApplications": [
+          "GPS / GNSS Modules & Industrial Asset Trackers",
+          "Wireless Comms, LoRaWAN Gateways & Two-Way Radios",
+          "Cellular IoT & Small-Form-Factor Telecom Terminals"
+        ],
+        "targetInterfaces": ["13 / 19.2 / 26 / 38.4 MHz RF Reference", "GNSS Baseband"],
+        "designWinDrivers": "Proven low-power 2520 TCXO/VCTCXO with ±1 ppm/yr low aging."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["(V)M22S", "M221T"],
+        "defaultPriority": ["low-power"],
+        "dropInCaveats": [
+          "100% pin-for-pin & height-identical (2.5×2.0×0.8 mm) drop-in to Mercury (V)M22S (10–52 MHz, Clipped Sine, 1.8–3.3V, ±1.0 ppm)."
+        ],
+        "mercuryAdvantageInternal": "Exact 2520 drop-in via Mercury (V)M22S (identical 0.8 mm height and Pin 1 Vc/NC option).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/en/products/tcxo/index.html",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "ndk-nt3225sa",
+      "series": "NT3225SA",
+      "aliases": ["NT3225SB", "NT3225SC", "NT3225SD", "NT5032SC", "NDK NT3225SA"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "3225 / 5032 Clipped Sine TCXO / VCTCXO",
+      "status": "Active",
+      "frequency": "10 ~ 52 MHz (NT3225SA: 10–40 MHz; NT5032SC: 12.6–26 MHz)",
+      "freqRangesMHz": [{ "min": 10, "max": 52 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 1.00 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 1.00, "pins": 4, "mountType": "SMD", "vendorCode": "3225" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.30 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.30, "pins": 4, "mountType": "SMD", "vendorCode": "5032" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["Clipped Sine Wave", "CMOS"],
+      "stabilityPpmOptions": [0.5, 1.0, 2.0, 2.5],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "1.5 ~ 2.0 mA max",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±9 to ±15 ppm AFC",
+      "aecQ": null,
+      "pinout": "4-pad 3.2×2.5 mm or 5.0×3.2 mm TCXO/VCTCXO",
+      "keyFeatures": "Workhorse 3225/5032 TCXO/VCTCXO, -130 dBc/Hz @ 1 kHz phase noise, ±0.5–2.5 ppm",
+      "tags": ["quartz", "smd", "tcxo", "vctcxo", "gnss", "telecom", "industrial", "low-power"],
+      "applications": {
+        "verticals": ["telecom", "industrial", "medical"],
+        "subApplications": [
+          "GNSS Receivers, Wireless Base Stations & Industrial Radios",
+          "Smart Grid Telemetry, Test Instruments & RF Synthesizers",
+          "Medical Telemetry & Diagnostic RF Subsystems"
+        ],
+        "targetInterfaces": ["10 / 19.2 / 20 / 26 / 38.4 / 40 MHz RF Ref", "Clipped Sine AC-Coupled Input"],
+        "designWinDrivers": "Clean -130 dBc/Hz @ 1 kHz phase noise in industry-standard 3225/5032."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["(V)M32S", "(V)M32T", "(V)M53S", "(V)M53T", "M321T"],
+        "defaultPriority": ["low-power"],
+        "dropInCaveats": [
+          "Direct 4-pad drop-in: NT3225SA -> Mercury (V)M32S (Clipped Sine, H: 1.2 mm vs 1.0 mm) or (V)M32T (CMOS); NT5032SC -> Mercury (V)M53S (H: 1.3 mm exact match!)."
+        ],
+        "mercuryAdvantageInternal": "Direct drop-in via Mercury (V)M32S / (V)M53S with tighter standard ±1.0 ppm over -40~+85°C (vs NDK's ±2.5 ppm / -30~+75°C standard grade)!",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.ndk.com/images/products/catalog/c_NT3225SA_e.pdf",
+        "localPdf": "sources/ndk/ndk_NT3225SA_tcxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    }
+  ]
+}

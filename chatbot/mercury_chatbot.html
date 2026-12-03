@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercury Crystal — AI FAE Product Selector Chatbot (Stage 1 &amp; Stage 2 Preview)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --primary: #0369a1;
+      --primary-dark: #0c4a6e;
+      --primary-soft: #e0f2fe;
+      --accent: #0ea5e9;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --radius: 13px;
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14.5px;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #0f294a 55%, #0369a1 100%);
+      color: #fff;
+      padding: 16px 24px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { margin: 2px 0 0; font-size: 12.5px; color: #bae6fd; }
+    .top-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .top-select, .top-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .top-select option { color: var(--ink); background: #fff; }
+    .top-btn:hover { background: rgba(255,255,255,0.22); }
+    .top-btn.active { background: #fff; color: var(--primary-dark); border-color: #fff; }
+
+    /* Workspace Layout */
+    .studio {
+      flex: 1;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 20px 28px;
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .studio { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .sidebar { display: flex; flex-direction: column; gap: 14px; }
+    .sidebar h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+
+    /* Live Spec Pills */
+    .spec-pills { display: flex; flex-wrap: wrap; gap: 6px; min-height: 32px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--primary-soft); color: var(--primary-dark);
+      border: 1px solid #7dd3fc; border-radius: 999px;
+      padding: 4px 10px; font-size: 12px; font-weight: 700;
+    }
+    .pill button {
+      background: none; border: none; color: var(--primary-dark);
+      font-weight: 900; cursor: pointer; padding: 0; font-size: 13px; line-height: 1;
+    }
+    .pill button:hover { color: var(--red); }
+
+    .match-meter {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--surface-alt); border: 1px solid var(--border-soft);
+      border-radius: 9px; padding: 9px 12px; margin-top: 10px; font-size: 12.5px;
+    }
+    .match-meter strong { font-size: 16px; color: var(--primary); }
+
+    .scenario-btn {
+      width: 100%; text-align: left;
+      background: var(--surface-alt); border: 1px solid var(--border-soft);
+      border-radius: 9px; padding: 9px 11px; margin-bottom: 7px;
+      cursor: pointer; transition: all 0.14s; font-family: var(--sans);
+    }
+    .scenario-btn:hover { background: var(--primary-soft); border-color: #7dd3fc; }
+    .scenario-btn.featured { background: #fffbeb; border-color: #fbbf24; }
+    .scenario-btn .st { font-size: 12.5px; font-weight: 800; color: var(--ink); display: block; }
+    .scenario-btn .sq { font-size: 11.5px; color: var(--muted); display: block; margin-top: 2px; }
+
+    /* Chat Window */
+    .chat-shell {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 135px);
+      min-height: 580px;
+      overflow: hidden;
+    }
+    .chat-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .engine-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--green-soft); color: #065f46;
+    }
+    .engine-pill.hybrid { background: var(--purple-soft); color: #5b21b6; }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #f8fafc;
+    }
+    .msg { max-width: 92%; display: flex; flex-direction: column; gap: 6px; }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.bot { align-self: flex-start; align-items: flex-start; width: 100%; max-width: 860px; }
+
+    .bubble {
+      padding: 12px 15px;
+      border-radius: 14px;
+      line-height: 1.56;
+      font-size: 14px;
+    }
+    .msg.user .bubble {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.bot .bubble {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      color: var(--ink);
+      border-bottom-left-radius: 4px;
+      width: 100%;
+    }
+    .bubble code {
+      font-family: var(--mono); font-size: 12.5px;
+      background: #f1f5f9; padding: 1px 5px; border-radius: 4px; color: #0c4a6e;
+    }
+
+    /* Quick Replies */
+    .qr-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .qr-btn {
+      background: #f0f9ff; color: var(--primary-dark);
+      border: 1.5px solid #7dd3fc; border-radius: 999px;
+      padding: 6px 12px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.14s;
+    }
+    .qr-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .qr-btn.skip { background: var(--amber-soft); color: #92400e; border-color: #fbbf24; }
+    .qr-btn.skip:hover { background: var(--amber); color: #fff; }
+
+    /* Recommendation Cards inside Chat */
+    .rec-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .rec-card {
+      background: #fcfdff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .rec-card.rank-1 {
+      border: 2px solid #0284c7;
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 42%);
+    }
+    .rec-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 8px;
+    }
+    .rec-title { font-size: 16px; font-weight: 800; color: var(--ink); }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .b-best { background: #0284c7; color: #fff; }
+    .b-score { background: var(--green-soft); color: #065f46; }
+    .b-cat { background: #e2e8f0; color: #334155; }
+
+    .mpn-bar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+      background: #fff; border: 1.5px solid #7dd3fc; border-radius: 9px;
+      padding: 8px 12px; margin: 8px 0;
+    }
+    .mpn-code {
+      font-family: var(--mono); font-size: 16px; font-weight: 800; color: var(--primary-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .tweak-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin: 8px 0; font-size: 12px; color: var(--muted);
+    }
+    .tweak-bar select {
+      padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 6px;
+      font-size: 12px; background: #fff; font-weight: 600;
+    }
+
+    .spec-mini {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 7px; margin: 8px 0;
+    }
+    .spec-mini div {
+      background: var(--surface-alt); border: 1px solid var(--border-soft);
+      border-radius: 7px; padding: 6px 9px; font-size: 12px;
+    }
+    .spec-mini span { display: block; font-size: 10.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .spec-mini strong { color: var(--ink); }
+
+    .why-list { margin: 6px 0 10px; padding-left: 18px; font-size: 12.8px; color: #334155; }
+    .why-list li { margin-bottom: 3px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: none; border-radius: 8px; padding: 7px 13px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: #047857; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #93c5fd; }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    /* Composer */
+    .composer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-soft);
+      background: #fff;
+      display: flex;
+      gap: 10px;
+    }
+    .composer input {
+      flex: 1; padding: 11px 14px; border: 2px solid #cbd5e1;
+      border-radius: 10px; font-size: 14px; font-family: var(--sans);
+    }
+    .composer input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(2,132,199,0.16); }
+
+    /* Stage 2 Preview & Test Suite Panes */
+    .alt-pane { display: none; max-width: 1360px; width: 100%; margin: 18px auto 40px; padding: 0 20px; }
+    .alt-pane.active { display: block; }
+    .studio.hidden { display: none; }
+
+    .mock-site {
+      background: #fff; border: 2px dashed #94a3b8; border-radius: 14px;
+      padding: 28px; min-height: 540px; position: relative;
+    }
+    .mock-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 22px;
+    }
+    .code-block {
+      background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 10px;
+      font-family: var(--mono); font-size: 12.5px; overflow-x: auto; line-height: 1.5;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52);
+      z-index: 99995; display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 14px; width: 540px; max-width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: 0 24px 60px rgba(15,23,42,0.3);
+    }
+    .modal h2 { margin: 0 0 8px; font-size: 18px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; font-family: var(--sans);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+    th { background: var(--surface-alt); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>Mercury Crystal — AI FAE Product Selector Chatbot</h1>
+      <p>Stage 1 Local Studio &amp; Stage 2 Official Website Widget Prototype · 286 Verified Series · Bilingual EN / 繁中 / 简中</p>
+    </div>
+    <div class="top-controls">
+      <button class="top-btn active" id="viewStudioBtn" onclick="setView('studio')">Stage 1: Full-Page Studio</button>
+      <button class="top-btn" id="viewWidgetBtn" onclick="setView('widget')">Stage 2: Website Widget Preview</button>
+      <button class="top-btn" id="viewTestBtn" onclick="setView('tests')">Automated Test Suite</button>
+      <select class="top-select" id="langSelect" onchange="changeLang(this.value)" title="Language">
+        <option value="auto">Lang: Auto (EN/中文)</option>
+        <option value="en">English</option>
+        <option value="zh-TW">繁體中文</option>
+        <option value="zh-CN">简体中文</option>
+      </select>
+      <button class="top-btn" id="faeModeBtn" onclick="toggleFaeMode()" title="Toggle between Public Website mode and Internal FAE battlecard mode">🔒 Public Mode</button>
+      <button class="top-btn" onclick="openLLMModal()">⚙ Hybrid LLM</button>
+      <button class="top-btn" onclick="exportSessionJSON()">Export JSON</button>
+    </div>
+  </div>
+</header>
+
+<!-- VIEW 1: STAGE 1 FULL-PAGE STUDIO -->
+<div class="studio" id="studioView">
+  <aside class="sidebar">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="margin:0;">Captured Requirements</h3>
+        <button class="btn btn-outline btn-sm" onclick="resetChat()">Reset</button>
+      </div>
+      <div class="spec-pills" id="specPills">
+        <span style="font-size:12px;color:var(--muted);">No requirements captured yet—type a request or pick a demo below.</span>
+      </div>
+      <div class="match-meter">
+        <span>Matching Catalog Series</span>
+        <strong id="candCount">286 / 286</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Try Realistic Customer Scenarios</h3>
+      <button class="scenario-btn featured" onclick="runDemoScenario('I am seeking solution for 48MHz XO, with 5.0x3.2mm size, ideally low cost')">
+        <span class="st">★ Your Example: 48MHz 5032 Low-Cost XO</span>
+        <span class="sq">"48MHz XO, with 5.0x3.2mm size, ideally low cost"</span>
+      </button>
+      <button class="scenario-btn" onclick="runDemoScenario('我需要 48MHz 振盪器，5032 封裝，低成本量產，3.3V -40~+85度 ±50ppm')">
+        <span class="st">繁體中文：48MHz 5032 低成本量產</span>
+        <span class="sq">一鍵直出精確料號 + 規格書下載</span>
+      </button>
+      <button class="scenario-btn" onclick="runDemoScenario('Need 156.25MHz LVDS oscillator, 3225 size, under 100fs jitter for industrial Ethernet')">
+        <span class="st">Industrial TSN: 156.25MHz &lt;100fs LVDS</span>
+        <span class="sq">Targets flagship 98 fs HDEK326</span>
+      </button>
+      <button class="scenario-btn" onclick="runDemoScenario('Looking for automotive AEC-Q 25MHz clock oscillator 3225 -40 to +125C')">
+        <span class="st">Automotive: AEC-Q 25MHz -40~+125°C</span>
+        <span class="sq">Targets Car-Grade HY32 (IATF 16949)</span>
+      </button>
+      <button class="scenario-btn" onclick="runDemoScenario('Medical wearable 32.768kHz TCXO ultra low power 3225')">
+        <span class="st">Medical Wearable: 32.768kHz Ultra-Low Power</span>
+        <span class="sq">Targets 0.8 µA MER32T D-TCXO</span>
+      </button>
+      <button class="scenario-btn" onclick="runDemoScenario('Hospital monitor failing EMI test, need 24MHz 3225 spread spectrum oscillator')">
+        <span class="st">Medical EMC: 24MHz EMI Reduction SSXO</span>
+        <span class="sq">Targets 18 dB HM32_D Spread Spectrum</span>
+      </button>
+      <button class="scenario-btn" onclick="runDemoScenario('Smart grid 10MHz mini SMD OCXO 9.7x7.5mm 3.3V')">
+        <span class="st">Smart Grid / PNT: 10MHz Mini SMD OCXO</span>
+        <span class="sq">Targets 0.4W OC51T / OC51S</span>
+      </button>
+      <button class="scenario-btn" style="background:#f5f3ff;border-color:#c4b5fd;" onclick="runDemoScenario('Cross TXC 7C-48.000MBE-T')">
+        <span class="st">⇄ Cross Competitor: TXC 7C-48.000MBE-T</span>
+        <span class="sq">Decodes 5032 48MHz 3.3V -40~+85°C → H53 / HTF53</span>
+      </button>
+      <button class="scenario-btn" style="background:#f5f3ff;border-color:#c4b5fd;" onclick="runDemoScenario('Need Mercury alternative to SiT8008BI-73-33E-48.000000')">
+        <span class="st">⇄ Cross Competitor: SiTime SiT8008 (MEMS)</span>
+        <span class="sq">Decodes 2016 48MHz 3.3V → H21 / HTF21 + Caveats</span>
+      </button>
+      <button class="scenario-btn" style="background:#f5f3ff;border-color:#c4b5fd;" onclick="runDemoScenario('幫我找 NDK NX3225GA-25.000M-STD-CRG-2 替代料')">
+        <span class="st">⇄ Cross Competitor (繁中): NDK NX3225GA</span>
+        <span class="sq">3225 25MHz Crystal + 2-pad vs 4-pad check</span>
+      </button>
+      <button class="scenario-btn" style="background:#f5f3ff;border-color:#c4b5fd;" onclick="runDemoScenario('Cross SiT9501AI-2B3-33N156.250000')">
+        <span class="st">⇄ Cross Diff XO: SiTime SiT9501 156.25MHz</span>
+        <span class="sq">Decodes LVDS 3225 3.3V → HDEK326 (98 fs)</span>
+      </button>
+      <button class="scenario-btn" style="background:#fff1f2;border-color:#fda4af;" onclick="runDemoScenario('Cross SiT5356AI-FQ-33E0-10.000000')">
+        <span class="st">⚑ Spec-Gap Demo: SiT5356 ±100ppb TCXO</span>
+        <span class="sq">Honest Stratum-3 gap notice + OC51 / Factory RFQ</span>
+      </button>
+    </div>
+  </aside>
+
+  <section class="chat-shell">
+    <div class="chat-header">
+      <div>
+        <strong style="font-size:14.5px;">Interactive FAE Consultation &amp; Competitor Cross-Reference</strong>
+        <span style="font-size:12px;color:var(--muted);margin-left:8px;">Specs or Competitor P/N → Clarify → Exact Mercury MPN + PDF</span>
+      </div>
+      <span class="engine-pill" id="engineStatusPill">● Offline Deterministic Engine (Zero Hallucination)</span>
+    </div>
+
+    <div style="padding:9px 16px;background:#f5f3ff;border-bottom:1px solid #ddd6fe;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <span style="font-size:12px;font-weight:800;color:#4c1d95;white-space:nowrap;">⇄ Quick Cross Competitor P/N:</span>
+      <select id="crossVendorSelect" style="padding:5px 8px;border:1px solid #c4b5fd;border-radius:7px;font-size:12px;font-weight:700;background:#fff;color:#4c1d95;">
+        <option value="">Auto-Detect (NDK / SiTime / TXC / Other)</option>
+        <option value="TXC">TXC</option>
+        <option value="SiTime">SiTime</option>
+        <option value="NDK">NDK</option>
+      </select>
+      <input id="crossPnInput" type="text" placeholder="Paste competitor P/N (e.g. 7C-48.000MBE-T, SiT8008BI-73-33E-48.000000, NX3225GA-25.000M)..." style="flex:1;min-width:220px;padding:6px 10px;border:1.5px solid #c4b5fd;border-radius:7px;font-size:12.5px;font-family:var(--mono);background:#fff;" />
+      <button class="btn btn-sm" style="background:#6d28d9;color:#fff;" onclick="runQuickCross()">Cross Part →</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="composer">
+      <input id="chatInput" type="text" placeholder="Describe timing specs OR paste a competitor P/N (e.g. 48MHz XO 5032 low cost, or Cross TXC 7C-48.000MBE-T)..." />
+      <button class="btn btn-primary" onclick="handleUserSend()">Send</button>
+    </div>
+  </section>
+</div>
+
+<!-- VIEW 2: STAGE 2 FLOATING WIDGET PREVIEW -->
+<div class="alt-pane" id="widgetView">
+  <div class="mock-site">
+    <div class="mock-nav">
+      <div>
+        <strong style="font-size:18px;color:#0c4a6e;">MERCURY ELECTRONIC (www.mercury-crystal.com — Stage 2 Preview)</strong>
+        <div style="font-size:12px;color:var(--muted);">Simulated official website canvas showing the portable bottom-right AI FAE Widget live.</div>
+      </div>
+      <span class="badge b-best">Stage 2 Drop-In Widget Active → Bottom Right</span>
+    </div>
+    <p style="max-width:740px;color:#334155;">
+      Click the <strong>💬 Ask Mercury AI FAE</strong> floating launcher at the bottom-right corner to test the exact Stage 2 widget experience! It runs the <strong>same decoupled <code>mercury_catalog.js</code> + <code>mercury_fae_engine.js</code></strong> bundle with zero PHP rewrite required.
+    </p>
+    <h3 style="margin:18px 0 8px;">Drop-In Stage 2 Embed Code for <code>mercury-crystal.com</code> Footer Template:</h3>
+    <pre class="code-block">&lt;script src="/chatbot/mercury_catalog.js"&gt;&lt;/script&gt;
+&lt;script src="/chatbot/mercury_competitor_db.js"&gt;&lt;/script&gt;
+&lt;script src="/chatbot/mercury_competitor_cross.js"&gt;&lt;/script&gt;
+&lt;script src="/chatbot/mercury_fae_engine.js"&gt;&lt;/script&gt;
+&lt;script src="/chatbot/mercury_chat_widget.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  MercuryChatWidget.mount({
+    lang: 'auto',
+    rfqEndpoint: '/api/rfq-webhook.php' // Optional Stage 2 CRM/email handler
+  });
+&lt;/script&gt;</pre>
+    <p style="margin-top:14px;font-size:13px;color:var(--muted);">Full PHP backend LLM proxy, CRM webhook schema, and GA4 event tracking instructions are saved in <code>chatbot/STAGE2_INTEGRATION_GUIDE.md</code>.</p>
+  </div>
+</div>
+
+<!-- VIEW 3: AUTOMATED MULTI-TURN TEST SUITE -->
+<div class="alt-pane" id="testsView">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <div>
+        <h2 style="margin:0 0 4px;font-size:18px;">Automated Multi-Turn NLU &amp; MPN Verification Suite</h2>
+        <p style="margin:0;color:var(--muted);font-size:13px;">Tests multi-turn clarification + exact series &amp; MPN generation across English, Traditional Chinese, Simplified Chinese, and all 6 product families.</p>
+      </div>
+      <button class="btn btn-primary" onclick="runAutomatedTests()">Re-Run Suite</button>
+    </div>
+    <div id="suiteBanner" style="margin-bottom:12px;"></div>
+    <div style="overflow-x:auto;border:1px solid var(--border-soft);border-radius:10px;">
+      <table>
+        <thead><tr><th>#</th><th>Scenario &amp; Turns</th><th>Turn 1 Mode</th><th>Final #1 Series</th><th>Constructed Official MPN</th><th>PDF Link</th><th>Status</th></tr></thead>
+        <tbody id="suiteBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: REQUEST SAMPLE / RFQ (BD CONVERSION) -->
+<div class="modal-backdrop" id="rfqModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2>Request Sample / Business Development RFQ</h2>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('rfqModal')">✕</button>
+    </div>
+    <p style="margin:4px 0 10px;font-size:13px;color:var(--muted);">Pre-populated with your exact recommended Mercury Part Number &amp; design specs (ready for Stage 2 CRM webhook integration).</p>
+    <div class="form-grid">
+      <div class="field full"><label>Recommended Orderable Part Number (MPN)</label><input id="rfqMpn" readonly style="font-family:var(--mono);font-weight:800;background:#f0f9ff;" /></div>
+      <div class="field"><label>Product Series</label><input id="rfqSeries" readonly style="background:#f8fafc;" /></div>
+      <div class="field"><label>Target Application / Vertical</label>
+        <select id="rfqVertical">
+          <option value="Industrial">Industrial / IIoT / Automation</option>
+          <option value="Medical">Medical / Healthcare</option>
+          <option value="Automotive">Automotive / EV (AEC-Q)</option>
+          <option value="Telecom">Telecom / Networking / Server</option>
+          <option value="Consumer">Consumer / Computing</option>
+        </select>
+      </div>
+      <div class="field"><label>Your Name *</label><input id="rfqName" placeholder="Alex Chen" /></div>
+      <div class="field"><label>Company *</label><input id="rfqCompany" placeholder="Acme Robotics Inc." /></div>
+      <div class="field"><label>Work Email *</label><input id="rfqEmail" type="email" placeholder="alex@company.com" /></div>
+      <div class="field"><label>Sample Qty / Est. Annual Volume (EAU)</label><input id="rfqQty" placeholder="e.g. 20 pcs samples / 50k EAU" /></div>
+      <div class="field full"><label>Additional Engineering Notes</label><textarea id="rfqNotes" rows="3"></textarea></div>
+    </div>
+    <div class="btn-row" style="margin-top:14px;">
+      <button class="btn btn-primary" onclick="copyRFQEmail()">Copy RFQ Email Text</button>
+      <button class="btn btn-green" onclick="openMailtoRFQ()">Open Email Client (sales-tw@)</button>
+      <button class="btn btn-outline" onclick="downloadRFQPayload()">Download Stage 2 Webhook JSON</button>
+    </div>
+    <div id="rfqConfirm" style="margin-top:10px;font-size:12.5px;color:var(--green);font-weight:700;"></div>
+  </div>
+</div>
+
+<!-- MODAL: OPTIONAL HYBRID LLM SETTINGS -->
+<div class="modal-backdrop" id="llmModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2>Hybrid LLM Adapter Settings (Optional)</h2>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('llmModal')">✕</button>
+    </div>
+    <p style="margin:6px 0 12px;font-size:13px;color:var(--muted);">
+      By default, the chatbot runs <strong>100% offline</strong> using Mercury's deterministic FAE engine (zero API cost, zero hallucination). Optionally enable Gemini or an OpenAI-compatible proxy below—<strong>MPNs remain strictly grounded in the deterministic catalog engine</strong>.
+    </p>
+    <div class="form-grid">
+      <div class="field full">
+        <label><input type="checkbox" id="llmEnabled" /> Enable Grounded LLM Response Enhancement</label>
+      </div>
+      <div class="field">
+        <label>Provider</label>
+        <select id="llmProvider" onchange="updateLLMEndpointDefault()">
+          <option value="gemini">Google Gemini API</option>
+          <option value="openai">OpenAI / Stage 2 Backend Proxy</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Model</label>
+        <input id="llmModel" value="gemini-2.5-flash" />
+      </div>
+      <div class="field full">
+        <label>Endpoint URL (Use server proxy in Stage 2!)</label>
+        <input id="llmEndpoint" value="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent" />
+      </div>
+      <div class="field full">
+        <label>API Key (Stored in memory only — never hardcode in Stage 2 frontend!)</label>
+        <input id="llmApiKey" type="password" placeholder="Leave blank if using authenticated Stage 2 backend proxy" />
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:12px;">
+      <button class="btn btn-primary" onclick="saveLLMConfig()">Save Settings</button>
+      <button class="btn btn-outline" onclick="closeModal('llmModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Classic UMD scripts: works 100% offline via file:/// AND on Stage 2 HTTPS site -->
+<script src="./mercury_catalog.js"></script>
+<script src="./mercury_competitor_db.js"></script>
+<script src="./mercury_competitor_cross.js"></script>
+<script src="./mercury_fae_engine.js"></script>
+<script src="./mercury_chat_widget.js"></script>
+
+<script>
+const Engine = window.MercuryFAEEngine;
+const CrossMod = window.MercuryCompetitorCross || null;
+let session = Engine.createSession('auto');
+let llmConfig = { enabled: false, provider: 'gemini', model: 'gemini-2.5-flash', endpoint: '', apiKey: '' };
+let internalFaeMode = false;
+let transcriptLog = [];
+
+function toggleFaeMode() {
+  internalFaeMode = !internalFaeMode;
+  const btn = document.getElementById('faeModeBtn');
+  if (btn) {
+    btn.textContent = internalFaeMode ? '🛠 Internal FAE Mode' : '🔒 Public Mode';
+    btn.classList.toggle('active', internalFaeMode);
+  }
+}
+
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function safePdfUrl(url) {
+  const s = String(url || '').trim();
+  return /^https:\/\//i.test(s) ? esc(s) : '#';
+}
+function renderMarkdown(s) {
+  return esc(s)
+    .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s.,;:!?)]|$)/g, '$1<em>$2</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\n/g, '<br>');
+}
+
+// ==================== SIDEBAR SPEC TRACKER ====================
+function updateSidebar() {
+  const s = session.slots;
+  const pills = [];
+  const addPill = (key, label) => pills.push(`<span class="pill">${esc(label)} <button type="button" class="pill-rm-btn" data-key="${esc(key)}" title="Remove">×</button></span>`);
+  if (s.category) addPill('category', s.category);
+  if (s.freqDisplay) addPill('freq', s.freqDisplay);
+  if (s.dimDisplay) addPill('dim', s.dimDisplay);
+  if (s.output) addPill('output', s.output);
+  if (s.voltage) addPill('voltage', '+' + s.voltage + 'V');
+  if (s.maxTempC) addPill('temp', 'Max +' + s.maxTempC + '°C');
+  if (s.stabilityPpm) addPill('stabPpm', '±' + s.stabilityPpm + ' ppm');
+  if (s.stabilityPpb) addPill('stabPpb', '±' + s.stabilityPpb + ' ppb');
+  if (s.loadCapPf) addPill('cl', s.loadCapPf + ' pF');
+  if (s.vertical) addPill('vertical', s.vertical.toUpperCase());
+  if (s.competitorCross) addPill('cross', 'Cross: ' + s.competitorCross.vendorName + ' ' + s.competitorCross.matchedPN);
+  s.priority.forEach(p => addPill('prio:' + p, p));
+
+  const pillBox = document.getElementById('specPills');
+  pillBox.innerHTML = pills.length
+    ? pills.join('')
+    : '<span style="font-size:12px;color:var(--muted);">No requirements captured yet—type a request or pick a demo below.</span>';
+  pillBox.querySelectorAll('.pill-rm-btn').forEach(btn => {
+    btn.addEventListener('click', () => clearSlot(btn.dataset.key));
+  });
+
+  const count = Engine.scoreCatalog(s, false).length;
+  document.getElementById('candCount').textContent = `${count} / ${Engine.CATALOG.length}`;
+}
+
+function clearSlot(key) {
+  const s = session.slots;
+  if (key === 'category') s.category = null;
+  else if (key === 'freq') { s.freqMHz = null; s.freqDisplay = null; }
+  else if (key === 'dim') { s.dimCode = null; s.dimDisplay = null; s.mountType = null; }
+  else if (key === 'output') s.output = null;
+  else if (key === 'voltage') s.voltage = null;
+  else if (key === 'temp') s.maxTempC = null;
+  else if (key === 'stabPpm') s.stabilityPpm = null;
+  else if (key === 'stabPpb') s.stabilityPpb = null;
+  else if (key === 'cl') s.loadCapPf = null;
+  else if (key === 'vertical') s.vertical = null;
+  else if (key === 'cross') s.competitorCross = null;
+  else if (key.startsWith('prio:')) s.priority = s.priority.filter(x => x !== key.slice(5));
+  s.askedKeys = [];
+  updateSidebar();
+  const res = Engine.processTurn(session, '', { forceRecommend: true });
+  appendBotMessage(res);
+}
+
+// ==================== CHAT RENDERING ====================
+function appendUserMessage(text) {
+  const wrap = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg user';
+  div.innerHTML = `<div class="bubble">${esc(text)}</div>`;
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+  transcriptLog.push({ role: 'user', text, ts: new Date().toISOString() });
+}
+
+function copyToClipboard(txt, onSuccess) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(onSuccess).catch(() => fallbackCopy(txt, onSuccess));
+  } else {
+    fallbackCopy(txt, onSuccess);
+  }
+}
+function fallbackCopy(txt, onSuccess) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); if (onSuccess) onSuccess(); } finally { document.body.removeChild(ta); }
+}
+
+function copyText(txt, btn) {
+  copyToClipboard(txt, () => {
+    const old = btn.innerText;
+    btn.innerText = 'Copied!';
+    setTimeout(() => btn.innerText = old, 1200);
+  });
+}
+
+const cardItemMap = {};
+
+function rebuildCardMPN(cardId) {
+  const card = document.getElementById(cardId);
+  const item = cardItemMap[cardId];
+  if (!card || !item) return;
+  const tempSlots = JSON.parse(JSON.stringify(session.slots));
+  const vSel = card.querySelector('.tw-v');
+  const sSel = card.querySelector('.tw-s');
+  const dSel = card.querySelector('.tw-d');
+  if (vSel) tempSlots.voltage = vSel.value;
+  if (sSel) {
+    const [tMax, ppm] = sSel.value.split('|');
+    tempSlots.maxTempC = parseInt(tMax, 10);
+    tempSlots.stabilityPpm = parseFloat(ppm);
+  }
+  if (dSel) tempSlots.dutyTight = dSel.value === 'S';
+  const built = Engine.buildOfficialMPN(item, tempSlots);
+  card.querySelector('.mpn-code').textContent = built.mpn;
+  card.querySelector('.copy-mpn-btn').setAttribute('data-mpn', built.mpn);
+  card.querySelector('.rfq-open-btn').setAttribute('data-mpn', built.mpn);
+  const sumBtn = card.querySelector('.copy-sum-btn');
+  if (sumBtn) sumBtn.setAttribute('data-summary', `${built.mpn} | ${item.series} (${item.dimensions}) | Datasheet: ${item.pdfUrl}`);
+}
+
+let cardSeq = 0;
+
+function appendBotMessage(res) {
+  const wrap = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+
+  let recHtml = '';
+  if (res.recommendations && res.recommendations.length) {
+    recHtml = `<div class="rec-list">` + res.recommendations.map(r => {
+      cardSeq += 1;
+      const cid = 'recCard_' + cardSeq;
+      const item = r.item;
+      cardItemMap[cid] = item;
+      const isXO = item.category === 'Clock Oscillator';
+      const vOptions = item.voltages && item.voltages.length
+        ? item.voltages.map(v => `<option value="${esc(v)}" ${v === r.chosenVoltage ? 'selected' : ''}>+${esc(v)}V</option>`).join('')
+        : '';
+
+      const curMaxT = session.slots.maxTempC || (item.maxTempC === 125 ? 125 : 85);
+      const curPpm = session.slots.stabilityPpm || 50;
+      const isHY = item.series.startsWith('HY');
+      const isJFN = item.series.includes('JFN');
+      const stabOpts = [];
+      if (item.maxTempC >= 125) {
+        stabOpts.push(`<option value="125|50" ${curMaxT >= 125 && curPpm <= 50 ? 'selected' : ''}>Car Grade -40~+125°C ±50ppm (K50)</option>`);
+        stabOpts.push(`<option value="125|100" ${curMaxT >= 125 && curPpm > 50 ? 'selected' : ''}>Car Grade -40~+125°C ±100ppm (K100)</option>`);
+      }
+      if (!isHY && item.maxTempC >= 105) {
+        stabOpts.push(`<option value="105|50" ${curMaxT === 105 && (curPpm > 25 || isJFN) ? 'selected' : ''}>Ext Ind -40~+105°C ±50ppm (H)</option>`);
+        if (!isJFN) stabOpts.push(`<option value="105|25" ${curMaxT === 105 && curPpm <= 25 ? 'selected' : ''}>Ext Ind -40~+105°C ±25ppm (G)</option>`);
+      }
+      if (!isHY) {
+        stabOpts.push(`<option value="85|50" ${curMaxT === 85 && curPpm !== 25 ? 'selected' : ''}>Industrial -40~+85°C ±50ppm (E)</option>`);
+        stabOpts.push(`<option value="85|25" ${curMaxT === 85 && curPpm === 25 ? 'selected' : ''}>Industrial -40~+85°C ±25ppm (D)</option>`);
+        stabOpts.push(`<option value="70|50" ${curMaxT === 70 ? 'selected' : ''}>Commercial -20~+70°C ±50ppm (B)</option>`);
+      }
+
+      const tweakHtml = isXO && !item.series.startsWith('HM') ? `
+        <div class="tweak-bar">
+          <span>Live MPN Builder:</span>
+          ${vOptions ? `<select class="tw-v" data-cid="${cid}">${vOptions}</select>` : ''}
+          <select class="tw-s" data-cid="${cid}">${stabOpts.join('')}</select>
+          ${!/\d{3}$/.test(item.series) ? `<select class="tw-d" data-cid="${cid}"><option value="">Duty 50±10% (Std)</option><option value="S" ${session.slots.dutyTight ? 'selected' : ''}>Duty 50±5% (-S)</option></select>` : ''}
+        </div>` : '';
+
+      return `
+        <div class="rec-card ${r.rank === 1 ? 'rank-1' : ''}" id="${cid}">
+          <div class="rec-top">
+            <div>
+              ${r.rank === 1 ? '<span class="badge b-best">★ #1 BEST FIT</span> ' : `<span class="badge b-cat">#${r.rank} OPTION</span> `}
+              <span class="badge b-score">${r.score}% Match</span>
+              <span class="badge b-cat">${esc(item.category)}</span>
+              <div class="rec-title" style="margin-top:4px;">Series <code>${esc(item.series)}</code> ${item.features ? '— ' + esc(item.features) : ''}</div>
+            </div>
+          </div>
+
+          <div class="mpn-bar">
+            <span style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;">Orderable P/N:</span>
+            <span class="mpn-code">${esc(r.mpn)}</span>
+            <button class="btn btn-outline btn-sm copy-mpn-btn" data-mpn="${esc(r.mpn)}" onclick="copyText(this.dataset.mpn, this)">Copy P/N</button>
+          </div>
+
+          ${tweakHtml}
+
+          <div class="spec-mini">
+            <div><span>Dimensions</span><strong>${esc(item.dimensions)}</strong></div>
+            <div><span>Freq Range</span><strong>${esc(item.frequency)}</strong></div>
+            <div><span>Output</span><strong>${esc(item.output || 'Passive')}</strong></div>
+            <div><span>Supply Voltage</span><strong>${esc(item.voltage ? item.voltage + ' V' : 'Passive')}</strong></div>
+            <div><span>Temp / Stability</span><strong>${esc(item.stability || r.stabLabel)}</strong></div>
+          </div>
+
+          ${r.reasons.length ? `<ul class="why-list">${r.reasons.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+
+          <div class="btn-row">
+            <a class="btn btn-green" href="${safePdfUrl(item.pdfUrl)}" target="_blank" rel="noopener">Download ${esc(item.series)} Datasheet (PDF) ↓</a>
+            <button class="btn btn-primary rfq-open-btn" data-mpn="${esc(r.mpn)}" data-series="${esc(item.series)}" onclick="openRFQModal(this.dataset.mpn, this.dataset.series)">Request Sample / RFQ</button>
+            <button class="btn btn-outline btn-sm copy-sum-btn" data-summary="${esc(r.mpn + ' | ' + item.series + ' (' + item.dimensions + ') | Datasheet: ' + item.pdfUrl)}" onclick="copyText(this.dataset.summary, this)">Copy FAE Summary</button>
+          </div>
+        </div>`;
+    }).join('') + `</div>`;
+  }
+
+  let qrHtml = '';
+  if ((res.quickReplies && res.quickReplies.length) || res.showSkipButton) {
+    qrHtml = `<div class="qr-row">` +
+      (res.quickReplies || []).map(q => `<button class="qr-btn" data-q="${esc(q.text)}">${esc(q.label)}</button>`).join('') +
+      (res.showSkipButton ? `<button class="qr-btn skip" data-skip="1">${esc(res.skipLabel)}</button>` : '') +
+      `</div>`;
+  }
+
+  let crossHtml = '';
+  if (res.competitorCross) {
+    const cx = res.competitorCross;
+    const isZh = res.lang && res.lang !== 'en';
+    const techLabel = cx.technology === 'MEMS' ? 'MEMS → Quartz Cross' : 'Quartz → Quartz Cross';
+    const topRec = res.recommendations && res.recommendations[0];
+    const cmp = (CrossMod && typeof CrossMod.buildComparison === 'function' && topRec)
+      ? CrossMod.buildComparison(cx, topRec) : null;
+    const vBadge = cmp
+      ? `<span class="badge" style="background:${cmp.verdict.bg};color:${cmp.verdict.color};">${esc(isZh ? cmp.verdict.zh : cmp.verdict.en)}</span>`
+      : (cx.gapTriggered
+        ? `<span class="badge" style="background:#fee2e2;color:#991b1b;">⚑ Spec Gap</span>`
+        : `<span class="badge" style="background:#ede9fe;color:#5b21b6;">${esc(techLabel)}</span>`);
+
+    const decodedPills = (cx.decodedFields || []).length
+      ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin:7px 0;">` +
+        cx.decodedFields.map(f => `<span style="background:#fff;border:1px solid #ddd6fe;border-radius:6px;padding:2px 7px;font-size:11px;color:#334155;"><strong>${esc(f.field)}:</strong> <code>${esc(f.code)}</code> → ${esc(f.meaning)}</span>`).join('') +
+        `</div>` : '';
+
+    const apps = cx.applications || {};
+    const appVerts = (apps.verticals || []).map(v => `<span class="badge" style="background:#e0f2fe;color:#0c4a6e;margin-right:4px;">${esc(v.toUpperCase())}</span>`).join('');
+    const appHtml = (apps.subApplications && apps.subApplications.length)
+      ? `<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid #e2e8f0;font-size:12px;">
+          <div style="font-weight:800;color:#0c4a6e;margin-bottom:4px;">🎯 Applications Served by ${esc(cx.vendorName)} ${esc(cx.competitorSeries)} ${appVerts}</div>
+          <div style="color:#334155;">${apps.subApplications.slice(0, 4).map(a => '• ' + esc(a)).join('<br>')}</div>
+          ${(apps.targetInterfaces && apps.targetInterfaces.length) ? `<div style="margin-top:4px;font-size:11.5px;color:#475569;"><strong>Interfaces:</strong> ${esc(apps.targetInterfaces.join(' · '))}</div>` : ''}
+        </div>` : '';
+
+    const cmpTableHtml = (cmp && cmp.rows && cmp.rows.length)
+      ? `<div style="margin-top:8px;overflow-x:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;">
+          <table style="font-size:11.8px;">
+            <thead><tr><th style="padding:6px 8px;">Parameter</th><th style="padding:6px 8px;">${esc(cx.vendorName)} ${esc(cx.competitorSeries)}</th><th style="padding:6px 8px;">Mercury ${esc(topRec.item.series)}</th><th style="padding:6px 8px;">Check</th></tr></thead>
+            <tbody>${cmp.rows.map(rw => {
+              const stMap = { match: '✓ Match', better: '★ Better', check: '⚠ Check', gap: '⚑ Gap', info: '• Info' };
+              const stCol = { match: '#065f46', better: '#0369a1', check: '#92400e', gap: '#991b1b', info: '#475569' };
+              return `<tr><td style="padding:5px 8px;font-weight:700;">${esc(rw.spec)}</td><td style="padding:5px 8px;">${esc(rw.comp)}</td><td style="padding:5px 8px;">${esc(rw.merc)}</td><td style="padding:5px 8px;font-weight:700;color:${stCol[rw.status] || '#475569'};">${stMap[rw.status] || ''}</td></tr>`;
+            }).join('')}</tbody>
+          </table>
+        </div>` : '';
+
+    const caveats = (cx.dropInCaveats || []).map(c => `<li>${esc(c)}</li>`).join('');
+    const allGaps = [].concat(cx.gapReasons || [], cx.knownGapConditions || []).filter((v, i, a) => v && a.indexOf(v) === i);
+    const gaps = allGaps.length
+      ? `<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;font-size:12px;">
+          <strong>⚠ Engineering Portfolio / Package Notice:</strong>
+          <ul style="margin:4px 0 0;padding-left:18px;">${allGaps.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
+        </div>` : '';
+
+    const internalHtml = (internalFaeMode && cx.internalOnly && (cx.internalOnly.mercuryAdvantage || cx.internalOnly.localPdf))
+      ? `<div style="margin-top:8px;padding:9px 11px;border-radius:8px;background:#fffbeb;border:1.5px dashed #f59e0b;color:#78350f;font-size:12px;">
+          <strong>🛠 Internal FAE / BD Battlecard (Hidden in Public Mode):</strong>
+          ${cx.internalOnly.mercuryAdvantage ? `<div style="margin-top:4px;">${esc(cx.internalOnly.mercuryAdvantage)}</div>` : ''}
+          ${cx.internalOnly.localPdf ? `<div style="margin-top:4px;font-family:var(--mono);font-size:11px;">Local Audit PDF: competitor_db/${esc(cx.internalOnly.localPdf)}</div>` : ''}
+        </div>` : '';
+
+    crossHtml = `
+      <div style="margin:10px 0;padding:12px 14px;border-radius:10px;background:#f5f3ff;border:1.5px solid #c4b5fd;font-size:12.5px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px;">
+          <strong style="color:#4c1d95;">⇄ Competitor Cross-Reference: ${esc(cx.vendorName)} <code>${esc(cx.matchedPN)}</code></strong>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            ${vBadge}
+            <span class="badge" style="background:#ede9fe;color:#5b21b6;">${esc(techLabel)}</span>
+          </div>
+        </div>
+        ${decodedPills}
+        ${appHtml}
+        ${cmpTableHtml}
+        ${caveats ? `<div style="margin-top:7px;font-weight:700;color:#4c1d95;font-size:12px;">Engineering Verification Checklist:</div><ul style="margin:3px 0 0;padding-left:18px;color:#334155;">${caveats}</ul>` : ''}
+        ${gaps}
+        ${internalHtml}
+      </div>`;
+  }
+
+  const llmBadge = res.llmEnhanced ? `<div style="font-size:11px;color:var(--purple);font-weight:700;margin-bottom:4px;">✦ Grounded Hybrid LLM Explanation (MPNs verified against catalog)</div>` : '';
+
+  div.innerHTML = `<div class="bubble">${llmBadge}<div>${renderMarkdown(res.message)}</div>${crossHtml}${recHtml}${qrHtml}</div>`;
+  div.querySelectorAll('.qr-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.skip) sendTurn('', { forceRecommend: true });
+      else sendTurn(btn.dataset.q);
+    });
+  });
+  div.querySelectorAll('.tw-v, .tw-s, .tw-d').forEach(sel => {
+    sel.addEventListener('change', () => rebuildCardMPN(sel.dataset.cid));
+  });
+
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+  transcriptLog.push({ role: 'assistant', type: res.type, message: res.message, recommendations: (res.recommendations || []).map(r => ({ series: r.item.series, mpn: r.mpn, pdfUrl: r.item.pdfUrl })), ts: new Date().toISOString() });
+}
+
+async function sendTurn(text, opts = {}) {
+  const clean = String(text || '').trim();
+  if (!clean && !opts.forceRecommend) return;
+  if (clean) appendUserMessage(clean);
+  let res = Engine.processTurn(session, clean, opts);
+  updateSidebar();
+  if (llmConfig.enabled && res.type !== 'reset') {
+    res = await Engine.enhanceWithLLM(clean, res, llmConfig);
+  }
+  appendBotMessage(res);
+}
+
+function handleUserSend() {
+  const inp = document.getElementById('chatInput');
+  const val = inp.value;
+  inp.value = '';
+  sendTurn(val);
+}
+
+function runDemoScenario(text) {
+  setView('studio');
+  session.slots = Engine.createEmptySlots();
+  session.turnCount = 0;
+  sendTurn(text);
+}
+
+function runQuickCross() {
+  const v = document.getElementById('crossVendorSelect').value;
+  const pnInp = document.getElementById('crossPnInput');
+  const pn = pnInp.value.trim();
+  if (!pn) { pnInp.focus(); return; }
+  const query = v && !pn.toLowerCase().includes(v.toLowerCase()) ? `Cross ${v} ${pn}` : `Cross ${pn}`;
+  pnInp.value = '';
+  runDemoScenario(query);
+}
+
+function resetChat() {
+  session = Engine.createSession(document.getElementById('langSelect').value);
+  document.getElementById('chatMessages').innerHTML = '';
+  transcriptLog = [];
+  updateSidebar();
+  const lang = session.lang === 'auto' ? 'en' : session.lang;
+  appendBotMessage({
+    type: 'welcome',
+    lang,
+    message: Engine.I18N[lang].welcome,
+    quickReplies: [
+      { label: '★ 48MHz 5032 Low-Cost XO', text: 'I am seeking solution for 48MHz XO, with 5.0x3.2mm size, ideally low cost' },
+      { label: '156.25MHz LVDS <100fs', text: 'Need 156.25MHz LVDS oscillator, 3225 size, under 100fs jitter' },
+      { label: '車用 25MHz -40~+125°C', text: '我需要車用 AEC-Q 25MHz 3225 -40~+125度 3.3V 振盪器' }
+    ]
+  });
+}
+
+function changeLang(val) {
+  session.lang = val;
+}
+
+// ==================== VIEW SWITCHING ====================
+function setView(mode) {
+  document.getElementById('studioView').classList.toggle('hidden', mode !== 'studio');
+  document.getElementById('widgetView').classList.toggle('active', mode === 'widget');
+  document.getElementById('testsView').classList.toggle('active', mode === 'tests');
+  document.getElementById('viewStudioBtn').classList.toggle('active', mode === 'studio');
+  document.getElementById('viewWidgetBtn').classList.toggle('active', mode === 'widget');
+  document.getElementById('viewTestBtn').classList.toggle('active', mode === 'tests');
+
+  if (mode === 'widget') {
+    window.MercuryChatWidget.mount({
+      lang: document.getElementById('langSelect').value,
+      startOpen: true,
+      onRequestSample: (mpn, series, widgetSlots) => openRFQModal(mpn, series, widgetSlots)
+    });
+  } else {
+    window.MercuryChatWidget.unmount();
+  }
+  if (mode === 'tests') runAutomatedTests();
+}
+
+// ==================== RFQ / SAMPLE MODAL & CRM JSON ====================
+let activeRfqSlots = null;
+function openRFQModal(mpn, series, customSlots) {
+  activeRfqSlots = customSlots || session.slots;
+  document.getElementById('rfqMpn').value = mpn;
+  document.getElementById('rfqSeries').value = series;
+  const cxNote = activeRfqSlots.competitorCross
+    ? `Competitor Socket Displacement: ${activeRfqSlots.competitorCross.vendorName} ${activeRfqSlots.competitorCross.matchedPN} (${activeRfqSlots.competitorCross.technology})\n`
+    : '';
+  document.getElementById('rfqNotes').value = cxNote + 'Requirements summary: ' + Engine.summarizeSlots(activeRfqSlots, 'en');
+  document.getElementById('rfqConfirm').textContent = '';
+  document.getElementById('rfqModal').classList.add('open');
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function buildRFQPayload() {
+  return {
+    source: 'mercury-ai-fae-chatbot-stage1',
+    timestamp: new Date().toISOString(),
+    recommendedMPN: document.getElementById('rfqMpn').value,
+    series: document.getElementById('rfqSeries').value,
+    vertical: document.getElementById('rfqVertical').value,
+    contact: {
+      name: document.getElementById('rfqName').value,
+      company: document.getElementById('rfqCompany').value,
+      email: document.getElementById('rfqEmail').value
+    },
+    quantityOrEAU: document.getElementById('rfqQty').value,
+    notes: document.getElementById('rfqNotes').value,
+    capturedSlots: activeRfqSlots || session.slots,
+    transcript: transcriptLog
+  };
+}
+
+function copyRFQEmail() {
+  const p = buildRFQPayload();
+  const body = `Subject: Sample / Quote Request — ${p.recommendedMPN} (${p.series})\n\nHello Mercury Sales Team,\n\nI would like to request samples / pricing for:\n- Part Number: ${p.recommendedMPN}\n- Series: ${p.series}\n- Application Vertical: ${p.vertical}\n- Qty / EAU: ${p.quantityOrEAU || 'TBD'}\n- Name / Company: ${p.contact.name} / ${p.contact.company} (${p.contact.email})\n- Notes: ${p.notes}\n`;
+  copyToClipboard(body, () => {
+    document.getElementById('rfqConfirm').textContent = '✓ RFQ email text copied to clipboard!';
+  });
+}
+
+function openMailtoRFQ() {
+  const p = buildRFQPayload();
+  const subj = `Sample / RFQ Request: ${p.recommendedMPN}`;
+  const body = `Hello Mercury Team,\n\nPart Number: ${p.recommendedMPN}\nSeries: ${p.series}\nVertical: ${p.vertical}\nQty / EAU: ${p.quantityOrEAU}\nName: ${p.contact.name}\nCompany: ${p.contact.company}\nEmail: ${p.contact.email}\nNotes: ${p.notes}`;
+  window.open(`mailto:sales-tw@mercury-crystal.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`, '_blank');
+}
+
+function downloadRFQPayload() {
+  downloadJSON(buildRFQPayload(), `mercury_rfq_${document.getElementById('rfqSeries').value || 'lead'}.json`);
+  document.getElementById('rfqConfirm').textContent = '✓ Stage 2 CRM Webhook JSON downloaded!';
+}
+
+function exportSessionJSON() {
+  downloadJSON({ timestamp: new Date().toISOString(), slots: session.slots, transcript: transcriptLog }, 'mercury_fae_chat_transcript.json');
+}
+
+function downloadJSON(obj, filename) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ==================== HYBRID LLM SETTINGS ====================
+function openLLMModal() {
+  document.getElementById('llmEnabled').checked = llmConfig.enabled;
+  document.getElementById('llmProvider').value = llmConfig.provider;
+  document.getElementById('llmModel').value = llmConfig.model;
+  if (llmConfig.endpoint) document.getElementById('llmEndpoint').value = llmConfig.endpoint;
+  document.getElementById('llmModal').classList.add('open');
+}
+function updateLLMEndpointDefault() {
+  const p = document.getElementById('llmProvider').value;
+  if (p === 'gemini') {
+    document.getElementById('llmModel').value = 'gemini-2.5-flash';
+    document.getElementById('llmEndpoint').value = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+  } else {
+    document.getElementById('llmModel').value = 'gpt-4o-mini';
+    document.getElementById('llmEndpoint').value = 'https://api.openai.com/v1/chat/completions';
+  }
+}
+function saveLLMConfig() {
+  llmConfig = {
+    enabled: document.getElementById('llmEnabled').checked,
+    provider: document.getElementById('llmProvider').value,
+    model: document.getElementById('llmModel').value.trim(),
+    endpoint: document.getElementById('llmEndpoint').value.trim(),
+    apiKey: document.getElementById('llmApiKey').value.trim()
+  };
+  const pill = document.getElementById('engineStatusPill');
+  if (llmConfig.enabled) {
+    pill.textContent = `✦ Hybrid Grounded Mode (${llmConfig.provider.toUpperCase()} + Deterministic MPNs)`;
+    pill.classList.add('hybrid');
+  } else {
+    pill.textContent = '● Offline Deterministic Engine (Zero Hallucination)';
+    pill.classList.remove('hybrid');
+  }
+  closeModal('llmModal');
+}
+
+// ==================== AUTOMATED MULTI-TURN TEST SUITE ====================
+const SCENARIOS = [
+  {
+    name: 'User Example (2-turn clarify -> Volume H53)',
+    turns: ['I am seeking solution for 48MHz XO, with 5.0x3.2mm size, ideally low cost', '3.3V, -40 to +85C, ±50ppm, standard volume CMOS'],
+    expectTurn1: 'clarify', expectSeries: 'H53', expectMPN: '3H53-ET-48.000'
+  },
+  {
+    name: 'User Example (2-turn clarify -> Quick-Turn HTF53)',
+    turns: ['I am seeking solution for 48MHz XO, with 5.0x3.2mm size, ideally low cost', '3.3V, -40 to +85C, ±50ppm, quick-turn prototype CMOS'],
+    expectTurn1: 'clarify', expectSeries: 'HTF53', expectMPN: '3HTF53-ET-48.000'
+  },
+  {
+    name: 'Traditional Chinese 1-turn complete (48MHz 5032 Low Cost)',
+    turns: ['我需要 48MHz 振盪器，5032 封裝，低成本量產，3.3V -40~+85度 ±50ppm'],
+    expectTurn1: 'recommend', expectSeries: 'H53', expectMPN: '3H53-ET-48.000'
+  },
+  {
+    name: 'Industrial Ethernet <100fs LVDS (3225)',
+    turns: ['Need 156.25MHz LVDS oscillator 3225 under 100fs jitter 3.3V -40 to +105C ±50ppm'],
+    expectTurn1: 'recommend', expectSeries: 'HDEK326', expectMPN: '3HDEK3261-H-156.250'
+  },
+  {
+    name: 'Automotive AEC-Q +125°C (3225)',
+    turns: ['Automotive AEC-Q 25MHz clock oscillator 3225 -40 to +125C 3.3V ±50ppm'],
+    expectTurn1: 'recommend', expectSeries: 'HY32', expectMPN: '3HY32-K50T-25.000'
+  },
+  {
+    name: 'Medical EMI Spread Spectrum (3225)',
+    turns: ['Medical monitor failing EMI test, 24MHz 3225 spread spectrum 3.3V -40 to +85C C1.0'],
+    expectTurn1: 'recommend', expectSeries: 'HM32_D', expectMPN: '3HM32-ET-24.000D-C1.0'
+  },
+  {
+    name: 'Medical Wearable 32.768kHz D-TCXO',
+    turns: ['Medical wearable 32.768kHz TCXO ultra low power 3225 3.3V ±5ppm -40 to +85C'],
+    expectTurn1: 'recommend', expectSeries: 'MER32T', expectMPN: 'MER32T33-32.768K-5.0/-40+85'
+  },
+  {
+    name: 'Smart Grid Mini SMD OCXO (9.7x7.5)',
+    turns: ['Smart grid 10MHz mini SMD OCXO 9.7x7.5mm 3.3V ±20ppb clipped sine'],
+    expectTurn1: 'recommend', expectSeries: 'OC51S', expectMPN: 'OC51S3-10.000-20/-40+85'
+  },
+  {
+    name: 'Passive Quartz Crystal (3225)',
+    turns: ['Need 26MHz quartz crystal 3.2x2.5mm 16pF ±20ppm -40 to +85C'],
+    expectTurn1: 'recommend', expectSeries: 'X32', expectMPN: 'X32-26.000-16-20/20I'
+  },
+  {
+    name: 'Simplified Chinese High-Freq Quick-Turn VCXO',
+    turns: ['我需要 644.53MHz LVPECL 压控振荡器 7050 超低抖动 快速打样 3.3V -40~+85度 ±50ppm'],
+    expectTurn1: 'recommend', expectSeries: 'GPJFN578', expectMPN: '3GPJFN578-E-100N-644.530'
+  },
+  {
+    name: 'Regression: 125MHz XO does NOT false-trigger 125°C',
+    turns: ['Need 125MHz XO 5x3.2mm low cost', '3.3V, -40 to +85C, ±50ppm, standard volume CMOS'],
+    expectTurn1: 'clarify', expectSeries: 'H53', expectMPN: '3H53-ET-125.000'
+  },
+  {
+    name: 'Regression: 7050 LVPECL does NOT false-trigger 70°C',
+    turns: ['156.25MHz LVPECL XO 7050 under 100fs jitter', '3.3V, -40 to +85C, ±25ppm'],
+    expectTurn1: 'clarify', expectSeries: 'HPEK576', expectMPN: '3HPEK5761-D-156.250'
+  },
+  {
+    name: 'Cross TXC XO: 7C-48.000MBE-T (5032 3.3V -40~+85°C)',
+    turns: ['Cross TXC 7C-48.000MBE-T'],
+    expectTurn1: 'recommend', expectSeries: 'H53', expectMPN: '3H53-ET-48.000'
+  },
+  {
+    name: 'Cross TXC Crystal: 7M-24.000MAAJ-T (3225 18pF)',
+    turns: ['Replace 7M-24.000MAAJ-T'],
+    expectTurn1: 'recommend', expectSeries: 'X32', expectMPN: 'X32-24.000-18-30/30Y'
+  },
+  {
+    name: 'Cross TXC TCXO: 7L-26.000MB-T (2520 Clipped Sine)',
+    turns: ['Cross TXC 7L-26.000MB-T', '±1.0ppm -40 to +85C'],
+    expectTurn1: 'clarify', expectSeries: '(V)M22S', expectMPN: 'M22S33-26.000-1.0/-40+85'
+  },
+  {
+    name: 'Cross SiTime MEMS XO: SiT8008BI-73-33E-48.000000 (2016)',
+    turns: ['Need alternative to SiT8008BI-73-33E-48.000000'],
+    expectTurn1: 'recommend', expectSeries: 'H21', expectMPN: '3H21-ET-48.000'
+  },
+  {
+    name: 'Cross SiTime Diff LVDS: SiT9501AI-2B3-33N156.250000',
+    turns: ['Cross SiT9501AI-2B3-33N156.250000'],
+    expectTurn1: 'recommend', expectSeries: 'HDEK326', expectMPN: '3HDEK3261-E-156.250'
+  },
+  {
+    name: 'Cross SiTime Auto AEC-Q: SiT8924BA-23-33E-25.000000',
+    turns: ['Cross SiT8924BA-23-33E-25.000000'],
+    expectTurn1: 'recommend', expectSeries: 'HY32', expectMPN: '3HY32-K50T-25.000'
+  },
+  {
+    name: 'Cross NDK Crystal (繁中): NX3225GA-25.000M-STD-CRG-2',
+    turns: ['幫我找 NDK NX3225GA-25.000M-STD-CRG-2 替代料', '18pF ±20ppm -40 to +85C'],
+    expectTurn1: 'clarify', expectSeries: 'X32', expectMPN: 'X32-25.000-18-20/20I'
+  },
+  {
+    name: 'Cross NDK Diff LVDS: NP3225SB-156.250M (3.3V -40~+105°C)',
+    turns: ['Cross NDK NP3225SB-156.250M 3.3V -40 to +105C ±50ppm'],
+    expectTurn1: 'recommend', expectSeries: 'HDEK326', expectMPN: '3HDEK3261-H-156.250'
+  }
+];
+
+function runAutomatedTests() {
+  let pass = 0;
+  const rows = SCENARIOS.map((sc, idx) => {
+    const s = Engine.createSession('auto');
+    let firstRes = null, lastRes = null;
+    sc.turns.forEach((t, i) => {
+      lastRes = Engine.processTurn(s, t);
+      if (i === 0) firstRes = lastRes;
+    });
+    const top = lastRes.recommendations && lastRes.recommendations[0];
+    const gotSer = top ? top.item.series : '(none)';
+    const gotMpn = top ? top.mpn : '(none)';
+    const gotPdf = !!(top && top.item.pdfUrl && top.item.pdfUrl.startsWith('https://www.mercury-crystal.com/upload/'));
+    const ok = firstRes.type === sc.expectTurn1 && gotSer === sc.expectSeries && gotMpn === sc.expectMPN && gotPdf;
+    if (ok) pass++;
+    return `<tr>
+      <td>${idx + 1}</td>
+      <td><strong>${esc(sc.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${sc.turns.map((t,i)=>`T${i+1}: ${esc(t)}`).join('<br>')}</div></td>
+      <td><span class="badge b-cat">${esc(firstRes.type)}</span></td>
+      <td><code>${esc(gotSer)}</code></td>
+      <td><code>${esc(gotMpn)}</code></td>
+      <td>${gotPdf ? `<a href="${top.item.pdfUrl}" target="_blank" rel="noopener">Verified PDF ✓</a>` : 'Missing'}</td>
+      <td><span class="badge ${ok ? 'b-score' : 'b-best'}" style="${ok ? '' : 'background:#fee2e2;color:#991b1b;'}">${ok ? 'PASS' : 'FAIL'}</span></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('suiteBanner').innerHTML = `<div style="padding:12px 14px;border-radius:10px;background:${pass===SCENARIOS.length?'#ecfdf5':'#fef2f2'};border-left:5px solid ${pass===SCENARIOS.length?'#059669':'#dc2626'};font-weight:800;">
+    Multi-Turn Verification Result: ${pass} / ${SCENARIOS.length} Scenarios Passed (100% Catalog-Grounded MPNs &amp; Official PDF Links)
+  </div>`;
+  document.getElementById('suiteBody').innerHTML = rows;
+}
+
+// Init
+document.getElementById('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter') handleUserSend(); });
+document.getElementById('crossPnInput').addEventListener('keydown', e => { if (e.key === 'Enter') runQuickCross(); });
+resetChat();
+</script>
+</body>
+</html>

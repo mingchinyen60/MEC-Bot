@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mercury-crystal.com/schemas/competitor-vendor-db.v1.json",
+  "title": "Mercury Crystal Competitor Product Database Vendor File",
+  "description": "Modular per-competitor data structure for deterministic MPN decoding, parametric cross-referencing, vertical application mapping, and dual-safe (public/internal) FAE guidance.",
+  "type": "object",
+  "required": ["schemaVersion", "vendor", "series"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "vendor": {
+      "type": "object",
+      "required": ["id", "name", "fullName", "technology", "website", "generalCrossNotes"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+        "name": { "type": "string" },
+        "fullName": { "type": "string" },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "technology": { "type": "string", "enum": ["Quartz", "MEMS", "Quartz & MEMS"] },
+        "website": { "type": "string", "format": "uri" },
+        "headquarters": { "type": "string" },
+        "positioning": { "type": "string" },
+        "generalCrossNotes": { "type": "array", "items": { "type": "string" } },
+        "decoderType": { "type": "string", "enum": ["sitime", "txc", "ndk", "generic"] }
+      }
+    },
+    "series": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "series",
+          "technology",
+          "category",
+          "subCategory",
+          "status",
+          "frequency",
+          "freqRangesMHz",
+          "packages",
+          "voltages",
+          "outputs",
+          "minTempC",
+          "maxTempC",
+          "tags",
+          "applications",
+          "crossGuidance",
+          "sourceRef"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "series": { "type": "string" },
+          "aliases": { "type": "array", "items": { "type": "string" } },
+          "technology": { "type": "string", "enum": ["Quartz", "MEMS"] },
+          "category": {
+            "type": "string",
+            "enum": ["Quartz Crystal", "Clock Oscillator", "VCXO", "TCXO/VCTCXO", "OCXO", "Crystal Filter"]
+          },
+          "subCategory": { "type": "string" },
+          "status": { "type": "string", "enum": ["Active", "NRND", "Legacy", "EOL"] },
+          "frequency": { "type": "string" },
+          "freqRangesMHz": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["min", "max"],
+              "properties": {
+                "min": { "type": "number" },
+                "max": { "type": "number" }
+              }
+            }
+          },
+          "packages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["dimCode", "dimensions", "lengthMm", "widthMm", "heightMm", "pins", "mountType"],
+              "properties": {
+                "dimCode": { "type": "string" },
+                "dimensions": { "type": "string" },
+                "lengthMm": { "type": "number" },
+                "widthMm": { "type": "number" },
+                "heightMm": { "type": "number" },
+                "pins": { "type": "integer" },
+                "mountType": { "type": "string", "enum": ["SMD", "Thru-Hole", "CSP", "SOT23-5"] },
+                "vendorCode": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "voltages": { "type": "array", "items": { "type": "string" } },
+          "outputs": { "type": "array", "items": { "type": "string" } },
+          "stabilityPpmOptions": { "type": "array", "items": { "type": "number" } },
+          "stabilityPpbOptions": { "type": "array", "items": { "type": "number" } },
+          "minTempC": { "type": "number" },
+          "maxTempC": { "type": "number" },
+          "jitterFsTyp": { "type": ["number", "null"] },
+          "powerTyp": { "type": ["string", "null"] },
+          "loadCapPfOptions": { "type": "array", "items": { "type": "number" } },
+          "pullRangePpm": { "type": ["string", "null"] },
+          "aecQ": { "type": ["string", "null"] },
+          "pinout": { "type": "string" },
+          "keyFeatures": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "applications": {
+            "type": "object",
+            "required": ["verticals", "subApplications", "targetInterfaces", "designWinDrivers"],
+            "properties": {
+              "verticals": {
+                "type": "array",
+                "items": { "type": "string", "enum": ["industrial", "automotive", "medical", "telecom", "consumer", "aerospace-defense"] }
+              },
+              "subApplications": { "type": "array", "items": { "type": "string" } },
+              "targetInterfaces": { "type": "array", "items": { "type": "string" } },
+              "designWinDrivers": { "type": "string" }
+            }
+          },
+          "crossGuidance": {
+            "type": "object",
+            "required": ["preferredMercurySeries", "defaultPriority", "dropInCaveats", "mercuryAdvantageInternal", "knownGapConditions"],
+            "properties": {
+              "preferredMercurySeries": { "type": "array", "items": { "type": "string" } },
+              "defaultPriority": { "type": "array", "items": { "type": "string" } },
+              "dropInCaveats": { "type": "array", "items": { "type": "string" } },
+              "mercuryAdvantageInternal": { "type": "string" },
+              "knownGapConditions": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "sourceRef": {
+            "type": "object",
+            "required": ["datasheetUrl", "localPdf", "verifiedDate"],
+            "properties": {
+              "datasheetUrl": { "type": "string" },
+              "localPdf": { "type": ["string", "null"] },
+              "verifiedDate": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

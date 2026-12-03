@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercury Crystal Chatbot — 20-Case QA Test Suite Runner</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 24px; }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+    .hdr { background: linear-gradient(135deg, #0b192c, #0369a1); color: #fff; padding: 20px 24px; border-radius: 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .hdr h1 { margin: 0; font-size: 20px; }
+    .hdr p { margin: 4px 0 0; font-size: 13px; color: #bae6fd; }
+    .btn { background: #fff; color: #0c4a6e; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .btn.green { background: #059669; color: #fff; }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 14px; }
+    .kpi span { display: block; font-size: 11.5px; text-transform: uppercase; color: #64748b; font-weight: 700; }
+    .kpi strong { font-size: 24px; color: #0f172a; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f8fafc; font-weight: 800; color: #334155; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .pass { background: #d1fae5; color: #065f46; }
+    .fail { background: #fee2e2; color: #991b1b; }
+    .cat-frequent { background: #e0f2fe; color: #075985; }
+    .cat-competitor_cross { background: #ede9fe; color: #5b21b6; }
+    .cat-extreme_edge { background: #fef3c7; color: #92400e; }
+    code { font-family: ui-monospace, Consolas, monospace; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1>Mercury Crystal AI FAE Chatbot — Automated 20-Case QA Runner</h1>
+      <p>Executes Frequent Inquiries (TC01–TC07), Competitor Cross-Reference (TC08–TC12), and Extreme/Adversarial Cases (TC13–TC20)</p>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn" onclick="runAll()">Re-Run All 20 Cases</button>
+      <button class="btn green" onclick="exportMarkdownReport()">Export QA Report (.md)</button>
+    </div>
+  </div>
+
+  <div class="summary" id="kpiGrid"></div>
+
+  <div class="card">
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Category</th>
+            <th>Test Scenario &amp; Turns</th>
+            <th>Turn 1 / Final</th>
+            <th>Cross Decoded</th>
+            <th>Top Mercury Series &amp; MPN</th>
+            <th>Assertions</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody id="qaBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="../chatbot/mercury_catalog.js"></script>
+<script src="../chatbot/mercury_competitor_db.js"></script>
+<script src="../chatbot/mercury_competitor_cross.js"></script>
+<script src="../chatbot/mercury_fae_engine.js"></script>
+<script src="./qa_test_cases.js"></script>
+<script>
+const Engine = window.MercuryFAEEngine;
+const Suite = window.MercuryQATestCases;
+let lastResults = [];
+
+function esc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function evaluateCase(tc) {
+  const session = Engine.createSession('auto');
+  let turn1Res = null;
+  let turn1SlotsSnap = null;
+  let lastRes = null;
+  let errorMsg = null;
+
+  try {
+    tc.turns.forEach((t, idx) => {
+      lastRes = Engine.processTurn(session, t);
+      if (idx === 0) {
+        turn1Res = lastRes;
+        turn1SlotsSnap = JSON.parse(JSON.stringify(session.slots));
+      }
+    });
+  } catch (err) {
+    errorMsg = err.message;
+  }
+
+  const failures = [];
+  if (errorMsg) failures.push('Runtime Error: ' + errorMsg);
+
+  const exp = tc.expected || {};
+  const recs = (lastRes && lastRes.recommendations) || [];
+  const top = recs[0] || null;
+  const cx = (lastRes && lastRes.competitorCross) || null;
+
+  if (exp.turn1Type && (!turn1Res || turn1Res.type !== exp.turn1Type)) {
+    failures.push(`Turn1 type expected "${exp.turn1Type}", got "${turn1Res ? turn1Res.type : 'none'}"`);
+  }
+  if (exp.finalType && (!lastRes || lastRes.type !== exp.finalType)) {
+    failures.push(`Final type expected "${exp.finalType}", got "${lastRes ? lastRes.type : 'none'}"`);
+  }
+  if (exp.expectedLang && (!lastRes || lastRes.lang !== exp.expectedLang)) {
+    failures.push(`Lang expected "${exp.expectedLang}", got "${lastRes ? lastRes.lang : 'none'}"`);
+  }
+  if (exp.topSeries && (!top || top.item.series !== exp.topSeries)) {
+    failures.push(`Top series expected "${exp.topSeries}", got "${top ? top.item.series : '(none)'}"`);
+  }
+  if (exp.topMPN && (!top || top.mpn !== exp.topMPN)) {
+    failures.push(`Top MPN expected "${exp.topMPN}", got "${top ? top.mpn : '(none)'}"`);
+  }
+  if (exp.mustIncludeSeriesInTop3) {
+    const top3Names = recs.map(r => r.item.series);
+    exp.mustIncludeSeriesInTop3.forEach(s => {
+      if (!top3Names.includes(s)) failures.push(`Expected "${s}" in Top 3, got [${top3Names.join(', ')}]`);
+    });
+  }
+  if (exp.expectZeroRecommendations && recs.length !== 0) {
+    failures.push(`Expected 0 recommendations, got ${recs.length}`);
+  }
+  if (exp.requireValidPdf) {
+    if (!top || !top.item.pdfUrl || !top.item.pdfUrl.startsWith('https://www.mercury-crystal.com/upload/')) {
+      failures.push('Missing or invalid official PDF URL');
+    }
+  }
+  if (exp.expectCrossVendor && (!cx || cx.vendorName !== exp.expectCrossVendor)) {
+    failures.push(`Cross vendor expected "${exp.expectCrossVendor}", got "${cx ? cx.vendorName : '(none)'}"`);
+  }
+  if (exp.expectCrossSeries && (!cx || cx.competitorSeries !== exp.expectCrossSeries)) {
+    failures.push(`Cross series expected "${exp.expectCrossSeries}", got "${cx ? cx.competitorSeries : '(none)'}"`);
+  }
+  if (exp.requireCaveat && (!cx || !cx.dropInCaveats || !cx.dropInCaveats.length)) {
+    failures.push('Expected engineering drop-in caveat');
+  }
+  if (exp.expectGapFlag && (!cx || !cx.gapTriggered)) {
+    failures.push('Expected portfolio/package gap flag to trigger');
+  }
+  if (exp.forbidRawHtmlInMessage && lastRes && /<script|<img/i.test(lastRes.message)) {
+    failures.push('Raw HTML/script tag leaked into message');
+  }
+  if (exp.expectMaxTempNot125OnTurn1 && turn1SlotsSnap && turn1SlotsSnap.maxTempC === 125) {
+    failures.push('125MHz falsely triggered maxTempC=125');
+  }
+  if (exp.expectMaxTempNot70OnTurn1 && turn1SlotsSnap && turn1SlotsSnap.maxTempC === 70) {
+    failures.push('7050 falsely triggered maxTempC=70');
+  }
+
+  return {
+    id: tc.id,
+    category: tc.category,
+    severity: tc.severity,
+    title: tc.title,
+    turns: tc.turns,
+    turn1Type: turn1Res ? turn1Res.type : 'err',
+    finalType: lastRes ? lastRes.type : 'err',
+    crossSummary: cx ? `${cx.vendorName} ${cx.competitorSeries}${cx.gapTriggered ? ' [GAP FLAG]' : ''}` : '—',
+    topSeries: top ? top.item.series : '(none)',
+    topMPN: top ? top.mpn : '(none)',
+    pdfUrl: top ? top.item.pdfUrl : '',
+    passed: failures.length === 0,
+    failures
+  };
+}
+
+function runAll() {
+  lastResults = Suite.cases.map(evaluateCase);
+  const passed = lastResults.filter(r => r.passed).length;
+  const freqPass = lastResults.filter(r => r.category === 'frequent' && r.passed).length;
+  const crossPass = lastResults.filter(r => r.category === 'competitor_cross' && r.passed).length;
+  const edgePass = lastResults.filter(r => r.category === 'extreme_edge' && r.passed).length;
+
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi"><span>Overall Pass Rate</span><strong style="color:${passed===20?'#059669':'#dc2626'}">${passed} / ${lastResults.length}</strong></div>
+    <div class="kpi"><span>Frequent Cases (TC01–07)</span><strong>${freqPass} / 7</strong></div>
+    <div class="kpi"><span>Competitor Cross (TC08–12)</span><strong>${crossPass} / 5</strong></div>
+    <div class="kpi"><span>Extreme &amp; Security (TC13–20)</span><strong>${edgePass} / 8</strong></div>
+    <div class="kpi"><span>Catalog / Competitor DB</span><strong>${Engine.CATALOG.length} / ${Engine.COMP_DB ? Engine.COMP_DB.SERIES.length : 0}</strong></div>
+  `;
+
+  document.getElementById('qaBody').innerHTML = lastResults.map(r => `
+    <tr>
+      <td><strong>${esc(r.id)}</strong><div style="font-size:11px;color:#64748b;">${esc(r.severity)}</div></td>
+      <td><span class="badge cat-${esc(r.category)}">${esc(r.category)}</span></td>
+      <td><strong>${esc(r.title)}</strong><div style="font-size:11.5px;color:#475569;margin-top:3px;">${r.turns.map((t,i)=>`T${i+1}: ${esc(t)}`).join('<br>')}</div></td>
+      <td><code>${esc(r.turn1Type)}</code> → <code>${esc(r.finalType)}</code></td>
+      <td>${esc(r.crossSummary)}</td>
+      <td><code>${esc(r.topSeries)}</code><br><code>${esc(r.topMPN)}</code></td>
+      <td>${r.passed ? '<span style="color:#059669;font-weight:700;">All checks passed</span>' : '<span style="color:#b91c1c;">' + r.failures.map(esc).join('<br>') + '</span>'}</td>
+      <td><span class="badge ${r.passed ? 'pass' : 'fail'}">${r.passed ? 'PASS' : 'FAIL'}</span></td>
+    </tr>
+  `).join('');
+}
+
+function exportMarkdownReport() {
+  const passed = lastResults.filter(r => r.passed).length;
+  const lines = [
+    '# Mercury Crystal AI FAE Chatbot — Automated 20-Case QA Report',
+    '',
+    `- **Generated:** ${new Date().toISOString()}`,
+    `- **Result:** **${passed} / ${lastResults.length} PASSED**`,
+    `- **Catalog Coverage:** ${Engine.CATALOG.length} Mercury Series | ${Engine.COMP_DB ? Engine.COMP_DB.SERIES.length : 0} Competitor Series (NDK, SiTime, TXC)`,
+    '',
+    '| ID | Category | Scenario | Turn1 → Final | Cross Decoded | Top Series / MPN | Status | Notes |',
+    '| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- |'
+  ];
+  lastResults.forEach(r => {
+    lines.push(`| ${r.id} | ${r.category} | ${r.title} | \`${r.turn1Type}\` → \`${r.finalType}\` | ${r.crossSummary} | \`${r.topSeries}\` / \`${r.topMPN}\` | **${r.passed ? 'PASS' : 'FAIL'}** | ${r.passed ? 'OK' : r.failures.join('; ')} |`);
+  });
+  const blob = new Blob([lines.join('\n')], { type: 'text/markdown' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'QA_Test_Report_Live.md';
+  a.click();
+}
+
+runAll();
+</script>
+</body>
+</html>

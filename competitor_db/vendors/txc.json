@@ -1,0 +1,970 @@
+{
+  "schemaVersion": "1.0.0",
+  "vendor": {
+    "id": "txc",
+    "name": "TXC",
+    "fullName": "TXC Corporation",
+    "aliases": ["TXC", "TXC Corporation", "台灣晶技", "台湾晶技", "TCX"],
+    "technology": "Quartz",
+    "website": "https://www.txccrystal.com",
+    "headquarters": "Taipei, Taiwan",
+    "positioning": "Tier-1 global Taiwan quartz crystal and oscillator leader with massive volume scale across consumer, smartphone/IoT, networking, and AEC-Q100/Q200 automotive.",
+    "generalCrossNotes": [
+      "Quartz-to-Quartz Direct Drop-In: TXC and Mercury share identical industry-standard ceramic SMD footprints (1612/2016/2520/3225/5032/7050), pad layouts, and 4-pad / 6-pad pinouts.",
+      "Supply Diversification Pitch: Both Mercury and TXC manufacture in Taiwan—Mercury offers agile direct-factory engineering, low MOQ customization, and Next-Day quick-turn prototyping (HTF / H_JFN / G_JFN).",
+      "Check Load Capacitance (CL) and ESR on passive crystals (especially sub-20 MHz and 32.768 kHz) and verify AEC-Q200/Q100 grade (+125°C vs +150°C) on TXC 'A'-prefix automotive series."
+    ],
+    "decoderType": "txc"
+  },
+  "series": [
+    {
+      "id": "txc-8x",
+      "series": "8X",
+      "aliases": ["8X Series", "TXC 8X"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Ultra-Miniature 1612 MHz Crystal",
+      "status": "Active",
+      "frequency": "24 ~ 80 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 24, "max": 80 }],
+      "packages": [
+        { "dimCode": "1612", "dimensions": "1.6 x 1.2 (H: 0.40 mm)", "lengthMm": 1.6, "widthMm": 1.2, "heightMm": 0.40, "pins": 4, "mountType": "SMD", "vendorCode": "8X" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [10, 15, 20, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive (Drive 100 µW max)",
+      "loadCapPfOptions": [6, 7, 8, 9, 10, 12],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad 1.6×1.2 mm SMD (Pads 1&3=Xtal, Pads 2&4=GND lid)",
+      "keyFeatures": "Ultra-small 1.6×1.2×0.4 mm seam-sealed ceramic MHz crystal for BLE/Wi-Fi/wearables",
+      "tags": ["quartz", "smd", "passive", "miniature", "low-cost", "wearable", "medical"],
+      "applications": {
+        "verticals": ["consumer", "medical", "industrial"],
+        "subApplications": [
+          "BLE, Wi-Fi 6/7, Thread & Zigbee RF SoCs (24/32/38.4/40 MHz)",
+          "Medical Wearables, CGM & Portable Hearing Devices",
+          "TWS Earbuds, Smartwatches & Ultra-Compact IoT Modules"
+        ],
+        "targetInterfaces": ["Nordic nRF / ESP32 / TI CC26xx RF SoC", "24/32/40 MHz Wireless Reference"],
+        "designWinDrivers": "Ultra-small 1612 footprint with tight ±10 ppm tolerance for 2.4 GHz wireless RF transceivers."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X11"],
+        "defaultPriority": ["low-cost", "miniature"],
+        "dropInCaveats": [
+          "Direct 1612 drop-in to Mercury X11 (24–96 MHz Fund, 1.6×1.2×0.4 mm); verify exact CL (Mercury X11 standard 8–32 pF—confirm 6/7 pF custom CL if needed for BLE SoC) and ESR."
+        ],
+        "mercuryAdvantageInternal": "Pin-for-pin drop-in via Mercury X11 with identical 0.4 mm max height and direct Taiwan factory support for tight ±10 ppm wireless RF specs.",
+        "knownGapConditions": ["CL < 8 pF (custom order verification)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/products/crystal",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-8y",
+      "series": "8Y",
+      "aliases": ["8Y Series", "TXC 8Y"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Miniature 2016 MHz Crystal",
+      "status": "Active",
+      "frequency": "16 ~ 66 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 16, "max": 66 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.50 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.50, "pins": 4, "mountType": "SMD", "vendorCode": "8Y" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [10, 15, 20, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [7, 8, 9, 10, 12, 16, 18],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad 2.0×1.6 mm SMD (Pads 1&3=Xtal, Pads 2&4=GND lid)",
+      "keyFeatures": "High-volume 2.0×1.6×0.50 mm seam-sealed ceramic MHz crystal",
+      "tags": ["quartz", "smd", "passive", "miniature", "low-cost", "industrial", "medical"],
+      "applications": {
+        "verticals": ["consumer", "industrial", "medical", "telecom"],
+        "subApplications": [
+          "Wi-Fi / Bluetooth / Sub-GHz IoT Wireless Modules (24/26/32/40 MHz)",
+          "USB Hubs, Type-C PD Controllers & Embedded MCUs",
+          "Compact Industrial Sensors & Medical Handheld Instruments"
+        ],
+        "targetInterfaces": ["MCU HSE Clock", "Wi-Fi/BLE 26/38.4/40 MHz", "USB 24 MHz"],
+        "designWinDrivers": "High-volume standard 2016 footprint balancing miniature size with low ESR."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X21"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Exact 2.0×1.6×0.5 mm drop-in to Mercury X21 (16–64 MHz Fund). Confirm exact CL and ESR at 16–20 MHz."
+        ],
+        "mercuryAdvantageInternal": "100% pin-for-pin drop-in with Mercury X21 (identical 0.5 mm profile and 16–64 MHz coverage).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/8y.pdf",
+        "localPdf": "sources/txc/txc_8y_crystal_2016.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-8z",
+      "series": "8Z",
+      "aliases": ["8Z Series", "TXC 8Z"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Compact 2520 MHz Crystal",
+      "status": "Active",
+      "frequency": "12 ~ 54 MHz (Fundamental)",
+      "freqRangesMHz": [{ "min": 12, "max": 54 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.55 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.55, "pins": 4, "mountType": "SMD", "vendorCode": "8Z" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [10, 15, 20, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [8, 9, 10, 12, 16, 18, 20],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad 2.5×2.0 mm SMD (Pads 1&3=Xtal, Pads 2&4=GND lid)",
+      "keyFeatures": "Workhorse 2.5×2.0×0.55 mm seam-sealed SMD crystal",
+      "tags": ["quartz", "smd", "passive", "low-cost", "industrial"],
+      "applications": {
+        "verticals": ["industrial", "consumer", "telecom", "medical"],
+        "subApplications": [
+          "Ethernet PHY & Switch Reference Crystals (25 MHz)",
+          "STM32 / NXP / Renesas Industrial MCU Main Clocks (12/16/24 MHz)",
+          "Wireless IoT Gateways, Smart Meters & Medical Monitors"
+        ],
+        "targetInterfaces": ["MCU HSE (12/16/24 MHz)", "Ethernet PHY (25 MHz)", "USB / Audio"],
+        "designWinDrivers": "Low ESR and high availability across 12–54 MHz."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X22"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Direct 2520 drop-in to Mercury X22 (12–80 MHz Fund, H: 0.60 mm vs 0.55 mm on 8Z)."
+        ],
+        "mercuryAdvantageInternal": "Direct pin-for-pin drop-in via Mercury X22 with wider fundamental range (up to 80 MHz) and custom temp codes up to +125°C (L).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/8z.pdf",
+        "localPdf": "sources/txc/txc_8z_crystal_2520.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-7m",
+      "series": "7M",
+      "aliases": ["7M Series", "TXC 7M", "7V", "7V Series"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Standard 3225 MHz Crystal",
+      "status": "Active",
+      "frequency": "8 ~ 114 MHz (7M: 10–114 MHz; 7V: 8–54 MHz)",
+      "freqRangesMHz": [{ "min": 8, "max": 114 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.70 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.70, "pins": 4, "mountType": "SMD", "vendorCode": "7M" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [10, 15, 20, 30, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [8, 10, 12, 16, 18, 20, 30],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad 3.2×2.5 mm SMD (Pads 1&3=Xtal, Pads 2&4=GND lid)",
+      "keyFeatures": "Industry-benchmark 3.2×2.5×0.70 mm seam-sealed SMD crystal (7V is glass-sealed low-cost sibling)",
+      "tags": ["quartz", "smd", "passive", "low-cost", "industrial", "telecom"],
+      "applications": {
+        "verticals": ["industrial", "telecom", "consumer", "medical"],
+        "subApplications": [
+          "Industrial PLCs, Motor Drives & Factory Automation Controllers",
+          "Ethernet Switches, Routers & Networking PHYs (25 MHz)",
+          "USB Controllers, Embedded Computers & PC Peripherals (12/24/48 MHz)",
+          "Medical Bedside & Lab Diagnostics"
+        ],
+        "targetInterfaces": ["MCU Clock (8/12/16/24/25 MHz)", "Ethernet PHY (25 MHz)", "USB / PCIe / Audio"],
+        "designWinDrivers": "Most widely second-sourced 3225 quartz crystal in the industry."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X32"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Exact 3.2×2.5×0.70 mm drop-in to Mercury X32 (8–96 MHz Fund, 50–200 MHz 3rd OT). Match exact CL (e.g. J=18pF, E=12pF, V=8pF) and temp code."
+        ],
+        "mercuryAdvantageInternal": "100% drop-in via Mercury X32 (identical 0.7 mm height, metal-lid grounded EMI shield, temp codes up to K=+105°C / L=+125°C).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/7m.pdf",
+        "localPdf": "sources/txc/txc_7m_crystal_3225.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-7b",
+      "series": "7B",
+      "aliases": ["7B Series", "7A", "7A Series", "TXC 7B", "TXC 7A"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Standard 5032 MHz Crystal",
+      "status": "Active",
+      "frequency": "8 ~ 100 MHz (Fund & 3rd OT)",
+      "freqRangesMHz": [{ "min": 8, "max": 100 }],
+      "packages": [
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 0.90 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 0.90, "pins": 4, "mountType": "SMD", "vendorCode": "7B" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [10, 20, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [10, 12, 16, 18, 20, 30],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad (7B) or 2-pad (7A) 5.0×3.2 mm SMD",
+      "keyFeatures": "5.0×3.2×0.90 mm ceramic SMD crystal (7B = 4-pad seam seal; 7A = 2-pad)",
+      "tags": ["quartz", "smd", "passive", "low-cost", "industrial"],
+      "applications": {
+        "verticals": ["industrial", "consumer", "telecom"],
+        "subApplications": [
+          "Industrial Automation, Power Supplies & Motor Control",
+          "Legacy Telecom, Modems & Consumer Set-Top Boxes",
+          "Low-Frequency 8–12 MHz Low-ESR MCU Designs"
+        ],
+        "targetInterfaces": ["MCU Clock (8–25 MHz)", "Industrial Bus Controllers"],
+        "designWinDrivers": "Lower ESR than 3225 at 8–12 MHz and robust mechanical thermal cycling."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["MJ"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Exact 5.0×3.2×0.90 mm drop-in to Mercury MJ (8–52 MHz Fund, 50–200 MHz 3rd OT). Note: confirm 4-pad (7B) vs 2-pad (7A) PCB land pattern."
+        ],
+        "mercuryAdvantageInternal": "Direct 5032 drop-in via Mercury MJ with identical 0.9 mm max height.",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/7b.pdf",
+        "localPdf": "sources/txc/txc_7b_crystal_5032.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-9ht",
+      "series": "9H",
+      "aliases": ["9HT10", "9HT11", "9HT9", "TXC 9H", "TXC 9HT10", "TXC 9HT11"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "32.768 kHz SMD Tuning Fork Crystal",
+      "status": "Active",
+      "frequency": "32.768 kHz",
+      "freqRangesMHz": [{ "min": 0.032768, "max": 0.032768 }],
+      "packages": [
+        { "dimCode": "3215", "dimensions": "3.2 x 1.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 1.5, "heightMm": 0.75, "pins": 2, "mountType": "SMD", "vendorCode": "9HT10" },
+        { "dimCode": "2012", "dimensions": "2.0 x 1.2 (H: 0.60 mm)", "lengthMm": 2.0, "widthMm": 1.2, "heightMm": 0.60, "pins": 2, "mountType": "SMD", "vendorCode": "9HT11" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [20],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive (0.5 µW max drive)",
+      "loadCapPfOptions": [7, 9, 12.5],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "2-pad SMD tuning fork crystal",
+      "keyFeatures": "32.768 kHz RTC tuning fork crystal in 3215 (9HT10) and 2012 (9HT11), CL 7/9/12.5 pF",
+      "tags": ["quartz", "smd", "passive", "32.768khz", "rtc", "low-power", "medical", "wearable"],
+      "applications": {
+        "verticals": ["medical", "consumer", "industrial"],
+        "subApplications": [
+          "MCU Real-Time Clocks (RTC) & Deep-Sleep Wakeup Timers",
+          "Smart Meters, Wearables & Portable Medical Devices",
+          "BLE / LoRa / Zigbee Low-Power IoT Nodes"
+        ],
+        "targetInterfaces": ["MCU LSE 32.768 kHz Input", "RTC IC (PCF8563 / DS3231 / RV-3028)"],
+        "designWinDrivers": "Ultra-low cost passive 32.768 kHz timekeeping in 3215 and 2012 footprints."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X3215", "X2012"],
+        "defaultPriority": ["low-cost", "low-power"],
+        "dropInCaveats": [
+          "Direct 2-pad drop-in: TXC 9H / 9HT10 (3215) -> Mercury X3215; TXC 9HT11 (2012) -> Mercury X2012. Match exact CL (7 / 9 / 12.5 pF) and ESR (70–90 kOhm)."
+        ],
+        "mercuryAdvantageInternal": "Exact pin-for-pin drop-in via Mercury X3215 (3.2×1.5 mm) and X2012 (2.0×1.2 mm) with 7–12.5 pF CL options.",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/9ht10.pdf",
+        "localPdf": "sources/txc/txc_9ht10_32khz_3215.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-am-auto",
+      "series": "AM",
+      "aliases": ["AM Series", "AV", "AV Series", "AZ", "AY", "AX", "TXC AM", "TXC AV", "TXC AZ", "TXC AY"],
+      "technology": "Quartz",
+      "category": "Quartz Crystal",
+      "subCategory": "Automotive AEC-Q200 MHz Crystal",
+      "status": "Active",
+      "frequency": "8 ~ 65 MHz (AM: 10–48 MHz; AZ: 12–54 MHz; AY: 16–54 MHz)",
+      "freqRangesMHz": [{ "min": 8, "max": 65 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.70 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.70, "pins": 4, "mountType": "SMD", "vendorCode": "AM" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.55 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.55, "pins": 4, "mountType": "SMD", "vendorCode": "AZ" },
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.50 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.50, "pins": 4, "mountType": "SMD", "vendorCode": "AY" }
+      ],
+      "voltages": [],
+      "outputs": [],
+      "stabilityPpmOptions": [20, 30, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": null,
+      "powerTyp": "Passive",
+      "loadCapPfOptions": [8, 10, 12, 16, 18, 20],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q200 Grade 1 (-40~+125°C; select variants to +150°C)",
+      "pinout": "4-pad seam-sealed ceramic SMD",
+      "keyFeatures": "AEC-Q200 automotive crystals (AM/AV=3225, AZ=2520, AY=2016), -40~+125°C (Grade 1)",
+      "tags": ["quartz", "smd", "passive", "automotive", "aec-q", "125c"],
+      "applications": {
+        "verticals": ["automotive"],
+        "subApplications": [
+          "Automotive TPMS, ABS, ECM & Airbag Safety ECUs",
+          "CAN-FD / LIN Transceivers & Body Control Modules",
+          "Automotive Infotainment, Telematics & Keyless Entry"
+        ],
+        "targetInterfaces": ["Automotive MCU Clock", "CAN-FD (8/16/20/40 MHz)", "TPMS / RKE RF"],
+        "designWinDrivers": "Dedicated AEC-Q200 qualification and PPAP Level 3 documentation."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["X32", "X22", "X21"],
+        "defaultPriority": ["aec-q", "125c"],
+        "dropInCaveats": [
+          "Mercury X32 (3225), X22 (2520), and X21 (2016) support Temp Code 'L' (-40~+125°C) manufactured under IATF 16949.",
+          "Confirm formal AEC-Q200 test report & PPAP Level 3 requirement with Mercury Quality/Sales; if TXC variant specifies +150°C Grade 0, flag as Spec-Gap."
+        ],
+        "mercuryAdvantageInternal": "Mercury is IATF 16949 certified with temp code L (-40~+125°C) across X21/X22/X32; confirm PPAP/AEC-Q200 paperwork with factory QA.",
+        "knownGapConditions": ["+150°C Grade 0 automotive crystal", "Customer requires pre-published AEC-Q200/PPAP package without factory lead time"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/am-automotive.pdf",
+        "localPdf": "sources/txc/txc_am_auto_crystal_3225.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-8n",
+      "series": "8N",
+      "aliases": ["8N Series", "TXC 8N"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Miniature 2016 CMOS XO",
+      "status": "Active",
+      "frequency": "4 ~ 54 MHz",
+      "freqRangesMHz": [{ "min": 4, "max": 54 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.75 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "8N" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [25, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 1000,
+      "powerTyp": "5 mA max",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad std: Pin1=OE, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Ultra-miniature 2.0×1.6×0.75 mm CMOS clock oscillator with tri-state OE",
+      "tags": ["quartz", "smd", "cmos", "miniature", "low-cost"],
+      "applications": {
+        "verticals": ["consumer", "medical", "industrial"],
+        "subApplications": [
+          "Space-Constrained Portable Medical & Wearable Electronics",
+          "Compact IoT Gateways, Wi-Fi/BLE Modules & USB-C Dongles",
+          "High-Density Embedded Boards & Industrial Cameras"
+        ],
+        "targetInterfaces": ["MCU Reference Clock", "USB 24/48 MHz", "Ethernet 25/50 MHz"],
+        "designWinDrivers": "Compact 2016 CMOS oscillator footprint with <1 ps jitter."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["H21", "HTF21"],
+        "defaultPriority": ["low-cost", "miniature"],
+        "dropInCaveats": [
+          "100% pin-for-pin 2016 drop-in to Mercury H21 (volume) or HTF21 (quick-turn programmable)."
+        ],
+        "mercuryAdvantageInternal": "Exact 2016 footprint match with Mercury H21 (volume cost) and HTF21 (fast prototype lead time).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/8n.pdf",
+        "localPdf": "sources/txc/txc_8n_xo_2016.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-8w",
+      "series": "8W",
+      "aliases": ["8W Series", "TXC 8W"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Compact 2520 CMOS XO",
+      "status": "Active",
+      "frequency": "4 ~ 125 MHz",
+      "freqRangesMHz": [{ "min": 4, "max": 125 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.80 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "8W" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [25, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 1000,
+      "powerTyp": "6 ~ 20 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad std: Pin1=OE, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Compact 2.5×2.0×0.80 mm CMOS clock oscillator up to 125 MHz, <1 ps RMS jitter",
+      "tags": ["quartz", "smd", "cmos", "low-cost", "industrial"],
+      "applications": {
+        "verticals": ["industrial", "telecom", "consumer", "medical"],
+        "subApplications": [
+          "Ethernet Switches & Industrial Gateways (25/50/125 MHz)",
+          "Embedded Linux SoCs, FPGAs & Vision Sensors",
+          "Medical Handheld Monitors & Portable Diagnostics"
+        ],
+        "targetInterfaces": ["RMII/RGMII Ethernet (25/50/125 MHz)", "MCU / FPGA Ref Clock"],
+        "designWinDrivers": "Popular 2520 standard CMOS XO balancing small size and 125 MHz reach."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["H22", "HTF22", "HJN22"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Direct 2520 drop-in to Mercury H22 (62.5 kHz–160 MHz, H: 0.90 mm vs 0.80 mm on 8W) or HTF22 for quick-turn."
+        ],
+        "mercuryAdvantageInternal": "Exact drop-in via Mercury H22 (wider 62.5 kHz–160 MHz coverage, Tier 1 volume pricing, Taiwan factory).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/8w.pdf",
+        "localPdf": "sources/txc/txc_8w_xo_2520.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-7x",
+      "series": "7X",
+      "aliases": ["7X Series", "TXC 7X"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Standard 3225 CMOS XO",
+      "status": "Active",
+      "frequency": "1 ~ 133 MHz",
+      "freqRangesMHz": [{ "min": 1, "max": 133 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 1.00 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 1.00, "pins": 4, "mountType": "SMD", "vendorCode": "7X" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [25, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 1000,
+      "powerTyp": "10 ~ 25 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad std: Pin1=OE, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "High-volume 3.2×2.5×1.0 mm seam-sealed CMOS clock oscillator",
+      "tags": ["quartz", "smd", "cmos", "low-cost", "industrial", "telecom"],
+      "applications": {
+        "verticals": ["industrial", "telecom", "consumer", "medical"],
+        "subApplications": [
+          "Industrial PLCs, Servo Drives & HMI Panels",
+          "Ethernet Switches, Wi-Fi APs & Networking Equipment",
+          "Medical Monitoring & Laboratory Equipment",
+          "General-Purpose Embedded Computing (24/25/48/50/100/125 MHz)"
+        ],
+        "targetInterfaces": ["MCU / FPGA Clock", "Ethernet 25/50/125 MHz", "USB 24/48 MHz"],
+        "designWinDrivers": "Industry-standard 3225 CMOS oscillator with global second-source compatibility."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["H32", "HTF32", "HJN32"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "100% pin-for-pin & height-identical (3.2×2.5×1.0 mm) drop-in to Mercury H32 (volume) or HTF32 (quick-turn)."
+        ],
+        "mercuryAdvantageInternal": "Zero-risk drop-in via Mercury H32 (identical 1.0 mm height, up to 160 MHz, competitive Taiwan direct pricing & agile lead time).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/7x.pdf",
+        "localPdf": "sources/txc/txc_7x_xo_3225.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-7c",
+      "series": "7C",
+      "aliases": ["7C Series", "TXC 7C"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Standard 5032 CMOS XO",
+      "status": "Active",
+      "frequency": "1 ~ 170 MHz",
+      "freqRangesMHz": [{ "min": 1, "max": 170 }],
+      "packages": [
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 4, "mountType": "SMD", "vendorCode": "7C" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3", "5.0"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [25, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 1000,
+      "powerTyp": "15 ~ 35 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad std: Pin1=OE, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Standard 5.0×3.2×1.2 mm CMOS oscillator, 1.8V–5.0V, up to 170 MHz",
+      "tags": ["quartz", "smd", "cmos", "low-cost", "industrial", "telecom"],
+      "applications": {
+        "verticals": ["industrial", "telecom", "consumer", "medical"],
+        "subApplications": [
+          "Industrial IPCs, CNC Controllers & Power Inverters",
+          "Telecom Line Cards, Routers & Legacy 5V/3.3V Boards",
+          "Medical Instruments & Test Equipment"
+        ],
+        "targetInterfaces": ["General Purpose Clock (1–160 MHz)", "5V Legacy Industrial Logic", "3.3V FPGA/MCU"],
+        "designWinDrivers": "Rugged 5032 ceramic package supporting 5.0V legacy and 3.3V/1.8V industrial designs."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["H53", "HTF53", "HJN53"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "100% pin-for-pin & height-identical (5.0×3.2×1.2 mm) drop-in to Mercury H53 (50 kHz–160 MHz, 1.8/2.5/3.3/5.0V). Note: if freq is 160–170 MHz, verify custom capability."
+        ],
+        "mercuryAdvantageInternal": "Zero-risk drop-in via Mercury H53 (identical 5.0×3.2×1.2 mm package, Tier 1 cost, 1.8–5.0V).",
+        "knownGapConditions": ["freqMHz > 160 (7C extends to 170 MHz; H53 standard catalog is 160 MHz)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/7c.pdf",
+        "localPdf": "sources/txc/txc_7c_xo_5032.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-7w",
+      "series": "7W",
+      "aliases": ["7W Series", "TXC 7W"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Standard 7050 CMOS XO",
+      "status": "Active",
+      "frequency": "1 ~ 170 MHz",
+      "freqRangesMHz": [{ "min": 1, "max": 170 }],
+      "packages": [
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.30 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.30, "pins": 4, "mountType": "SMD", "vendorCode": "7W" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3", "5.0"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [25, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 1000,
+      "powerTyp": "15 ~ 40 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad std: Pin1=OE, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Standard 7.0×5.0×1.3 mm CMOS oscillator, 1.8V–5.0V, wide industrial availability",
+      "tags": ["quartz", "smd", "cmos", "low-cost", "industrial"],
+      "applications": {
+        "verticals": ["industrial", "telecom", "medical"],
+        "subApplications": [
+          "Industrial Automation, Power Substations & Long-Lifecycle Boards",
+          "Telecom Equipment, Test Instruments & Medical Systems",
+          "Legacy 5.0V & 3.3V 7050 Oscillator Sockets"
+        ],
+        "targetInterfaces": ["Standard CMOS Clock (1–160 MHz)", "Legacy 7050 5V/3.3V Boards"],
+        "designWinDrivers": "Long-lifecycle 7050 footprint for industrial & infrastructure designs."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["SWO", "HTF57", "HJN57"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Direct 7050 drop-in to Mercury SWO (50 kHz–160 MHz, 1.8/2.5/3.3/5.0V, H: 1.4 mm vs 1.3 mm on 7W)."
+        ],
+        "mercuryAdvantageInternal": "Direct pin-for-pin drop-in via Mercury SWO (Tier 1 volume) or HTF57 (quick-turn programmable).",
+        "knownGapConditions": ["freqMHz > 160"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/7w.pdf",
+        "localPdf": "sources/txc/txc_7w_xo_7050.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-aw-auto",
+      "series": "AW",
+      "aliases": ["AW Series", "AU", "AC", "TXC AW", "TXC AU", "TXC AC"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Automotive AEC-Q100 CMOS XO",
+      "status": "Active",
+      "frequency": "1.5 ~ 125 MHz (AW: 4–54 MHz; AU/AC up to 125 MHz)",
+      "freqRangesMHz": [{ "min": 1.5, "max": 125 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.80 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "AW" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 1.00 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 1.00, "pins": 4, "mountType": "SMD", "vendorCode": "AU" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 4, "mountType": "SMD", "vendorCode": "AC" }
+      ],
+      "voltages": ["1.8", "2.5", "3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 1000,
+      "powerTyp": "10 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q100 Grade 1 (-40~+125°C)",
+      "pinout": "4-pad std: Pin1=OE, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "AEC-Q100 Grade 1 (-40~+125°C) automotive CMOS oscillators (AW=2520, AU=3225, AC=5032)",
+      "tags": ["quartz", "smd", "cmos", "automotive", "aec-q", "125c"],
+      "applications": {
+        "verticals": ["automotive"],
+        "subApplications": [
+          "Automotive ADAS Cameras, Radar & Infotainment ECUs",
+          "EV BMS, Inverter & Body Electronics",
+          "100BASE-T1 Automotive Ethernet & CAN-FD Gateways"
+        ],
+        "targetInterfaces": ["Automotive MCU / SoC Clock", "100BASE-T1 Ethernet (25 MHz)", "CAN-FD (20/40 MHz)"],
+        "designWinDrivers": "AEC-Q100 Grade 1 (-40~+125°C) qualification across 2520/3225/5032."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HY22", "HY32", "HY53", "HY57"],
+        "defaultPriority": ["aec-q", "125c"],
+        "dropInCaveats": [
+          "Direct drop-in to Mercury Car-Grade HY22 (2520), HY32 (3225), HY53 (5032) up to 50 MHz (-40~+125°C, 150 fs typ jitter, IATF 16949).",
+          "If frequency > 50 MHz at +125°C, confirm extended range with Mercury factory."
+        ],
+        "mercuryAdvantageInternal": "Direct Car-Grade drop-in via Mercury HY series (150 fs typ jitter, -161 dBc/Hz, IATF 16949)—strong Taiwan dual-source against TXC AW/AU/AC.",
+        "knownGapConditions": ["freqMHz > 50 at +125°C (HY standard catalog is 1.25–50 MHz)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/aw.pdf",
+        "localPdf": "sources/txc/txc_aw_auto_xo_2520.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-bb-ca",
+      "series": "BB",
+      "aliases": ["BB Series", "BA", "BC", "BD", "CA", "CB", "TXC BB", "TXC CA"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Differential LVPECL XO (5032 / 7050)",
+      "status": "Active",
+      "frequency": "25 ~ 250 MHz (BB/BA: 7050; CA/CB: 5032)",
+      "freqRangesMHz": [{ "min": 25, "max": 250 }],
+      "packages": [
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.60 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.60, "pins": 6, "mountType": "SMD", "vendorCode": "BB" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 6, "mountType": "SMD", "vendorCode": "CA" }
+      ],
+      "voltages": ["2.5", "3.3"],
+      "outputs": ["LVPECL"],
+      "stabilityPpmOptions": [25, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 150,
+      "powerTyp": "55 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "6-pad differential: Pin1=OE, Pin2=NC, Pin3=GND, Pin4=OUT+, Pin5=OUT-, Pin6=VDD",
+      "keyFeatures": "3rd-overtone ultra-low phase jitter LVPECL differential XO (BB=7050, CA=5032)",
+      "tags": ["quartz", "smd", "differential", "lvpecl", "ultra-low-jitter", "high-freq", "telecom"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "10G / 40G / 100G Ethernet Switches & Optical Transceivers",
+          "Fibre Channel, SONET/SDH & Data Center Interconnects",
+          "High-Speed Industrial FPGA SerDes & Test Instruments"
+        ],
+        "targetInterfaces": ["156.25 / 125 / 155.52 / 200 MHz LVPECL", "SerDes Ref Clock"],
+        "designWinDrivers": "Low phase noise 3rd-overtone quartz LVPECL clock in standard 7050/5032."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HPEK576", "HPEK536", "HPK576", "HPK536", "HPJFN578", "HPJFN538"],
+        "defaultPriority": ["ultra-low-jitter"],
+        "dropInCaveats": [
+          "Direct 6-pad LVPECL drop-in to Mercury HPEK576/536 (98 fs typ, up to +105°C!) or HPK576/536 (cost-effective) or HPJFN578/538 (150 fs, Next-Day samples)."
+        ],
+        "mercuryAdvantageInternal": "Mercury HPEK (98 fs typ, -157 dBc/Hz, up to +105°C) matches/beats TXC BB/CA on jitter and temp range, while HPJFN adds Next-Day prototype speed.",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/bb.pdf",
+        "localPdf": "sources/txc/txc_bb_lvpecl_7050.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-bf-cf",
+      "series": "BF",
+      "aliases": ["BF Series", "BG", "CF", "CE", "TXC BF", "TXC CF"],
+      "technology": "Quartz",
+      "category": "Clock Oscillator",
+      "subCategory": "Differential LVDS XO (5032 / 7050)",
+      "status": "Active",
+      "frequency": "25 ~ 200 MHz (BF: 7050; CF: 5032)",
+      "freqRangesMHz": [{ "min": 25, "max": 200 }],
+      "packages": [
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.60 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.60, "pins": 6, "mountType": "SMD", "vendorCode": "BF" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 6, "mountType": "SMD", "vendorCode": "CF" }
+      ],
+      "voltages": ["2.5", "3.3"],
+      "outputs": ["LVDS"],
+      "stabilityPpmOptions": [25, 50, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 150,
+      "powerTyp": "35 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "6-pad differential: Pin1=OE, Pin2=NC, Pin3=GND, Pin4=OUT+, Pin5=OUT-, Pin6=VDD",
+      "keyFeatures": "Low-jitter LVDS differential quartz oscillator (BF=7050, CF=5032)",
+      "tags": ["quartz", "smd", "differential", "lvds", "ultra-low-jitter", "high-freq", "telecom", "industrial"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "Gigabit / 10G / 100G Ethernet, Fibre Channel & SATA",
+          "PCIe & Industrial Ethernet TSN / EtherCAT",
+          "FPGA High-Speed LVDS Clocking & Machine Vision"
+        ],
+        "targetInterfaces": ["100/125/156.25/200 MHz LVDS", "FPGA LVDS Ref", "PCIe / SATA"],
+        "designWinDrivers": "Lower power than LVPECL with clean 3rd-overtone quartz phase noise."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HDEK576", "HDEK536", "HDK576", "HDK536", "HDJFN578", "HDJFN538"],
+        "defaultPriority": ["ultra-low-jitter"],
+        "dropInCaveats": [
+          "Direct 6-pad LVDS drop-in to Mercury HDEK576/536 (98 fs typ, up to +105°C) or HDK576/536."
+        ],
+        "mercuryAdvantageInternal": "Pin-for-pin drop-in via Mercury HDEK (98 fs, +105°C) or HDJFN (150 fs, Next-Day prototypes).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/bf.pdf",
+        "localPdf": "sources/txc/txc_bf_lvds_7050.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-br-cr",
+      "series": "BR",
+      "aliases": ["BR Series", "CR", "CR Series", "6U", "BJ", "BK", "TXC BR", "TXC CR"],
+      "technology": "Quartz",
+      "category": "VCXO",
+      "subCategory": "Voltage-Controlled Crystal Oscillator (5032 / 7050)",
+      "status": "Active",
+      "frequency": "10 ~ 220 MHz (BR/6U: 7050; CR: 5032)",
+      "freqRangesMHz": [{ "min": 10, "max": 220 }],
+      "packages": [
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 1.60 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 1.60, "pins": 6, "mountType": "SMD", "vendorCode": "BR" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 1.20 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 1.20, "pins": 6, "mountType": "SMD", "vendorCode": "CR" }
+      ],
+      "voltages": ["2.5", "3.3"],
+      "outputs": ["CMOS", "LVPECL", "LVDS"],
+      "stabilityPpmOptions": [25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 600,
+      "powerTyp": "25 ~ 55 mA",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±50 to ±100 ppm APR",
+      "aecQ": null,
+      "pinout": "6-pad VCXO: Pin1=Vc, Pin2=OE/NC, Pin3=GND, Pin4=OUT(+), Pin5=OUT-/NC, Pin6=VDD",
+      "keyFeatures": "Low-jitter quartz VCXO in 7050 (BR/6U/BJ) and 5032 (CR), ±50–100 ppm APR",
+      "tags": ["quartz", "smd", "vcxo", "pll", "low-jitter", "telecom"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "Telecom SyncE / SONET / SDH Clock Recovery PLLs",
+          "Broadcast Video Genlock & Cable Headend Timing",
+          "Industrial RF Modems & Base Station Synchronization"
+        ],
+        "targetInterfaces": ["Analog PLL Loop Filter (Vc)", "27/74.25/148.5 MHz Video", "155.52/156.25 MHz Telecom"],
+        "designWinDrivers": "Clean quartz phase noise with monotonic ±50–100 ppm APR."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["G576", "G536", "GTQN576", "GTQN536", "GPQN576", "GPQN536", "GDQN576", "GDQN536", "GPJFN578", "GDJFN578"],
+        "defaultPriority": ["low-jitter"],
+        "dropInCaveats": [
+          "Direct 6-pad VCXO drop-in: CMOS <=50 MHz -> G576/G536; CMOS >50 MHz -> GTQN/GTJFN; LVPECL/LVDS -> GPQN/GDQN (0.6 ps) or GPJFN/GDJFN (150 fs, Next-Day!)."
+        ],
+        "mercuryAdvantageInternal": "Mercury G_JFN (150 fs, Next-Day samples, up to 2.1 GHz) significantly outperforms TXC BR/CR on jitter and prototype turnaround.",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/br.pdf",
+        "localPdf": "sources/txc/txc_br_vcxo_7050.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-7l",
+      "series": "7L",
+      "aliases": ["7L Series", "7Q", "TXC 7L", "TXC 7Q"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "Miniature 2520 Clipped Sine TCXO / VCTCXO",
+      "status": "Active",
+      "frequency": "13 ~ 52 MHz",
+      "freqRangesMHz": [{ "min": 13, "max": 52 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.80 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.80, "pins": 4, "mountType": "SMD", "vendorCode": "7L" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["Clipped Sine Wave"],
+      "stabilityPpmOptions": [0.5, 1.0, 2.0, 2.5],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "1.5 ~ 2.0 mA max",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±8 to ±15 ppm (VCTCXO option)",
+      "aecQ": null,
+      "pinout": "4-pad 2.5×2.0 mm TCXO: Pin1=Vc/NC, Pin2=GND, Pin3=OUT (AC-coupled Clipped Sine), Pin4=VDD",
+      "keyFeatures": "2.5×2.0×0.8 mm Clipped Sine TCXO/VCTCXO, ±0.5–2.5 ppm, low 1.5–2 mA current (replaces legacy 7Q)",
+      "tags": ["quartz", "smd", "tcxo", "vctcxo", "gnss", "low-power", "telecom", "industrial"],
+      "applications": {
+        "verticals": ["telecom", "industrial", "consumer", "automotive"],
+        "subApplications": [
+          "GPS / GNSS / BeiDou / Galileo Receivers & Asset Trackers",
+          "Cellular IoT (LTE-M / NB-IoT / 5G RedCap) & LoRa Gateways",
+          "Wireless Transceivers, Femtocells & Drone Navigation"
+        ],
+        "targetInterfaces": ["GNSS RF IC (16.368/19.2/26/38.4 MHz)", "Cellular Baseband (26/38.4/52 MHz)"],
+        "designWinDrivers": "Ultra-low 1.5 mA current and ±0.5 ppm GNSS stability in 2520 footprint."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["(V)M22S", "(V)M32S"],
+        "defaultPriority": ["low-power"],
+        "dropInCaveats": [
+          "100% pin-for-pin & height-identical (2.5×2.0×0.8 mm) drop-in to Mercury (V)M22S (10–52 MHz, 1.8/2.5/2.8/3.0/3.3V, Clipped Sine). Verify ±0.5 ppm vs ±1.0 ppm stability code."
+        ],
+        "mercuryAdvantageInternal": "Exact 2520 drop-in via Mercury (V)M22S (identical 0.8 mm height, full 1.8–3.3V voltage coverage, optional Vc pulling).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/7l.pdf",
+        "localPdf": "sources/txc/txc_7l_tcxo_2520.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "txc-7p-7n",
+      "series": "7P",
+      "aliases": ["7P Series", "7N", "7N Series", "TXC 7P", "TXC 7N"],
+      "technology": "Quartz",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "Stratum-3 High-Precision TCXO (5032 / 7050)",
+      "status": "Active",
+      "frequency": "10 ~ 52 MHz",
+      "freqRangesMHz": [{ "min": 10, "max": 52 }],
+      "packages": [
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 2.10 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 2.10, "pins": 4, "mountType": "SMD", "vendorCode": "7P" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 2.00 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 2.00, "pins": 10, "mountType": "SMD", "vendorCode": "7N" }
+      ],
+      "voltages": ["3.3", "5.0"],
+      "outputs": ["CMOS", "Clipped Sine Wave"],
+      "stabilityPpmOptions": [0.14, 0.28, 0.5],
+      "stabilityPpbOptions": [140, 280],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "6 ~ 10 mA max",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±5 to ±12 ppm (VCTCXO option)",
+      "aecQ": null,
+      "pinout": "4-pad 5032 (7P) or 10-pad 7050 (7N) Stratum-3 TCXO",
+      "keyFeatures": "Telcordia GR-1244 Stratum-3 precision TCXO (±0.14 to ±0.28 ppm over -40~+85°C)",
+      "tags": ["quartz", "smd", "tcxo", "ultra-high-stability", "holdover", "ptp", "telecom", "smart-grid"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "5G Small Cells, Femtocells & Microwave Backhaul",
+          "IEEE 1588v2 PTP / SyncE Telecom Timing Cards",
+          "Smart Grid / Utility Substation Synchronization & Test Equipment"
+        ],
+        "targetInterfaces": ["10 / 19.2 / 20 / 25 / 30.72 / 38.4 MHz Stratum-3 Ref", "SyncE / IEEE 1588"],
+        "designWinDrivers": "±0.28 ppm Stratum-3 stability without OCXO power draw."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["(V)M53S", "(V)M53T", "(V)M572S", "(V)M572T", "OC51T", "OC51S"],
+        "defaultPriority": ["holdover"],
+        "dropInCaveats": [
+          "SPEC-GAP WARNING: TXC 7P/7N offer ±0.14–0.28 ppm Stratum-3 stability. Mercury standard catalog (V)M53/(V)M572 are ±1.0 ppm (custom ±0.5 ppm). For strict ±0.28 ppm Stratum-3, request Mercury custom factory TCXO or upgrade to OC51T/OC51S Mini SMD OCXO (±20 ppb, 9.7×7.5 mm, 0.4W)."
+        ],
+        "mercuryAdvantageInternal": "Honest ±0.28 ppm Stratum-3 gap in standard catalog—offer custom factory evaluation or pitch OC51 mini SMD OCXO (±20 ppb, 14x tighter stability!) where 9.7×7.5 mm fits.",
+        "knownGapConditions": ["±0.14–0.28 ppm Stratum-3 stability in 5032/7050 TCXO"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.txccrystal.com/images/pdf/7p.pdf",
+        "localPdf": "sources/txc/txc_7p_tcxo_5032.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    }
+  ]
+}

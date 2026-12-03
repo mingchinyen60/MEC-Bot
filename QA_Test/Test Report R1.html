@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercury Crystal AI FAE Chatbot — Test Report R1</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0369a1;
+      --primary-dark: #0c4a6e;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; padding: 24px; }
+    .wrap { max-width: 1360px; margin: 0 auto; }
+
+    .hero {
+      background: linear-gradient(135deg, #0b192c 0%, #0f294a 52%, #0369a1 100%);
+      color: #fff; padding: 24px 28px; border-radius: 16px;
+      border-bottom: 4px solid #38bdf8; margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 23px; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: #bae6fd; font-size: 13.5px; }
+    .hero-meta { font-size: 12px; color: #e0f2fe; margin-top: 8px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 12.5px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-light { background: #fff; color: var(--primary-dark); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn:hover { filter: brightness(1.06); }
+
+    .live-banner {
+      padding: 13px 18px; border-radius: 12px; margin-bottom: 18px;
+      background: #ecfdf5; border: 1.5px solid #6ee7b7; border-left: 6px solid var(--green);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: 13.5px; font-weight: 700; color: #065f46;
+    }
+    .live-banner.fail { background: #fef2f2; border-color: #fca5a5; border-left-color: var(--red); color: var(--red); }
+
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+    .kpi span { display: block; font-size: 11px; text-transform: uppercase; font-weight: 800; color: #64748b; letter-spacing: 0.04em; }
+    .kpi strong { font-size: 25px; color: var(--ink); display: block; margin-top: 2px; }
+    .kpi small { font-size: 11.5px; color: var(--muted); }
+    .kpi.ok strong { color: var(--green); }
+    .kpi.purple strong { color: var(--purple); }
+
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid #e0f2fe; padding-bottom: 9px; margin-bottom: 14px; }
+    .sec-head h2 { margin: 0; font-size: 17px; color: var(--primary-dark); }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .f-btn { background: #f8fafc; color: var(--muted); border: 1px solid #cbd5e1; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .f-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.7px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f8fafc; font-weight: 800; color: #334155; white-space: nowrap; }
+    tr.hidden-row { display: none; }
+    code { font-family: var(--mono); background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 11.8px; color: var(--primary-dark); }
+    .turns { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+    .b { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .b-pass { background: var(--green-soft); color: #065f46; }
+    .b-fail { background: var(--red-soft); color: var(--red); }
+    .b-frequent { background: #e0f2fe; color: #075985; }
+    .b-competitor_cross { background: var(--purple-soft); color: #5b21b6; }
+    .b-extreme_edge { background: var(--amber-soft); color: var(--amber); }
+    .b-advanced_cross { background: #fae8ff; color: #86198f; }
+    .b-p0 { background: var(--red-soft); color: var(--red); }
+    .b-p1 { background: var(--amber-soft); color: var(--amber); }
+    .b-p2 { background: #e0f2fe; color: #075985; }
+
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .feat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .feat-box h4 { margin: 0 0 5px; font-size: 13.5px; color: var(--primary-dark); }
+    .feat-box p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+    @media print {
+      body { padding: 0; background: #fff; }
+      .hero-actions, .filter-row { display: none !important; }
+      .section, .kpi { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Mercury Crystal AI FAE Chatbot — Test Report R1</h1>
+      <p>Cross-Part Query Advancement + Full 20-Case Defined QA Suite &amp; 5 Advanced Cross-Reference Verification</p>
+      <div class="hero-meta">
+        <span><strong>Revision:</strong> R1 (Post-Audit &amp; Cross-Part Advancement)</span>
+        <span><strong>Date:</strong> 2026-12-03</span>
+        <span><strong>Mercury Catalog:</strong> 286 Official Series</span>
+        <span><strong>Competitor DB:</strong> 51 Series (NDK 16 · SiTime 17 · TXC 18)</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <button class="btn btn-light" onclick="executeLiveVerification()">↻ Re-Run Live Suite</button>
+      <button class="btn btn-green" onclick="exportMarkdown()">↓ Export Markdown</button>
+      <button class="btn btn-ghost" onclick="window.print()">🖨 Print / PDF</button>
+      <a class="btn btn-purple" href="../chatbot/mercury_chatbot.html">Open Chatbot Studio →</a>
+    </div>
+  </header>
+
+  <div class="live-banner" id="liveBanner">
+    <span id="liveBannerText">✓ Verified Baseline Ready — Running live browser execution against chatbot engine...</span>
+    <span id="liveTiming" style="font-family:var(--mono);font-size:12px;"></span>
+  </div>
+
+  <div class="kpis" id="kpiRow">
+    <div class="kpi ok"><span>Total Suite Pass Rate (R1)</span><strong id="kpiTotal">25 / 25 PASS</strong><small>100% live-verified</small></div>
+    <div class="kpi ok"><span>Defined QA Cases (TC01–20)</span><strong id="kpiDefined">20 / 20 PASS</strong><small>Frequent · Cross · Extreme</small></div>
+    <div class="kpi purple"><span>Advanced Cross Queries (CX01–05)</span><strong id="kpiAdv">5 / 5 PASS</strong><small>Inferred · BOM · Unknown · Wide-VDD</small></div>
+    <div class="kpi"><span>Catalog &amp; Competitor DB</span><strong id="kpiDb">286 / 51</strong><small>0 broken PDFs · 100% integrity</small></div>
+    <div class="kpi ok"><span>Audit Findings Remediated</span><strong>16 / 16</strong><small>All P0/P1 &amp; key P2 closed</small></div>
+  </div>
+
+  <!-- SECTION 0: CROSS-PART QUERY ADVANCEMENTS IN R1 -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>1. Cross-Part Query Feature Advancements Delivered in R1</h2>
+      <span class="b b-competitor_cross">NDK · SiTime · TXC + Parametric Fallback</span>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-box">
+        <h4>⇄ Dedicated Quick Cross Competitor Bar</h4>
+        <p>Added directly inside <code>mercury_chatbot.html</code> Studio header (with Auto-Detect / TXC / SiTime / NDK selector) so engineers &amp; BD reps can paste any competitor P/N in 1 click.</p>
+      </div>
+      <div class="feat-box">
+        <h4>🧠 Vendor + Spec Inferred Cross Queries</h4>
+        <p>Handles natural-language competitor queries even without an exact P/N (e.g., <em>"SiTime 48MHz 5032 alternative"</em> or <em>"Replace TXC 3225 25MHz crystal"</em>) by inferring the closest competitor series + caveats.</p>
+      </div>
+      <div class="feat-box">
+        <h4>📋 BOM Line Paste &amp; Uncataloged Brand Fallback</h4>
+        <p>Extracts competitor P/Ns from messy BOM pastes (<code>U12, TXC 7C-48.000MBE-T, Qty 10k</code>) and parametrically crosses uncataloged brands (Epson, Abracon, Kyocera) with transparent disclosure.</p>
+      </div>
+      <div class="feat-box">
+        <h4>⚑ Honest Spec-Gap &amp; Drop-In Comparison</h4>
+        <p>Displays side-by-side parameter comparison tables, MEMS→Quartz / 2-pad vs 4-pad checklists, and explicit <code>SPEC_GAP</code> warnings for +150°C Grade 0, CSP1508, 2016 +125°C, and Stratum-3 ppb.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: FULL 25-CASE EXECUTION RESULTS -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>2. Test Execution Matrix — 20 Defined QA Cases (TC01–TC20) + 5 Advanced Cross Cases (CX01–CX05)</h2>
+      <div class="filter-row" id="filterRow">
+        <button class="f-btn active" onclick="filterRows('all', this)">All (25)</button>
+        <button class="f-btn" onclick="filterRows('frequent', this)">Frequent (7)</button>
+        <button class="f-btn" onclick="filterRows('competitor_cross', this)">Competitor Cross (5)</button>
+        <button class="f-btn" onclick="filterRows('extreme_edge', this)">Extreme &amp; Security (8)</button>
+        <button class="f-btn" onclick="filterRows('advanced_cross', this)">Advanced Cross R1 (5)</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Category</th>
+            <th>Test Case &amp; Input Turns</th>
+            <th>Turn 1 → Final</th>
+            <th>Lang</th>
+            <th>Competitor Cross Decoded</th>
+            <th>#1 Mercury Series &amp; Orderable MPN</th>
+            <th>PDF</th>
+            <th>Assertions</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody">
+          <!-- Pre-verified static fallback rows (automatically replaced with live browser execution on load) -->
+          <tr data-cat="frequent"><td><strong>TC01</strong></td><td><span class="b b-frequent">frequent</span></td><td><strong>Flagship 2-Turn Volume Inquiry</strong><div class="turns">T1: 48MHz XO, 5.0x3.2mm, low cost<br>T2: 3.3V, -40~+85C, ±50ppm, standard volume CMOS</div></td><td><code>clarify</code> → <code>recommend</code></td><td><code>en</code></td><td>—</td><td><code>H53</code><br><code>3H53-ET-48.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="frequent"><td><strong>TC02</strong></td><td><span class="b b-frequent">frequent</span></td><td><strong>Flagship 2-Turn Quick-Turn Inquiry</strong><div class="turns">T1: 48MHz XO, 5.0x3.2mm, low cost<br>T2: 3.3V, -40~+85C, ±50ppm, quick-turn prototype CMOS</div></td><td><code>clarify</code> → <code>recommend</code></td><td><code>en</code></td><td>—</td><td><code>HTF53</code><br><code>3HTF53-ET-48.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="frequent"><td><strong>TC03</strong></td><td><span class="b b-frequent">frequent</span></td><td><strong>Traditional Chinese 1-Turn Complete</strong><div class="turns">T1: 我需要 48MHz 振盪器，5032 封裝，低成本量產，3.3V -40~+85度 ±50ppm</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>zh-TW</code></td><td>—</td><td><code>H53</code><br><code>3H53-ET-48.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="frequent"><td><strong>TC04</strong></td><td><span class="b b-frequent">frequent</span></td><td><strong>Industrial TSN 156.25MHz LVDS &lt;100fs</strong><div class="turns">T1: Need 156.25MHz LVDS oscillator 3225 under 100fs jitter 3.3V -40 to +105C ±50ppm</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>—</td><td><code>HDEK326</code><br><code>3HDEK3261-H-156.250</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="frequent"><td><strong>TC05</strong></td><td><span class="b b-frequent">frequent</span></td><td><strong>Automotive AEC-Q +125°C (25MHz 3225)</strong><div class="turns">T1: Looking for automotive AEC-Q 25MHz clock oscillator 3225 -40 to +125C 3.3V ±50ppm</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>—</td><td><code>HY32</code><br><code>3HY32-K50T-25.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="frequent"><td><strong>TC06</strong></td><td><span class="b b-frequent">frequent</span></td><td><strong>Medical Wearable 32.768kHz D-TCXO</strong><div class="turns">T1: Medical wearable 32.768kHz TCXO ultra low power 3225 3.3V ±5ppm -40 to +85C</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>—</td><td><code>MER32T</code><br><code>MER32T33-32.768K-5.0/-40+85</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="frequent"><td><strong>TC07</strong></td><td><span class="b b-frequent">frequent</span></td><td><strong>Passive Quartz Crystal (26MHz 3225 16pF)</strong><div class="turns">T1: Need 26MHz quartz crystal 3.2x2.5mm 16pF ±20ppm -40 to +85C</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>—</td><td><code>X32</code><br><code>X32-26.000-16-20/20I</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="competitor_cross"><td><strong>TC08</strong></td><td><span class="b b-competitor_cross">competitor_cross</span></td><td><strong>Cross TXC 7C-48.000MBE-T (5032 CMOS)</strong><div class="turns">T1: Cross TXC 7C-48.000MBE-T</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>TXC 7C</td><td><code>H53</code><br><code>3H53-ET-48.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="competitor_cross"><td><strong>TC09</strong></td><td><span class="b b-competitor_cross">competitor_cross</span></td><td><strong>Cross SiTime SiT8008BI-73-33E-48.000000</strong><div class="turns">T1: Need Mercury alternative to SiT8008BI-73-33E-48.000000</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>SiTime SiT8008</td><td><code>H21</code><br><code>3H21-ET-48.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="competitor_cross"><td><strong>TC10</strong></td><td><span class="b b-competitor_cross">competitor_cross</span></td><td><strong>Cross NDK NX3225GA-25.000M (繁中 2-Turn)</strong><div class="turns">T1: 幫我找 NDK NX3225GA-25.000M-STD-CRG-2 替代料<br>T2: 18pF, ±20ppm, -40 to +85C</div></td><td><code>clarify</code> → <code>recommend</code></td><td><code>zh-TW</code></td><td>NDK NX3225GA</td><td><code>X32</code><br><code>X32-25.000-18-20/20I</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="competitor_cross"><td><strong>TC11</strong></td><td><span class="b b-competitor_cross">competitor_cross</span></td><td><strong>Cross NDK NP3225SB-156.250M (LVDS)</strong><div class="turns">T1: Cross NDK NP3225SB-156.250M 3.3V -40 to +105C ±50ppm</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>NDK NP3225SB</td><td><code>HDEK326</code><br><code>3HDEK3261-H-156.250</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="competitor_cross"><td><strong>TC12</strong></td><td><span class="b b-competitor_cross">competitor_cross</span></td><td><strong>Cross TXC BF-156.250MBE-T (7050 LVDS)</strong><div class="turns">T1: Please cross TXC BF-156.250MBE-T</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>TXC BF</td><td><code>HDEK576</code><br><code>3HDEK5761-E-156.250</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="extreme_edge"><td><strong>TC13</strong></td><td><span class="b b-extreme_edge">extreme_edge</span></td><td><strong>Empty / Punctuation Noise</strong><div class="turns">T1: ??? !!! ... ---</div></td><td><code>clarify</code> → <code>clarify</code></td><td><code>en</code></td><td>—</td><td><em>(none)</em></td><td>—</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="extreme_edge"><td><strong>TC14</strong></td><td><span class="b b-extreme_edge">extreme_edge</span></td><td><strong>Security / XSS Injection + Spec</strong><div class="turns">T1: &lt;script&gt;alert('xss')&lt;/script&gt; 48MHz XO 5032 low cost ...</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>—</td><td><code>H53</code><br><code>3H53-ET-48.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="extreme_edge"><td><strong>TC15</strong></td><td><span class="b b-extreme_edge">extreme_edge</span></td><td><strong>Impossible Frequency (999999MHz)</strong><div class="turns">T1: I need a 999999MHz XO in 1612 package 3.3V</div></td><td><code>fallback</code> → <code>fallback</code></td><td><code>en</code></td><td>—</td><td>Fallback</td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="extreme_edge"><td><strong>TC16</strong></td><td><span class="b b-extreme_edge">extreme_edge</span></td><td><strong>5-Turn Stateful Stress Pivot</strong><div class="turns">Vol → SSXO → Auto +125°C → 1.8V</div></td><td><code>clarify</code> → <code>recommend</code></td><td><code>en</code></td><td>—</td><td><code>HY53</code><br><code>18HY53-K50T-48.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="extreme_edge"><td><strong>TC17</strong></td><td><span class="b b-extreme_edge">extreme_edge</span></td><td><strong>Numeric Regex Collision (125MHz &amp; 7050)</strong><div class="turns">T1: Need 125MHz XO 7050 low cost → T2: 3.3V -40~+85C ±50ppm vol</div></td><td><code>clarify</code> → <code>recommend</code></td><td><code>en</code></td><td>—</td><td><code>SWO</code><br><code>3SWO-ET-125.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="extreme_edge"><td><strong>TC18</strong></td><td><span class="b b-extreme_edge">extreme_edge</span></td><td><strong>Ultra-Vague Human Prompt (4 Turns)</strong><div class="turns">T1: I need a clock chip for my IoT board, cheap and small → ...</div></td><td><code>clarify</code> → <code>recommend</code></td><td><code>en</code></td><td>—</td><td><code>H22</code><br><code>3H22-ET-24.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="extreme_edge"><td><strong>TC19</strong></td><td><span class="b b-extreme_edge">extreme_edge</span></td><td><strong>Messy Bilingual + Shorthand + Flood</strong><div class="turns">T1: 幫我找一個 24MHz 的 Oscillator!!! 5x3.2, 1.8v, 展頻降EMI, -40~+105度, C1.0??</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>zh-TW</code></td><td>—</td><td><code>HM53_D</code><br><code>18HM53-HT-24.000D-C1.0</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="extreme_edge"><td><strong>TC20</strong></td><td><span class="b b-extreme_edge">extreme_edge</span></td><td><strong>Portfolio-Gap Honesty (SiT1552 CSP1508)</strong><div class="turns">T1: Cross SiT1552AI-JE-DCC-32.768E 1.5x0.8mm CSP 3.3V ±5ppm -40 to +85C</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>SiTime SiT1552 [GAP]</td><td><code>MER32T</code><br><code>MER32T33-32.768K-5.0/-40+85</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="advanced_cross"><td><strong>CX01</strong></td><td><span class="b b-advanced_cross">advanced_cross</span></td><td><strong>Vendor + Spec Inferred Cross (SiTime)</strong><div class="turns">T1: Looking for a SiTime 48MHz 5032 alternative 3.3V -40 to +85C ±50ppm</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>SiTime SiT8008</td><td><code>H53</code><br><code>3H53-ET-48.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="advanced_cross"><td><strong>CX02</strong></td><td><span class="b b-advanced_cross">advanced_cross</span></td><td><strong>Vendor + Spec Inferred Cross (TXC Crystal)</strong><div class="turns">T1: Replace TXC 3225 25MHz crystal 18pF ±20ppm -40 to +85C</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>TXC 7M</td><td><code>X32</code><br><code>X32-25.000-18-20/20I</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="advanced_cross"><td><strong>CX03</strong></td><td><span class="b b-advanced_cross">advanced_cross</span></td><td><strong>Noisy BOM Line Paste Cross</strong><div class="turns">T1: U12, TXC 7C-48.000MBE-T, 48MHz XO 3.3V, Qty 10k</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>TXC 7C</td><td><code>H53</code><br><code>3H53-ET-48.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="advanced_cross"><td><strong>CX04</strong></td><td><span class="b b-advanced_cross">advanced_cross</span></td><td><strong>Uncataloged Vendor Parametric Fallback (Epson)</strong><div class="turns">T1: Cross Epson SG-8018CB 48MHz 3.3V -40 to +85C ±50ppm standard volume</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>Parametric (Epson)</td><td><code>H53</code><br><code>3H53-ET-48.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+          <tr data-cat="advanced_cross"><td><strong>CX05</strong></td><td><span class="b b-advanced_cross">advanced_cross</span></td><td><strong>SiTime Wide-VDD XX + NDK 2016 +125°C Gap</strong><div class="turns">T1: Cross SiT8008BI-73-XXE-48.000000</div></td><td><code>recommend</code> → <code>recommend</code></td><td><code>en</code></td><td>SiTime SiT8008</td><td><code>H21</code><br><code>3H21-ET-48.000</code></td><td>✓</td><td>All checks passed</td><td><span class="b b-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: AUDIT EVOLUTION & REMEDIATION -->
+  <section class="section">
+    <div class="sec-head">
+      <h2>3. Quality Audit Remediation Summary (Audit Pass 1 → Release R1)</h2>
+      <span class="b b-pass">All P0 &amp; P1 Closed</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Ref</th><th>Severity</th><th>Defect Identified During Red-Team Audit</th><th>Remediation Shipped in R1</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>P0-1</strong></td><td><span class="b b-p0">P0</span></td><td><code>NDK NZ2016SH</code> (+125°C 2016) fallback stamped Car-Grade <code>K50</code> onto +85°C <code>H21</code></td><td>Guarded <code>pickOscStabCode</code> with <code>item.maxTempC &gt;= 125</code> + added <code>2016/+125°C</code> &amp; <code>&gt;50MHz/+125°C</code> gap triggers</td><td><span class="b b-pass">VERIFIED</span></td></tr>
+        <tr><td><strong>P0-2</strong></td><td><span class="b b-p0">P0</span></td><td><code>TC10</code> mid-chat language amnesia flipped Chinese users to English on numeric replies</td><td>Persisted <code>session.lastLang</code> across turns in <code>auto</code> mode</td><td><span class="b b-pass">VERIFIED</span></td></tr>
+        <tr><td><strong>P0-3</strong></td><td><span class="b b-p0">P0</span></td><td>JS <code>null &lt;= 70</code> emitted Commercial <code>Y</code> instead of Industrial <code>I</code> on Crystals without temp</td><td>Added explicit null guard <code>slots.maxTempC &amp;&amp; slots.maxTempC &lt;= 70</code></td><td><span class="b b-pass">VERIFIED</span></td></tr>
+        <tr><td><strong>P0-4</strong></td><td><span class="b b-p0">P0</span></td><td>SiTime wide-voltage <code>XX</code> (2.5~3.3V) &amp; <code>YY</code> (1.8~3.3V) triggered false fallback</td><td>Range-aware <code>voltageMatchesItem</code> + <code>resolveChosenVoltage</code></td><td><span class="b b-pass">VERIFIED</span></td></tr>
+        <tr><td><strong>P0-5</strong></td><td><span class="b b-p0">P0</span></td><td><code>TC08</code> &amp; <code>TC12</code> expectations lagged upgraded TXC datasheet decoder</td><td>Synced TXC <code>BE</code> (-40~+85°C ±50ppm) across suite &amp; Studio demo button</td><td><span class="b b-pass">VERIFIED</span></td></tr>
+        <tr><td><strong>P1-1..7</strong></td><td><span class="b b-p1">P1</span></td><td>Duplicate series Live MPN bug, <code>TC18</code> DIP-8 <code>H8</code> rank, full-width/negative/sci-notation freqs, widget RFQ slots, <code>SiT8924AE</code>/<code>SiT9501</code> decode, XSS &amp; <code>safePdfUrl</code></td><td>All 7 P1 items resolved (<code>cardItemMap</code>, SMD miniature boost → <code>H22/H21</code>, Unicode normalizer, widget slots, <code>esc()</code> &amp; <code>addEventListener</code>)</td><td><span class="b b-pass">VERIFIED</span></td></tr>
+        <tr><td><strong>P2</strong></td><td><span class="b b-p2">P2</span></td><td>5-script Stage 2 docs, mid-session cross slot cleanup, safe markdown italic, <code>URL.revokeObjectURL</code>, <code>TXC 7P</code> 1-turn default</td><td>All 5 P2 polish items resolved and verified</td><td><span class="b b-pass">VERIFIED</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<!-- Live Engine Verification (loads actual chatbot modules so opening this HTML re-verifies all 25 cases live!) -->
+<script src="../chatbot/mercury_catalog.js"></script>
+<script src="../chatbot/mercury_competitor_db.js"></script>
+<script src="../chatbot/mercury_competitor_cross.js"></script>
+<script src="../chatbot/mercury_fae_engine.js"></script>
+<script src="./qa_test_cases.js"></script>
+<script>
+const ADVANCED_CROSS_CASES = [
+  {
+    id: 'CX01', category: 'advanced_cross', severity: 'P1-High',
+    title: 'Vendor + Spec Inferred Cross (SiTime 48MHz 5032 Alternative)',
+    turns: ['Looking for a SiTime 48MHz 5032 alternative 3.3V -40 to +85C ±50ppm'],
+    expected: { turn1Type: 'recommend', finalType: 'recommend', expectCrossVendor: 'SiTime', expectCrossSeries: 'SiT8008', topSeries: 'H53', topMPN: '3H53-ET-48.000', requireCaveat: true, requireValidPdf: true }
+  },
+  {
+    id: 'CX02', category: 'advanced_cross', severity: 'P1-High',
+    title: 'Vendor + Spec Inferred Cross (Replace TXC 3225 25MHz Crystal)',
+    turns: ['Replace TXC 3225 25MHz crystal 18pF ±20ppm -40 to +85C'],
+    expected: { turn1Type: 'recommend', finalType: 'recommend', expectCrossVendor: 'TXC', expectCrossSeries: '7M', topSeries: 'X32', topMPN: 'X32-25.000-18-20/20I', requireValidPdf: true }
+  },
+  {
+    id: 'CX03', category: 'advanced_cross', severity: 'P1-High',
+    title: 'Noisy BOM Line Paste Cross (U12, TXC 7C-48.000MBE-T, Qty 10k)',
+    turns: ['U12, TXC 7C-48.000MBE-T, 48MHz XO 3.3V, Qty 10k'],
+    expected: { turn1Type: 'recommend', finalType: 'recommend', expectCrossVendor: 'TXC', expectCrossSeries: '7C', topSeries: 'H53', topMPN: '3H53-ET-48.000', requireValidPdf: true }
+  },
+  {
+    id: 'CX04', category: 'advanced_cross', severity: 'P1-High',
+    title: 'Uncataloged Vendor Parametric Fallback (Epson SG-8018CB 48MHz)',
+    turns: ['Cross Epson SG-8018CB 48MHz 3.3V -40 to +85C ±50ppm standard volume'],
+    expected: { turn1Type: 'recommend', finalType: 'recommend', topSeries: 'H53', topMPN: '3H53-ET-48.000', expectMessageContains: 'Epson', requireValidPdf: true }
+  },
+  {
+    id: 'CX05', category: 'advanced_cross', severity: 'P0-Critical',
+    title: 'SiTime Wide-Voltage XX Cross (SiT8008BI-73-XXE-48.000000)',
+    turns: ['Cross SiT8008BI-73-XXE-48.000000'],
+    expected: { turn1Type: 'recommend', finalType: 'recommend', expectCrossVendor: 'SiTime', expectCrossSeries: 'SiT8008', topSeries: 'H21', topMPN: '3H21-ET-48.000', requireCaveat: true, requireValidPdf: true }
+  }
+];
+
+let liveRecords = [];
+let activeFilter = 'all';
+
+function esc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function evalOne(Engine, tc) {
+  const s = Engine.createSession('auto');
+  let t1 = null, t1Slots = null, last = null, err = null;
+  try {
+    tc.turns.forEach((txt, idx) => {
+      last = Engine.processTurn(s, txt);
+      if (idx === 0) { t1 = last; t1Slots = JSON.parse(JSON.stringify(s.slots)); }
+    });
+  } catch (e) { err = e.message; }
+
+  const fails = [];
+  if (err) fails.push('Runtime error: ' + err);
+  const exp = tc.expected || {};
+  const recs = (last && last.recommendations) || [];
+  const top = recs[0] || null;
+  const cx = (last && last.competitorCross) || null;
+
+  if (exp.turn1Type && (!t1 || t1.type !== exp.turn1Type)) fails.push(`T1 expected ${exp.turn1Type}, got ${t1 ? t1.type : 'none'}`);
+  if (exp.finalType && (!last || last.type !== exp.finalType)) fails.push(`Final expected ${exp.finalType}, got ${last ? last.type : 'none'}`);
+  if (exp.expectedLang && (!last || last.lang !== exp.expectedLang)) fails.push(`Lang expected ${exp.expectedLang}, got ${last ? last.lang : 'none'}`);
+  if (exp.topSeries && (!top || top.item.series !== exp.topSeries)) fails.push(`Series expected ${exp.topSeries}, got ${top ? top.item.series : '(none)'}`);
+  if (exp.topMPN && (!top || top.mpn !== exp.topMPN)) fails.push(`MPN expected ${exp.topMPN}, got ${top ? top.mpn : '(none)'}`);
+  if (exp.mustIncludeSeriesInTop3) {
+    const names = recs.map(r => r.item.series);
+    exp.mustIncludeSeriesInTop3.forEach(n => { if (!names.includes(n)) fails.push(`Missing ${n} in Top 3 [${names.join(', ')}]`); });
+  }
+  if (exp.expectZeroRecommendations && recs.length !== 0) fails.push(`Expected 0 recs, got ${recs.length}`);
+  if (exp.requireValidPdf && (!top || !top.item.pdfUrl || !top.item.pdfUrl.startsWith('https://www.mercury-crystal.com/upload/'))) fails.push('Invalid PDF URL');
+  if (exp.expectCrossVendor && (!cx || cx.vendorName !== exp.expectCrossVendor)) fails.push(`Cross vendor expected ${exp.expectCrossVendor}, got ${cx ? cx.vendorName : 'none'}`);
+  if (exp.expectCrossSeries && (!cx || cx.competitorSeries !== exp.expectCrossSeries)) fails.push(`Cross series expected ${exp.expectCrossSeries}, got ${cx ? cx.competitorSeries : 'none'}`);
+  if (exp.requireCaveat && (!cx || !cx.dropInCaveats || !cx.dropInCaveats.length)) fails.push('Missing caveat');
+  if (exp.expectGapFlag && (!cx || !cx.gapTriggered)) fails.push('Expected gapTriggered=true');
+  if (exp.forbidRawHtmlInMessage && last && /<script|<img/i.test(last.message)) fails.push('Raw HTML leaked');
+  if (exp.expectMaxTempNot125OnTurn1 && t1Slots && t1Slots.maxTempC === 125) fails.push('125MHz false temp');
+  if (exp.expectMaxTempNot70OnTurn1 && t1Slots && t1Slots.maxTempC === 70) fails.push('7050 false temp');
+  if (exp.expectMessageContains && (!last || !last.message.includes(exp.expectMessageContains))) fails.push(`Message missing "${exp.expectMessageContains}"`);
+  if (tc.id === 'TC18' && top && top.item.mountType !== 'SMD') fails.push(`TC18 picked non-SMD ${top.item.series}`);
+
+  return {
+    id: tc.id,
+    category: tc.category,
+    severity: tc.severity || 'P1',
+    title: tc.title,
+    turns: tc.turns,
+    turn1Type: t1 ? t1.type : 'err',
+    finalType: last ? last.type : 'err',
+    lang: last ? last.lang : '—',
+    crossLabel: cx ? `${cx.vendorName} ${cx.competitorSeries}${cx.gapTriggered ? ' [GAP]' : ''}` : (s.slots.unknownCompetitor ? `Parametric (${s.slots.unknownCompetitor})` : '—'),
+    topSeries: top ? top.item.series : '(none)',
+    topMPN: top ? top.mpn : '(none)',
+    pdfUrl: top ? top.item.pdfUrl : '',
+    passed: fails.length === 0,
+    fails
+  };
+}
+
+function executeLiveVerification() {
+  const Engine = window.MercuryFAEEngine;
+  const Suite = window.MercuryQATestCases;
+  if (!Engine || !Suite) return;
+
+  const t0 = performance.now();
+  const allCases = [].concat(Suite.cases || [], ADVANCED_CROSS_CASES);
+  liveRecords = allCases.map(tc => evalOne(Engine, tc));
+  const elapsed = (performance.now() - t0).toFixed(1);
+
+  const totalPass = liveRecords.filter(r => r.passed).length;
+  const defRecs = liveRecords.filter(r => r.category !== 'advanced_cross');
+  const defPass = defRecs.filter(r => r.passed).length;
+  const advRecs = liveRecords.filter(r => r.category === 'advanced_cross');
+  const advPass = advRecs.filter(r => r.passed).length;
+
+  const banner = document.getElementById('liveBanner');
+  banner.classList.toggle('fail', totalPass !== liveRecords.length);
+  document.getElementById('liveBannerText').textContent = totalPass === liveRecords.length
+    ? `✓ LIVE ENGINE VERIFIED IN BROWSER: ${totalPass} / ${liveRecords.length} PASS (${defPass}/20 Defined QA + ${advPass}/5 Advanced Cross-Part Cases)`
+    : `✕ LIVE ENGINE DETECTED FAILURES: ${totalPass} / ${liveRecords.length} PASS — inspect red rows below`;
+  document.getElementById('liveTiming').textContent = `Executed in ${elapsed} ms`;
+
+  document.getElementById('kpiTotal').textContent = `${totalPass} / ${liveRecords.length} PASS`;
+  document.getElementById('kpiDefined').textContent = `${defPass} / ${defRecs.length} PASS`;
+  document.getElementById('kpiAdv').textContent = `${advPass} / ${advRecs.length} PASS`;
+  document.getElementById('kpiDb').textContent = `${Engine.CATALOG.length} / ${Engine.COMP_DB ? Engine.COMP_DB.SERIES.length : 0}`;
+
+  document.getElementById('resultsBody').innerHTML = liveRecords.map(r => `
+    <tr data-cat="${esc(r.category)}" class="${activeFilter !== 'all' && activeFilter !== r.category ? 'hidden-row' : ''}">
+      <td><strong>${esc(r.id)}</strong><div style="font-size:10.5px;color:#64748b;">${esc(r.severity)}</div></td>
+      <td><span class="b b-${esc(r.category)}">${esc(r.category)}</span></td>
+      <td><strong>${esc(r.title)}</strong><div class="turns">${r.turns.map((t,i)=>`T${i+1}: ${esc(t)}`).join('<br>')}</div></td>
+      <td><code>${esc(r.turn1Type)}</code> → <code>${esc(r.finalType)}</code></td>
+      <td><code>${esc(r.lang)}</code></td>
+      <td>${esc(r.crossLabel)}</td>
+      <td><code>${esc(r.topSeries)}</code><br><code>${esc(r.topMPN)}</code></td>
+      <td>${r.pdfUrl ? `<a href="${esc(r.pdfUrl)}" target="_blank" rel="noopener">PDF ✓</a>` : '—'}</td>
+      <td>${r.passed ? '<span style="color:#059669;font-weight:700;">All checks passed</span>' : '<span style="color:#b91c1c;">' + r.fails.map(esc).join('<br>') + '</span>'}</td>
+      <td><span class="b ${r.passed ? 'b-pass' : 'b-fail'}">${r.passed ? 'PASS' : 'FAIL'}</span></td>
+    </tr>
+  `).join('');
+}
+
+function filterRows(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('#resultsBody tr').forEach(tr => {
+    tr.classList.toggle('hidden-row', cat !== 'all' && tr.dataset.cat !== cat);
+  });
+}
+
+function exportMarkdown() {
+  if (!liveRecords.length) return;
+  const pass = liveRecords.filter(r => r.passed).length;
+  const lines = [
+    '# Mercury Crystal AI FAE Chatbot — Test Report R1',
+    `- **Executed:** ${new Date().toISOString()}`,
+    `- **Score:** **${pass} / ${liveRecords.length} PASS**`,
+    '',
+    '| ID | Category | Scenario | T1 → Final | Lang | Cross Decoded | #1 Series & MPN | Result |',
+    '| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :---: |'
+  ];
+  liveRecords.forEach(r => {
+    lines.push(`| ${r.id} | ${r.category} | ${r.title} | \`${r.turn1Type}\` → \`${r.finalType}\` | \`${r.lang}\` | ${r.crossLabel} | \`${r.topSeries}\` / \`${r.topMPN}\` | **${r.passed ? 'PASS' : 'FAIL'}** |`);
+  });
+  const blob = new Blob([lines.join('\n')], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'Test_Report_R1.md'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+executeLiveVerification();
+</script>
+</body>
+</html>

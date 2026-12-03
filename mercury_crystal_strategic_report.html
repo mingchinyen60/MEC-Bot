@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercury Electronic (mercury-crystal.com) — Strategic Product, Competitive, SWOT & Website BD Audit</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0369a1;
+      --primary-dark: #0c4a6e;
+      --primary-soft: #e0f2fe;
+      --accent: #0ea5e9;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      font-size: 15px;
+    }
+
+    /* Header / Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b192c 0%, #0f294a 55%, #0369a1 100%);
+      color: #fff;
+      padding: 40px 24px 36px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background: rgba(14, 165, 233, 0.22);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #bae6fd;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p.subtitle {
+      margin: 0;
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 15.5px;
+    }
+    .hero-meta {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #e2e8f0;
+      min-width: 245px;
+    }
+    .hero-meta div { margin: 3px 0; }
+    .hero-meta strong { color: #fff; }
+
+    /* Sticky Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .topnav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .topnav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .topnav a:hover, .topnav a.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    main { padding: 28px 24px 64px; }
+    section {
+      margin-bottom: 42px;
+      scroll-margin-top: 72px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Cards & Grids */
+    .grid { display: grid; gap: 18px; }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .card p { margin: 0 0 10px; color: var(--muted); }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* KPI / Scorecards */
+    .kpi {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .kpi-value { font-size: 30px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+    .kpi-sub { font-size: 13px; color: var(--muted); }
+
+    .gauge-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .gauge-svg { width: 76px; height: 76px; flex-shrink: 0; }
+    .gauge-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .gauge-status { font-size: 18px; font-weight: 800; margin: 2px 0; }
+    .gauge-note { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .badge-red { background: var(--red-soft); color: #991b1b; }
+    .badge-amber { background: var(--amber-soft); color: #92400e; }
+    .badge-green { background: var(--green-soft); color: #065f46; }
+    .badge-blue { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-purple { background: var(--purple-soft); color: #5b21b6; }
+    .badge-gray { background: var(--surface-alt); color: var(--muted); }
+
+    code, .mono {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: #f0f9ff;
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+    }
+    .callout.danger { border-left-color: var(--red); background: #fef2f2; }
+    .callout.warn { border-left-color: var(--amber); background: #fffbeb; }
+    .callout.success { border-left-color: var(--green); background: #ecfdf5; }
+    .callout strong { color: var(--ink); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th {
+      background: #f8fafc;
+      text-align: left;
+      padding: 11px 12px;
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #1e293b;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+
+    /* Part Number Grammar Strips */
+    .grammar-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fcfdff;
+      margin-bottom: 12px;
+    }
+    .grammar-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .grammar-title strong { font-size: 14.5px; }
+    .token-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .tok {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .tok span {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+    .t-vdd { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .t-fam { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+    .t-out { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+    .t-pkg { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .t-stab { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+    .t-freq { background: #fce7f3; color: #9d174d; border-color: #fbcfe8; }
+    .t-opt { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .t-sep { font-family: var(--mono); font-weight: 800; color: #94a3b8; font-size: 15px; }
+    .grammar-ex { font-size: 12.5px; color: var(--muted); }
+
+    /* Interactive Decoder */
+    .decoder-panel {
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+      border: 2px solid #bae6fd;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 18px;
+    }
+    .decoder-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .decoder-input {
+      flex: 1;
+      min-width: 260px;
+      padding: 10px 14px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .decoder-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(2,132,199,0.18); }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .chip {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .chip:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .decode-result {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .decode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .decode-cell {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .decode-cell .lbl { font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+    .decode-cell .val { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* SWOT 2x2 */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 820px) { .swot-grid { grid-template-columns: 1fr; } }
+    .swot-box {
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .swot-box h3 {
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid;
+    }
+    .swot-s h3 { color: #065f46; border-color: #10b981; }
+    .swot-w h3 { color: #991b1b; border-color: #ef4444; }
+    .swot-o h3 { color: #075985; border-color: #0ea5e9; }
+    .swot-t h3 { color: #92400e; border-color: #f59e0b; }
+    .swot-box ul, .clean-list { margin: 0; padding-left: 18px; }
+    .swot-box li, .clean-list li { margin-bottom: 8px; font-size: 13.8px; color: #1e293b; }
+    .swot-box li:last-child, .clean-list li:last-child { margin-bottom: 0; }
+
+    /* Roadmap */
+    .roadmap-phase {
+      border-top: 4px solid var(--primary);
+    }
+    .roadmap-phase.p1 { border-top-color: var(--red); }
+    .roadmap-phase.p2 { border-top-color: var(--amber); }
+    .roadmap-phase.p3 { border-top-color: var(--green); }
+
+    /* Filter input */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .filter-bar input, .filter-bar select {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    .filter-bar input { min-width: 240px; flex: 1; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    @media print {
+      .topnav, .decoder-controls, .chip-row, .filter-bar { display: none !important; }
+      .tab-pane { display: block !important; margin-bottom: 20px; }
+      .card, .swot-box { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-top">
+      <div>
+        <span class="eyebrow">Business Development &amp; Digital Strategy Report</span>
+        <h1>Mercury Electronic Industrial (mercury-crystal.com)<br>Product Architecture, Competitive, SWOT &amp; Website Audit</h1>
+        <p class="subtitle">
+          End-to-end diagnostic built from a full live crawl of all 6 product categories (286 series entries), 23 representative PDF datasheets, and global competitive benchmarking—engineered to transform <code>mercury-crystal.com</code> into a high-converting B2B design-in &amp; business development engine.
+        </p>
+      </div>
+      <div class="hero-meta">
+        <div><strong>Target:</strong> mercury-crystal.com</div>
+        <div><strong>Primary Lens:</strong> Business Development (#1)</div>
+        <div><strong>Catalog Audited:</strong> 6 Families · 286 Series · 23 PDFs</div>
+        <div><strong>Verticals:</strong> Industrial · Medical · Automotive</div>
+        <div><strong>Audit Date:</strong> December 2026</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Report Sections">
+  <div class="topnav-inner">
+    <a href="#executive" class="active">Executive Brief</a>
+    <a href="#taxonomy">1. Product Families &amp; Naming Rules</a>
+    <a href="#competitors">2. Competitors &amp; Verticals</a>
+    <a href="#swot">3. SWOT &amp; TOWS</a>
+    <a href="#website">4. SEO / GEO / Security / BD Audit</a>
+    <a href="#roadmap">30/60/90-Day BD Roadmap</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- EXECUTIVE SUMMARY -->
+  <section id="executive">
+    <div class="section-header">
+      <h2>Executive Brief: The Day-1 Business Development Diagnosis</h2>
+      <span class="section-tag">Core Thesis</span>
+    </div>
+
+    <div class="callout success" style="margin-top:0;">
+      <strong>Bottom Line Up Front (BLUF):</strong> Mercury Electronic owns <strong>world-class, genuinely differentiated timing hardware</strong>—including <code>98 fs</code> differential oscillators (<code>H_EK</code>), <code>2.1 GHz</code> Next-Day prototype oscillators/VCXOs (<code>H_JFN</code>/<code>G_JFN</code>), a <code>0.8 µA</code> 32.768 kHz D-TCXO (<code>MER32T</code>), <code>18 dB</code> EMI-reduction SSXOs (<code>HM_D</code>), <code>±5 ppb</code> SC-cut &amp; <code>0.4W</code> mini SMD OCXOs (<code>OC13</code>/<code>OC51</code>), and <code>-40°C to +125°C</code> Car-Grade 150 fs oscillators (<code>HY</code>) backed by <strong>IATF 16949</strong> and <strong>50+ years of Taiwan direct manufacturing</strong>.
+      <br><br>
+      <strong>The Bottleneck:</strong> Nearly all of this competitive advantage is <strong>invisible online</strong>. Today, <code>mercury-crystal.com</code> scores <strong>31 / 100</strong> on BD Readiness because <code>robots.txt</code> literally blocks Googlebot from crawling all 286+ PDF datasheets, every page shares identical metadata, there is zero analytics tracking or sample/RFQ workflow on product pages, Medical has no vertical page, Automotive forgets to list the <code>HY</code> series, and Mercury lacks stocked broadline distributor presence (Mouser/Arrow/Avnet absent; DigiKey Marketplace-only). Fixing the website is the highest-ROI BD lever available in your first 90 days.
+    </div>
+
+    <!-- Scorecards with SVG Gauges -->
+    <div class="grid grid-4" style="margin-top: 18px;">
+      <div class="card gauge-card">
+        <svg class="gauge-svg" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#dc2626" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="149" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+          <text x="40" y="45" text-anchor="middle" font-size="18" font-weight="800" fill="#dc2626">26</text>
+        </svg>
+        <div>
+          <div class="gauge-title">Technical SEO</div>
+          <div class="gauge-status" style="color:var(--red);">Critical</div>
+          <div class="gauge-note"><code>robots.txt</code> blocks <code>/upload/</code>; identical titles; 0 <code>&lt;h1&gt;</code>; session i18n.</div>
+        </div>
+      </div>
+
+      <div class="card gauge-card">
+        <svg class="gauge-svg" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#dc2626" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="165" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+          <text x="40" y="45" text-anchor="middle" font-size="18" font-weight="800" fill="#dc2626">18</text>
+        </svg>
+        <div>
+          <div class="gauge-title">GenAI / GEO</div>
+          <div class="gauge-status" style="color:var(--red);">Critical</div>
+          <div class="gauge-note">No <code>llms.txt</code>; 0 JSON-LD; specs locked in blocked PDFs; empty ANs.</div>
+        </div>
+      </div>
+
+      <div class="card gauge-card">
+        <svg class="gauge-svg" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#d97706" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="105" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+          <text x="40" y="45" text-anchor="middle" font-size="18" font-weight="800" fill="#d97706">48</text>
+        </svg>
+        <div>
+          <div class="gauge-title">Security &amp; Hygiene</div>
+          <div class="gauge-status" style="color:var(--amber);">Needs Work</div>
+          <div class="gauge-note">HTTPS active, but jQuery 1.11.3 CVEs, legacy CAPTCHA &amp; compliance risk.</div>
+        </div>
+      </div>
+
+      <div class="card gauge-card">
+        <svg class="gauge-svg" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#dc2626" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="141" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+          <text x="40" y="45" text-anchor="middle" font-size="18" font-weight="800" fill="#dc2626">30</text>
+        </svg>
+        <div>
+          <div class="gauge-title">BD Funnel UX</div>
+          <div class="gauge-status" style="color:var(--red);">Poor</div>
+          <div class="gauge-note">0 Sample/RFQ/Stock/Cross-Ref CTAs; 0 analytics (GA4/GTM); no CAD/IBIS.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top 5 Shock Findings -->
+    <div class="card" style="margin-top:18px;">
+      <h3>Top 5 Immediate Day-1 Findings Requiring Action</h3>
+      <div class="grid grid-3" style="margin-top:12px;">
+        <div class="callout danger" style="margin:0;">
+          <strong>1. Googlebot Blocked from All PDFs</strong><br>
+          <code>robots.txt</code> contains <code>Disallow: /upload/</code>—hiding all 286+ datasheets and 8 flyers from Google while <code>sitemap.xml</code> contradicts it by submitting them.
+        </div>
+        <div class="callout danger" style="margin:0;">
+          <strong>2. Automotive Page Omits <code>HY</code> Series</strong><br>
+          <code>HY22/32/53/57</code> are the <em>only</em> AEC-Q series in Mercury's filter, yet the Automotive page lists generic <code>H21–SWO</code> instead. Medical isn't listed as an Application at all.
+        </div>
+        <div class="callout warn" style="margin:0;">
+          <strong>3. Zero Analytics &amp; Zero Product CTAs</strong><br>
+          Zero GA4/GTM/CRM tracking scripts exist on the site, and zero "Request Sample", "Get Quote", "Check Stock", or "Cross-Reference" actions appear on product rows.
+        </div>
+        <div class="callout warn" style="margin:0;">
+          <strong>4. Broadline Distribution Blind Spot</strong><br>
+          Absent from Mouser, Arrow, Avnet, and Future; only on DigiKey <em>Marketplace</em> (not stocked in DigiKey warehouses). Brand split across 4 domains dilutes search authority.
+        </div>
+        <div class="callout danger" style="margin:0;">
+          <strong>5. Export/Sanctions Listing Risk</strong><br>
+          <code>?action=agent</code> publicly lists an Iranian distributor (<code>MICRO MODERN</code>). Western Automotive/Medical/Industrial OEMs run automated sanctions checks—flag for Legal/Exec review immediately.
+        </div>
+        <div class="callout" style="margin:0;">
+          <strong>6. Hidden Hero Products Ready to Market</strong><br>
+          <code>H_EK</code> (98 fs), <code>H_JFN</code>/<code>G_JFN</code> (2.1 GHz Next-Day Samples), <code>MER32T</code> (0.8 µA D-TCXO), <code>HM_D</code> (18 dB EMI SSXO), and <code>OC51</code> (0.4W SMD OCXO) are immediate BD spearheads.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: PRODUCT FAMILIES & NAMING RULES -->
+  <section id="taxonomy">
+    <div class="section-header">
+      <h2>1. Product Families vs. Part-Number Series (Database Analyzer Audit)</h2>
+      <span class="section-tag">6 Families · 286 Entries · 23 PDFs Digested</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product Family</th>
+            <th>Catalog Entries</th>
+            <th>Root Prefix / Tokens</th>
+            <th>Frequency Span</th>
+            <th>Package Span (mm)</th>
+            <th>Output Logic / Mode</th>
+            <th>Audited Representative PDFs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Quartz Crystal</strong></td>
+            <td><span class="badge badge-blue">21</span></td>
+            <td><code>X</code>, <code>MJ</code>, <code>MQ</code>, <code>M49</code>, <code>MP</code>, <code>H49</code>, <code>HUS</code>, <code>U</code>, <code>T</code></td>
+            <td>32.768 kHz; 1.8–200 MHz</td>
+            <td>1.6×1.2 SMD to 12.9×4.5 / DIP / Cyl</td>
+            <td>Passive AT / BT / SL / XT-Cut</td>
+            <td><code>X11</code>, <code>X32</code>, <code>X3215</code> (covers all 21)</td>
+          </tr>
+          <tr>
+            <td><strong>2. Clock Oscillator (XO)</strong></td>
+            <td><span class="badge badge-blue">154</span></td>
+            <td><code>[V]H...</code>, <code>[V]SWO</code></td>
+            <td>27.3 kHz–2,100 MHz</td>
+            <td>2.0×1.6 SMD to 20.2×12.8 DIP</td>
+            <td>CMOS, LVDS, LVPECL, HCSL, LPHCSL, CML, True Sine</td>
+            <td><code>H32</code>, <code>HU22</code>, <code>HY32</code>, <code>HUA32</code>, <code>HM53_D</code>, <code>HDK326</code>, <code>HCEK326</code>, <code>HPJFN538</code></td>
+          </tr>
+          <tr>
+            <td><strong>3. VCXO</strong></td>
+            <td><span class="badge badge-blue">43</span></td>
+            <td><code>[V]G...</code></td>
+            <td>1.25–2,100 MHz</td>
+            <td>2.5×2.0 SMD to 20.2×12.8 DIP</td>
+            <td>CMOS, LVDS, LVPECL, HCSL, CML</td>
+            <td><code>G326</code>, <code>GDQN536</code>, <code>GCJFN578</code></td>
+          </tr>
+          <tr>
+            <td><strong>4. TCXO / VCTCXO</strong></td>
+            <td><span class="badge badge-blue">52</span></td>
+            <td><code>M...</code> (TCXO) / <code>VM...</code> (VCTCXO)</td>
+            <td>32.768 kHz; 1.25–2,100 MHz</td>
+            <td>2.05×1.65 SMD to 20.2×12.8 DIP</td>
+            <td>Clipped Sine, CMOS, LVDS, LVPECL, HCSL, CML</td>
+            <td><code>(V)M21S</code>, <code>MER32T</code>, <code>(V)MJF538D</code></td>
+          </tr>
+          <tr>
+            <td><strong>5. OCXO</strong></td>
+            <td><span class="badge badge-blue">12</span></td>
+            <td><code>OC...</code></td>
+            <td>5–40 MHz (spec ex. 100 MHz)</td>
+            <td>9.7×7.5 SMD to 36.3×27.2 DIP</td>
+            <td>Square (<code>T</code>), True Sine (<code>E</code>), Clipped Sine (<code>S</code>)</td>
+            <td><code>OC13T</code>, <code>OC12E</code>, <code>OC51S</code></td>
+          </tr>
+          <tr>
+            <td><strong>6. Crystal Filter (MCF)</strong></td>
+            <td><span class="badge badge-blue">4</span></td>
+            <td><code>[Freq]MQ...</code> (SMD), <code>[Freq]M...</code> (DIP)</td>
+            <td>10.7 / 21.4 / 21.7 / 45.0 / 50.85 MHz</td>
+            <td>7.0×5.0 SMD; 7.8×3.1 &amp; 11.5×4.5 DIP</td>
+            <td>2 / 4 / 6 / 8-Pole Monolithic Bandpass</td>
+            <td><code>MQ</code>, <code>49T</code>, <code>U1</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Normalized Variable Dictionaries -->
+    <div class="grid grid-2" style="margin-top: 18px;">
+      <div class="card">
+        <h3>Atomic Token Dictionary: Dimensions &amp; Pad Counts</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Footprint (mm)</th><th>Pad/Pin Rule</th><th>Examples</th></tr></thead>
+            <tbody>
+              <tr><td><code>11</code></td><td>1.6 × 1.2 (1612)</td><td>4-pad SMD</td><td><code>X11</code></td></tr>
+              <tr><td><code>21</code> / <code>216</code></td><td>2.0 × 1.6 (2016)</td><td>4-pad / <code>6</code>=6-pad</td><td><code>X21</code>, <code>H21</code>, <code>HDWH216</code>, <code>VM21S</code></td></tr>
+              <tr><td><code>2012</code> / <code>3215</code></td><td>2.0×1.2 / 3.2×1.5</td><td>2-pad kHz SMD</td><td><code>X2012</code>, <code>X3215</code></td></tr>
+              <tr><td><code>22</code> / <code>226</code></td><td>2.5 × 2.0 (2520)</td><td>4-pad / <code>6</code>=6-pad</td><td><code>X22</code>, <code>HY22</code>, <code>G226</code>, <code>HDK226</code></td></tr>
+              <tr><td><code>32</code> / <code>326</code> / <code>328</code></td><td>3.2 × 2.5 (3225)</td><td>4 / 6 / 8 / 10-pad</td><td><code>H32</code>, <code>HCEK326</code>, <code>HCJFN328</code>, <code>MER32T</code></td></tr>
+              <tr><td><code>53</code> / <code>536</code> / <code>538</code> / <code>MJ</code></td><td>5.0 × 3.2 (5032)</td><td>4 / 6 / 8-pad</td><td><code>MJ</code>, <code>H53</code>, <code>GDQN536</code>, <code>HPJFN538</code></td></tr>
+              <tr><td><code>57</code> / <code>572</code> / <code>SWO</code> / <code>MQ</code></td><td>7.0 × 5.0 (7050)</td><td><code>572</code>=taller; +<code>6</code>/<code>8</code></td><td><code>MQ</code>, <code>SWO</code>, <code>HM572</code>, <code>GCJFN578</code></td></tr>
+              <tr><td><code>8</code>/<code>9</code>/<code>14</code>/<code>15</code>/<code>39</code></td><td>12.8² to 20.2×12.8</td><td>Thru-Hole DIP</td><td><code>H8</code>, <code>H14</code>, <code>G14</code>, <code>M14T</code></td></tr>
+              <tr><td><code>OC12</code>–<code>OC51</code></td><td>25.4² down to 9.7×7.5</td><td>Case ID (SMD/DIP)</td><td><code>OC13T</code> (DIP), <code>OC51S</code> (9.7×7.5)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Atomic Token Dictionary: Feature &amp; Output Logic Codes</h3>
+        <div class="filter-bar">
+          <input id="tokenSearch" type="text" placeholder="Filter tokens (e.g. 98 fs, AEC-Q, LVDS, uA, SSXO)..." />
+        </div>
+        <div class="table-wrap" style="max-height: 365px; overflow-y: auto;">
+          <table id="tokenTable">
+            <thead><tr><th>Token</th><th>Category</th><th>Engineering Meaning &amp; Flagship Spec</th></tr></thead>
+            <tbody>
+              <tr><td><code>T</code> / <code>S</code> / <code>E</code></td><td>Output</td><td><code>T</code>=CMOS/Square, <code>S</code>=Clipped Sine, <code>E</code>=True Sine (OCXO)</td></tr>
+              <tr><td><code>P</code> / <code>D</code> / <code>C</code> / <code>CL</code> / <code>Q</code></td><td>Output</td><td><code>P</code>=LVPECL, <code>D</code>=LVDS, <code>C</code>=HCSL, <code>CL</code>=LPHCSL, <code>Q</code>=CML</td></tr>
+              <tr><td><code>Y</code> (<code>HY</code>)</td><td>Feature</td><td><strong>AEC-Q Car Grade</strong> <code>-40~+125°C</code>, 150 fs CMOS XO (2520–7050)</td></tr>
+              <tr><td><code>EK</code> (<code>H_EK</code>)</td><td>Feature</td><td><strong>Superb Phase Noise Diff</strong>: <strong>98 fs typ</strong> @ 156.25 MHz, <code>-157 dBc/Hz</code>, +105°C</td></tr>
+              <tr><td><code>JFN</code> / <code>JF</code></td><td>Feature</td><td><strong>Quick-Turn Ultra-Low Jitter (Next-Day Samples)</strong>: 150–250 fs, up to <strong>2,100 MHz</strong></td></tr>
+              <tr><td><code>K</code> (<code>H_K</code>)</td><td>Feature</td><td>Fundamental / No-PLL Differential (200 fs typ, 180 fs LPHCSL, 13.5–220 MHz)</td></tr>
+              <tr><td><code>M</code> (<code>HM_B/C/D</code>)</td><td>Feature</td><td><strong>Spread Spectrum (SSXO)</strong>: up to <strong>18 dB EMI reduction</strong>, ±0.0625–2.0%, +105°C</td></tr>
+              <tr><td><code>U</code> (<code>HU</code>)</td><td>Feature</td><td><strong>Ultra-Low Voltage</strong>: <code>1.0V / 1.2V</code> CMOS (1.0 mA typ, 0.75 ps jitter)</td></tr>
+              <tr><td><code>A</code> / <code>UA</code> (<code>HA</code>/<code>HUA</code>)</td><td>Feature</td><td>kHz / <strong>32.768 kHz Ultra-Low Current</strong>: <strong>6 µA typ @ 1.2V</strong>, wide <code>1.2V–3.3V</code></td></tr>
+              <tr><td><code>E</code> / <code>ER</code> (TCXO)</td><td>Feature</td><td><strong>32.768 kHz D-TCXO</strong>: <code>MER32T</code> = <strong>0.8 µA typ @ 1.8V</strong>, ±5 ppm, <code>1.8V–5.0V</code></td></tr>
+              <tr><td><code>JN</code> (<code>HJN</code>)</td><td>Feature</td><td>Ultra-Low Phase Noise single-ended CMOS (0.625–60 MHz)</td></tr>
+              <tr><td><code>QN</code> / <code>QF</code> / <code>C*QF</code></td><td>Feature</td><td>Low-jitter PLL (0.6 ps, 1.5 GHz) / Quick-turn prog / <code>C</code>=Multi-freq switchable</td></tr>
+              <tr><td><code>TF</code></td><td>Feature</td><td>Low-cost Quick-Turn Programmable CMOS (XO 1–200 MHz; TCXO 1–125 MHz)</td></tr>
+              <tr><td><code>-AB</code></td><td>Package</td><td>Adapter Board interposer option for SMD TCXO (<code>M53S-AB</code>, <code>M57S-AB</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual Part-Number Grammars -->
+    <div class="card" style="margin-top: 18px;">
+      <h3>Verified Part-Number Naming Grammars Across All 6 Families</h3>
+      <p style="margin-bottom:14px;">Color key: <span class="badge badge-blue">Voltage</span> <span class="badge" style="background:#e0f2fe;color:#075985;">Holder/Family</span> <span class="badge badge-purple">Output Logic</span> <span class="badge badge-amber">Pkg/Pads</span> <span class="badge badge-green">Stability/Temp</span> <span class="badge" style="background:#fce7f3;color:#9d174d;">Frequency</span> <span class="badge badge-gray">Options</span></p>
+
+      <div class="grammar-box">
+        <div class="grammar-title"><strong>1A. Quartz Crystal — MHz AT/BT/SL-Cut</strong> <span class="badge badge-gray">PDFs: X11, X32 (covers all SMD &amp; DIP)</span></div>
+        <div class="token-strip">
+          <div class="tok t-fam">Holder<span>[1] X32/MJ/H49</span></div><span class="t-sep">-</span>
+          <div class="tok t-freq">Freq + Cut<span>[2] 40.000A3</span></div><span class="t-sep">-</span>
+          <div class="tok t-opt">CL + Opt<span>[3] 16 / S / R</span></div><span class="t-sep">-</span>
+          <div class="tok t-stab">Tol<span>[4] 30</span></div><span class="t-sep">/</span>
+          <div class="tok t-stab">Stab + Temp<span>[5–6] 30X</span></div><span class="t-sep">/</span>
+          <div class="tok t-opt">Special ESR/Temp<span>[7] 20R (opt)</span></div>
+        </div>
+        <div class="grammar-ex">Examples: <code>X32-26.000-16-30/30X/20R</code> · <code>H49-40.000A3-12-30/30X</code> · Temp codes: <code>W</code>(0~50) to <code>I</code>(-40~85), <code>K</code>(-40~105), <code>L</code>(-40~125), <code>N</code>(-55~125).</div>
+      </div>
+
+      <div class="grammar-box">
+        <div class="grammar-title"><strong>1B. Quartz Crystal — 32.768 kHz Tuning Fork</strong> <span class="badge badge-gray">PDF: X3215 (X2012, X3215, T26, T38)</span></div>
+        <div class="token-strip">
+          <div class="tok t-fam">Holder<span>[1] X3215/T26</span></div><span class="t-sep">-</span>
+          <div class="tok t-freq">Freq<span>[2] 32.768K</span></div><span class="t-sep">-</span>
+          <div class="tok t-opt">CL (pF)<span>[3] 7|9|12.5</span></div><span class="t-sep">-</span>
+          <div class="tok t-stab">Tolerance<span>[4] blank=20|10|5</span></div>
+        </div>
+        <div class="grammar-ex">Examples: <code>X2012-32.768K-9</code> (±20 ppm) · <code>X3215-32.768K-12.5-5</code> (±5 ppm).</div>
+      </div>
+
+      <div class="grammar-box">
+        <div class="grammar-title"><strong>2A. Clock Oscillator — CMOS (Standard / Low-V / AEC-Q / kHz)</strong> <span class="badge badge-gray">PDFs: H32, HU22, HY32, HUA32</span></div>
+        <div class="token-strip">
+          <div class="tok t-vdd">Vdd<span>[1] 10|12|18|25|3|5|12V3</span></div>
+          <div class="tok t-fam">Holder<span>[2] H32/HY32/HUA57</span></div><span class="t-sep">-</span>
+          <div class="tok t-stab">Stab+Temp<span>[3] A–J / K50 / F30</span></div>
+          <div class="tok t-opt">OE<span>[4] T or blank</span></div><span class="t-sep">-</span>
+          <div class="tok t-freq">Freq<span>[5] 24.000 / 32.768K</span></div>
+          <div class="tok t-opt">-S<span>Optional 50±5%</span></div>
+        </div>
+        <div class="grammar-ex">Examples: <code>3SWO-DT-25.000</code> · <code>3HY32-K50T-24.000</code> (Car Grade -40~+125°C) · <code>10HU57-DT-25.000</code> (1.0V) · <code>12V3HUA57-DT-32.768K</code>.</div>
+      </div>
+
+      <div class="grammar-box">
+        <div class="grammar-title"><strong>2B. Clock Oscillator — Spread Spectrum (SSXO)</strong> <span class="badge badge-gray">PDF: HM53_D</span></div>
+        <div class="token-strip">
+          <div class="tok t-vdd">Vdd<span>[1] 18|25|3|18V3|25V3</span></div>
+          <div class="tok t-fam">Holder<span>[2] HM22–HM572</span></div><span class="t-sep">-</span>
+          <div class="tok t-stab">Stab<span>[3] E(+85)|H(+105)</span></div>
+          <div class="tok t-opt">OE<span>[4] T</span></div><span class="t-sep">-</span>
+          <div class="tok t-freq">Freq<span>[5] 20.000</span></div>
+          <div class="tok t-opt">Group<span>[6] D</span></div><span class="t-sep">-</span>
+          <div class="tok t-out">Spread %<span>[7] C1.0 / D0.25</span></div>
+        </div>
+        <div class="grammar-ex">Examples: <code>18V3HM22-ET-20.000D-C1.0</code> (±1.0% center) · <code>18HM572-HT-125.000D-D0.25</code> (-0.25% down spread).</div>
+      </div>
+
+      <div class="grammar-box">
+        <div class="grammar-title"><strong>2C. Clock Oscillator — Differential (No-PLL / 98 fs EK / 2.1 GHz JFN)</strong> <span class="badge badge-gray">PDFs: HDK326, HCEK326, HPJFN538</span></div>
+        <div class="token-strip">
+          <div class="tok t-vdd">Vdd<span>[1] 18|25|3|25V3</span></div>
+          <div class="tok t-fam">Osc<span>[2] H</span></div>
+          <div class="tok t-out">Logic<span>[3] P|D|C|CL|Q|T</span></div>
+          <div class="tok t-fam">Series<span>[4] K|EK|JFN</span></div>
+          <div class="tok t-pkg">Pkg+Pads<span>[5] 326|536|328|578</span></div>
+          <div class="tok t-opt">OE Pad<span>[6] 1 or 2</span></div><span class="t-sep">-</span>
+          <div class="tok t-stab">Stab<span>[7] A–J/F30</span></div><span class="t-sep">-</span>
+          <div class="tok t-freq">Freq<span>[8] 156.250</span></div>
+        </div>
+        <div class="grammar-ex">Examples: <code>25HCK5361-C15-125.000</code> · <code>3HCEK5361-H-156.250</code> (98 fs, +105°C) · <code>3HPJFN3281-D-250.000</code>.</div>
+      </div>
+
+      <div class="grammar-box">
+        <div class="grammar-title"><strong>3. VCXO — CMOS &amp; Differential (G / QN / JFN)</strong> <span class="badge badge-gray">PDFs: G326, GDQN536, GCJFN578</span></div>
+        <div class="token-strip">
+          <div class="tok t-vdd">Vdd<span>[1] 18|25|3</span></div>
+          <div class="tok t-fam">VCXO<span>[2] G</span></div>
+          <div class="tok t-out">Logic+Series<span>P|D|C|Q|T + QN|JFN</span></div>
+          <div class="tok t-pkg">Pkg+Pads<span>326|536|578|14</span></div><span class="t-sep">-</span>
+          <div class="tok t-stab">Stab<span>[3] A–J</span></div><span class="t-sep">-</span>
+          <div class="tok t-opt">Pull + Qual<span>[4–5] 100N|80T|150M</span></div><span class="t-sep">-</span>
+          <div class="tok t-freq">Freq<span>[6] 644.530</span></div>
+        </div>
+        <div class="grammar-ex">Examples: <code>3G576-D-80T-27.000</code> · <code>3GPQN576-E-100N-622.080</code> · <code>3GPJFN578-E-150N-644.530</code> (<code>M</code>=Max, <code>N</code>=Min, <code>T</code>=Typ).</div>
+      </div>
+
+      <div class="grammar-box">
+        <div class="grammar-title"><strong>4. TCXO / VCTCXO — Clipped Sine, 32.768 kHz D-TCXO &amp; Diff JFN</strong> <span class="badge badge-amber">Infix Voltage! "3"=3.0V, "33"=3.3V</span></div>
+        <div class="token-strip">
+          <div class="tok t-fam">Type+Pkg<span>[1] (V)M21 / MER32 / (V)MJF326</span></div>
+          <div class="tok t-out">Wave<span>[2] S|T|P|D|C|Q</span></div>
+          <div class="tok t-vdd">Vdd (Infix!)<span>[3] 18|25|28|3|33|5|18V5</span></div><span class="t-sep">-</span>
+          <div class="tok t-freq">Freq<span>[4] 156.250</span></div><span class="t-sep">-</span>
+          <div class="tok t-stab">Stab (ppm)<span>[5] 1.0 / 5.0</span></div><span class="t-sep">/</span>
+          <div class="tok t-stab">Temp (°C)<span>[6] -40+85</span></div>
+          <div class="tok t-opt">-AB<span>[7] Adapter</span></div>
+        </div>
+        <div class="grammar-ex">Examples: <code>VM21S3-10.000-1.5/-20+70</code> (3.0V!) · <code>VM57S33-10.000-1.0/-20+70-AB</code> (3.3V!) · <code>MER32T33-32.768K-5.0/-40+85</code> · <code>MJF326D33-156.250-1.0/-20+70</code>.</div>
+      </div>
+
+      <div class="grammar-box">
+        <div class="grammar-title"><strong>5. OCXO — Oven Controlled Crystal Oscillators</strong> <span class="badge badge-gray">PDFs: OC13T, OC12E, OC51S</span></div>
+        <div class="token-strip">
+          <div class="tok t-fam">Case<span>[1] OC12|OC13|OC14|OC51</span></div>
+          <div class="tok t-out">Wave<span>[2] T|E|S</span></div>
+          <div class="tok t-vdd">Vdd<span>[3] 3(3.3V)|5(5.0V)</span></div><span class="t-sep">-</span>
+          <div class="tok t-freq">Freq<span>[4] 10.000</span></div><span class="t-sep">-</span>
+          <div class="tok t-stab">Stab (ppb!)<span>[5] 10|30|200</span></div><span class="t-sep">/</span>
+          <div class="tok t-stab">Temp (°C)<span>[6] -40+85</span></div>
+        </div>
+        <div class="grammar-ex">Examples: <code>OC14T5-5.000-10/-40+85</code> (±10 ppb) · <code>OC51S3-10.000-30/-20+70</code> (±30 ppb, 9.7×7.5 SMD).</div>
+      </div>
+
+      <div class="grammar-box" style="margin-bottom:0;">
+        <div class="grammar-title"><strong>6. Monolithic Crystal Filters (M.C.F.)</strong> <span class="badge badge-gray">PDFs: MQ, 49T, U1</span></div>
+        <div class="token-strip">
+          <div class="tok t-freq">Freq Code<span>[1] 10|21|21.7|45|50.85</span></div>
+          <div class="tok t-fam">Series<span>[2] MQ (SMD) / M (DIP)</span></div>
+          <div class="tok t-opt">Pass BW (kHz)<span>[3] 7.5|12|15|30</span></div>
+          <div class="tok t-out">Poles<span>[4] A=2|B=4|C=6|D=8</span></div>
+          <div class="tok t-pkg">DIP Holder<span>[5] 49T|U1|U5 (DIP)</span></div>
+        </div>
+        <div class="grammar-ex">Examples: <code>45MQ15B</code> (45 MHz, 7050 SMD, ±7.5 kHz, 4-pole) · <code>10M15A49T</code> (10.7 MHz, DIP 49T, 2-pole) · <code>21M15DU5</code> (21.4 MHz, DIP U5, 8-pole).</div>
+      </div>
+    </div>
+
+    <!-- Interactive Part-Number Decoder -->
+    <div class="decoder-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">Interactive Mercury Part-Number Decoder (Database Analyzer Prototype)</h3>
+        <span class="badge badge-blue">Prototype Widget for Future Website!</span>
+      </div>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:13.5px;">Click any verified datasheet example below—or type a Mercury MPN—to decode its family, voltage, package, stability, and flag schema collisions.</p>
+
+      <div class="decoder-controls">
+        <input id="mpnInput" class="decoder-input" type="text" value="3HCEK5361-H-156.250" />
+        <button class="btn" onclick="decodeMPN()">Decode Part Number</button>
+      </div>
+      <div class="chip-row">
+        <button class="chip" onclick="setMPN('X32-26.000-16-30/30X/20R')">X32-26.000-16-30/30X/20R</button>
+        <button class="chip" onclick="setMPN('X3215-32.768K-12.5-5')">X3215-32.768K-12.5-5</button>
+        <button class="chip" onclick="setMPN('3HY32-K50T-24.000')">3HY32-K50T-24.000</button>
+        <button class="chip" onclick="setMPN('18V3HM22-ET-20.000D-C1.0')">18V3HM22-ET-20.000D-C1.0</button>
+        <button class="chip" onclick="setMPN('3HCEK5361-H-156.250')">3HCEK5361-H-156.250</button>
+        <button class="chip" onclick="setMPN('3GPJFN578-E-150N-644.530')">3GPJFN578-E-150N-644.530</button>
+        <button class="chip" onclick="setMPN('VM21S3-10.000-1.5/-20+70')">VM21S3-10.000-1.5/-20+70</button>
+        <button class="chip" onclick="setMPN('MER32T33-32.768K-5.0/-40+85')">MER32T33-32.768K-5.0/-40+85</button>
+        <button class="chip" onclick="setMPN('OC51S3-10.000-30/-20+70')">OC51S3-10.000-30/-20+70</button>
+        <button class="chip" onclick="setMPN('45MQ15B')">45MQ15B</button>
+      </div>
+      <div id="decodeOutput" class="decode-result"></div>
+    </div>
+
+    <!-- Schema Collisions & Anomalies -->
+    <div class="card" style="margin-top: 18px;">
+      <h3>Database Analyzer Findings: 6 Schema Collisions &amp; Datasheet QA Hazards</h3>
+      <div class="grid grid-3" style="margin-top:10px;">
+        <div class="callout danger" style="margin:0;">
+          <strong>1. Voltage Code Collision (<code>"3"</code> = 3.3V vs. 3.0V)</strong><br>
+          In XO, VCXO &amp; OCXO, <code>"3"</code> = +3.3V. In TCXO (<code>(V)M</code>, <code>MER32</code>), <code>"3"</code> = <strong>+3.0V</strong> and <code>"33"</code> = +3.3V! High risk of ordering/ERP errors.
+        </div>
+        <div class="callout danger" style="margin:0;">
+          <strong>2. Contradictions Inside Single PDFs</strong><br>
+          <code>GTQN</code> VCXO p.1 says +3.3V code is <code>"33"</code>, while p.2 says <code>"3"</code> (<code>3GPQN576</code>). <code>MER32T</code> p.1 says +5.0V is <code>"50"</code>, while p.2 says <code>"5"</code>.
+        </div>
+        <div class="callout warn" style="margin:0;">
+          <strong>3. Shifting Field Order Across Families</strong><br>
+          XO/VCXO: Voltage first, Freq last. TCXO/OCXO: Voltage infix, Freq middle. Crystal: No voltage, Freq 2nd. MCF: Freq first! Breaks unified parser logic.
+        </div>
+        <div class="callout warn" style="margin:0;">
+          <strong>4. Overloaded Stability/Temp Letters</strong><br>
+          <code>K</code> = -40~+105°C in Crystals, but <code>K50</code> = -40~+125°C in <code>HY</code> XOs. <code>F</code> = -30~+70°C in Crystals, but ±100 ppm @ -40~+85°C in XOs.
+        </div>
+        <div class="callout warn" style="margin:0;">
+          <strong>5. Web Catalog Metadata Bugs</strong><br>
+          <code>OC13E</code> table says <em>Square Wave</em> (PDF &amp; alt prove <em>True Sine Wave</em>). <code>HUA53/57</code> image alt text incorrectly says <code>3225</code>.
+        </div>
+        <div class="callout" style="margin:0;">
+          <strong>6. Typos Hurting Technical Brand Trust</strong><br>
+          Web: <code>Crystal Uint</code>, <code>Load Capaciator</code>, <code>Temp. Stabilit</code>, <code>Featues</code>. PDFs: <code>seires</code>, <code>COMS</code> (G_JFN), <code>Dimemsions</code>, <code>Cutting monthod</code>, <code>Ultra Low Curren</code>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: COMPETITORS & VERTICAL APPLICATIONS -->
+  <section id="competitors">
+    <div class="section-header">
+      <h2>2. Competitors &amp; Vertical Application Mapping (Industrial, Medical, Automotive)</h2>
+      <span class="section-tag">Tier-1 + Mid-Tier Peers vs. Mercury Lineup</span>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchVertical('ind', this)">Industrial &amp; IIoT</button>
+      <button class="tab-btn" onclick="switchVertical('med', this)">Medical &amp; Healthcare</button>
+      <button class="tab-btn" onclick="switchVertical('auto', this)">Automotive &amp; EV</button>
+    </div>
+
+    <!-- INDUSTRIAL TAB -->
+    <div id="vert-ind" class="tab-pane active">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h3 style="margin:0;">Industrial — Factory Automation, TSN/EtherCAT, Smart Grid, Robotics, PNT</h3>
+          <span class="badge badge-green">Strongest Immediate Mercury Fit</span>
+        </div>
+        <p><strong>How Competitors Win:</strong> <strong>SiTime</strong> markets rugged MEMS (low g-sensitivity, shock/vibration, Elite Super-TCXO, Epoch MEMS OCXO, <code>≤100 fs</code> diff XOs). <strong>Taitien</strong> pairs <code>~50 fs</code> <code>OA-U</code> XOs &amp; Stratum-3/OCXOs with <em>Timing Academy</em> &amp; IC Reference tools. <strong>Epson/NDK/TXC</strong> push broad <code>-40~+105°C</code> reliability; <strong>Abracon/ECS/IQD</strong> capture mid-market OEMs via DigiKey/Mouser shelf stock + STM32 matching.</p>
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead><tr><th>Sub-Application</th><th>Key Specs Demanded</th><th>Recommended Mercury Series</th><th>Verified Datasheet Proof</th><th>BD Positioning Angle</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Industrial Ethernet / TSN / EtherCAT / SmartNIC</strong></td>
+                <td>≤100–150 fs jitter, LVDS/LVPECL/HCSL, -40~+105°C</td>
+                <td><code>HPEK</code>/<code>HDEK</code>/<code>HCEK</code> &amp; <code>H_JFN</code></td>
+                <td><code>H_EK</code>: <strong>98 fs typ</strong> @ 156.25 MHz, -157 dBc/Hz, +105°C. <code>H_JFN</code>: 150 fs, 2.1 GHz, Next-Day samples.</td>
+                <td>Challenge SiTime/Epson/Taitien on cost-per-femtosecond + rapid US/TW prototyping.</td>
+              </tr>
+              <tr>
+                <td><strong>PCIe Gen 4/5 / IPC / Industrial Computing</strong></td>
+                <td>Low-power HCSL, 100 MHz, EMC compliance</td>
+                <td><code>HCLK226</code>–<code>576</code>, <code>HM_D</code> (SSXO)</td>
+                <td><code>HCLK</code>: 180 fs, <strong>11 mA typ</strong> (no ext. load R). <code>HM_D</code>: up to <strong>18 dB EMI drop</strong>, +105°C.</td>
+                <td><code>HCLK</code> lowers BOM/power; <code>HM_D</code> rescues failing EMC tests without PCB redesign.</td>
+              </tr>
+              <tr>
+                <td><strong>Smart Grid / IEEE 1588 PTP / GNSS Holdover</strong></td>
+                <td>Sub-ppm to ppb holdover, low aging, compact SMD</td>
+                <td><code>OC13T/E</code>, <code>OC12T/E</code>, <code>OC51T/S</code>, <code>(V)M21S</code>–<code>572S</code>, <code>(V)MJF</code></td>
+                <td><code>OC13</code>: <strong>±5 ppb</strong> SC-cut (-40~+85°C). <code>OC51</code>: <strong>9.7×7.5 mm SMD</strong>, ±20 ppb, <strong>0.4W</strong> steady-state.</td>
+                <td>Taiwan-made non-China PNT/Grid supply chain + miniature 0.4W SMD OCXO.</td>
+              </tr>
+              <tr>
+                <td><strong>Smart Meters / Battery IIoT / LoRa RTC</strong></td>
+                <td>µA current, tight temp accuracy</td>
+                <td><code>MER32T</code>, <code>ME21T</code>, <code>HUA22</code>–<code>57</code></td>
+                <td><code>MER32T</code>: <strong>0.8 µA typ @ 1.8V</strong>, ±5 ppm (-40~+85°C, ±0.432 s/day), <code>1.8V–5.0V</code>.</td>
+                <td>Hero flagship for utility metering &amp; battery IIoT nodes.</td>
+              </tr>
+              <tr>
+                <td><strong>PLC / Servo / Machine Vision / RF Test</strong></td>
+                <td>-40~+105/+125°C, low-jitter pullable VCXO</td>
+                <td><code>HY22</code>–<code>57</code>, <code>G_JFN</code>, <code>X22</code>/<code>X32</code> (Temp <code>K</code>/<code>L</code>)</td>
+                <td><code>HY</code>: -40~+125°C 150 fs CMOS. <code>G_JFN</code>: 150 fs VCXO up to 2.1 GHz, ±200 ppm pull.</td>
+                <td>Direct factory customization + legacy DIP/MCF continuity for long-life gear.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn" style="margin-bottom:0;">
+          <strong>Gaps to Close:</strong> Mercury's Industrial page currently lists only 3 words (<em>"Testing equipment, Metering, Clouding"</em>). Add Stratum-3 / IEEE 1588 holdover positioning, publish vibration/g-sensitivity data to counter SiTime, and build real system block diagrams.
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDICAL TAB -->
+    <div id="vert-med" class="tab-pane">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h3 style="margin:0;">Medical &amp; Healthcare — Wearables, Diagnostics, Imaging, Surgical Robotics</h3>
+          <span class="badge badge-amber">Highest Untapped Website Opportunity</span>
+        </div>
+        <p><strong>How Competitors Win:</strong> <strong>Epson &amp; Abracon</strong> lead portable/wearable medical with sub-µA/1.2V 32.768 kHz oscillators and 1612/2016 crystals. <strong>SiTime</strong> targets MRI/CT/ultrasound and surgical robotics via EMI/magnetic immunity. <strong>Jauch, IQD &amp; Raltron</strong> win MedTech trust via <strong>ISO 13485</strong> quality alignment, 10–15+ year longevity commitments, and strict PCN/PDN change control.</p>
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead><tr><th>Sub-Application</th><th>Key Specs Demanded</th><th>Recommended Mercury Series</th><th>Verified Datasheet Proof</th><th>BD Positioning Angle</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Wearables / ECG Patches / CGM / Hearing Aids</strong></td>
+                <td>1.0V–1.8V ultra-low power, tiny footprint, accurate RTC</td>
+                <td><code>HU22</code>–<code>32</code>, <code>HUA22</code>–<code>32</code>, <code>MER32T</code>/<code>ME21T</code>, <code>X11</code>, <code>X2012</code></td>
+                <td><code>HU</code>: <strong>1.0V/1.2V</strong> (1.0 mA). <code>HUA</code>: <strong>6 µA @ 1.2V</strong>. <code>MER32T</code>: <strong>0.8 µA</strong> ±5 ppm D-TCXO. <code>X11</code>: 1.65×1.25×0.30 mm.</td>
+                <td>Mercury already owns a full ultra-low-power wearable timing suite—package it as a Medical Wearables kit!</td>
+              </tr>
+              <tr>
+                <td><strong>Hospital Monitors / IEC 60601-1-2 EMC</strong></td>
+                <td>Pass strict radiated EMI limits without heavy shielding</td>
+                <td><code>HM22_D</code> / <code>HM32_D</code> / <code>HM53_D</code> / <code>HM572_D</code></td>
+                <td>Up to <strong>18 dB EMI reduction</strong> @ 100 MHz (C2.0), wide 1.8V–3.3V, ±0.0625–2.0% spread.</td>
+                <td>Build directly on Mercury's Jan 2026 Medical EMI article—make <code>HM_D</code> the anchor of a new Medical vertical page.</td>
+              </tr>
+              <tr>
+                <td><strong>Ultrasound / CT / Digital X-Ray / Endoscopy</strong></td>
+                <td>Ultra-low phase noise &amp; jitter for high-SNR imaging ADCs</td>
+                <td><code>HPEK</code>/<code>HDEK</code>/<code>HCEK</code>, <code>HJN22</code>–<code>57</code>, <code>(V)M21S</code>–<code>32S</code></td>
+                <td><code>H_EK</code>: <strong>98 fs typ</strong>, -157 dBc/Hz noise floor. <code>HJN</code>: Ultra-low phase noise CMOS.</td>
+                <td>Low clock jitter directly translates to sharper diagnostic imaging SNR.</td>
+              </tr>
+              <tr>
+                <td><strong>Surgical Robotics / Infusion Pumps / Lab Automation</strong></td>
+                <td>Deterministic bus clocks, high reliability, long supply life</td>
+                <td><code>H_JFN</code>, <code>HY22</code>–<code>57</code>, <code>X22</code>/<code>X32</code></td>
+                <td>MIL-STD-202G/883F reliability tests + Taiwan direct factory longevity control.</td>
+                <td>Pair Taiwan-made supply stability with a formal 10-year Longevity &amp; PCN/PDN policy.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout danger" style="margin-bottom:0;">
+          <strong>Gaps to Close:</strong> Medical is <strong>completely absent</strong> from the <code>APPLICATIONS</code> navigation menu! Also publish an explicit Medical Quality / Lot Traceability / PCN-PDN Continuity statement (clarifying ISO 13485 alignment and non-implantable vs. life-support policy).
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTOMOTIVE TAB -->
+    <div id="vert-auto" class="tab-pane">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h3 style="margin:0;">Automotive &amp; EV — ADAS, CAN-FD, Automotive Ethernet, EV BMS, Telematics</h3>
+          <span class="badge badge-blue">IATF 16949 Certified · Needs Urgent Site Fix</span>
+        </div>
+        <p><strong>How Competitors Win:</strong> <strong>Epson, NDK, TXC &amp; Kyocera AVX</strong> lead with <strong>AEC-Q200</strong>, <strong>IATF 16949</strong>, <strong>PPAP Level 3</strong>, and Grade 1 (<code>+125°C</code>) / Grade 0 (<code>+150°C</code>) families. <strong>SiTime</strong> pushes <strong>AEC-Q100</strong> MEMS up to <code>+175°C</code> for ADAS/EV vibration. <strong>Abracon &amp; Jauch</strong> differentiate via downloadable PPAP/AEC-Q packages and stocked AEC-Q SKUs.</p>
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead><tr><th>Sub-Application</th><th>Key Specs Demanded</th><th>Recommended Mercury Series</th><th>Verified Datasheet Proof</th><th>BD Positioning Angle</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>ECU / Body Electronics / CAN-FD / Infotainment</strong></td>
+                <td>AEC-Q compliant, Grade 1 (-40~+125°C), IATF 16949</td>
+                <td><code>HY22</code> / <code>HY32</code> / <code>HY53</code> / <code>HY57</code></td>
+                <td><strong>Car Grade -40~+125°C</strong> (<code>K50</code>/<code>K100</code>/<code>K40</code>), <strong>150 fs typ</strong>, -161 dBc/Hz @ 100kHz, 2–6 mA.</td>
+                <td>Strong IATF 16949 + Grade 1 150 fs CMOS pitch—<strong>immediately add <code>HY</code> to the Automotive page!</strong></td>
+              </tr>
+              <tr>
+                <td><strong>CAN-FD / MCU / TPMS / Keyless Reference Crystals</strong></td>
+                <td>AEC-Q200 quartz, -40~+125°C, grounded metal lid</td>
+                <td><code>X11</code> / <code>X21</code> / <code>X22</code> / <code>X32</code> / <code>MJ</code> / <code>MQ</code> (Temp <code>K</code>/<code>L</code>)</td>
+                <td>Metal-lid grounded SMD, low aging, Part-Number guide supports <code>K</code>(+105°C) &amp; <code>L</code>(+125°C).</td>
+                <td>Create explicit AEC-Q200 automotive series suffix &amp; publish AEC-Q200 qualification summary.</td>
+              </tr>
+              <tr>
+                <td><strong>In-Cabin Display / Camera CISPR 25 EMC</strong></td>
+                <td>Pass strict CISPR 25 automotive radiated emissions</td>
+                <td><code>HM22_D</code> / <code>HM32_D</code> / <code>HM53_D</code> (Grade 2 +105°C)</td>
+                <td>Up to 18 dB EMI reduction, -40~+105°C (<code>H</code> stability code).</td>
+                <td>High-value infotainment/cluster EMC problem solver (qualify to AEC-Q200 if not yet done).</td>
+              </tr>
+              <tr>
+                <td><strong>Telematics / V2X / GNSS / T-Box</strong></td>
+                <td>±0.5–1.5 ppm TCXO stability, compact SMD</td>
+                <td><code>(V)M21S</code> / <code>(V)M22S</code> / <code>(V)M32S</code></td>
+                <td>±1.0 ppm over -40~+85°C (2016/2520/3225 SMD).</td>
+                <td>Cabin telematics fit today; roadmap Grade 2/1 (+105/+125°C) AEC-Q200 TCXO next.</td>
+              </tr>
+              <tr>
+                <td><strong>ADAS / Automotive Ethernet (1000BASE-T1)</strong></td>
+                <td>Low-jitter 25/40/50/100/156.25 MHz + Grade 1</td>
+                <td><code>HY</code> (25–50 MHz CMOS, +125°C); <code>H_EK</code> (98 fs diff, +105°C)</td>
+                <td><code>HY</code> covers 25/40/50 MHz CMOS up to +125°C; <code>H_EK</code> covers 98 fs diff up to +105°C.</td>
+                <td><strong>Portfolio Gap:</strong> No Grade 1 (+125°C) AEC-Q differential XO or Grade 0 (+150°C) line visibly offered yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout danger" style="margin-bottom:0;">
+          <strong>Urgent Self-Inflicted Bug:</strong> Mercury's Automotive page (<code>cid=6934032523</code>) lists generic <code>H21–SWO</code> under <code>AECQ-100/200</code> and <strong>omits <code>HY22/32/53/57</code></strong>! Also upload downloadable <strong>IATF 16949 certificate PDF</strong> and state <strong>PPAP Level 3</strong> capability.
+        </div>
+      </div>
+    </div>
+
+    <!-- Competitor Digital BD Benchmark Table -->
+    <div class="card" style="margin-top: 18px;">
+      <h3>Competitor Digital BD &amp; Website Capability Benchmark Matrix</h3>
+      <div class="table-wrap" style="margin-top:10px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Digital BD Capability</th>
+              <th>SiTime</th>
+              <th>Epson</th>
+              <th>Abracon</th>
+              <th>Taitien</th>
+              <th>IQD</th>
+              <th>Jauch</th>
+              <th style="background:#fef2f2;color:#991b1b;">Mercury Crystal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Vertical Hubs (Ind/Med/Auto)</strong></td><td><span class="badge badge-green">Best-in-Class</span></td><td><span class="badge badge-green">Best-in-Class</span></td><td><span class="badge badge-green">Strong</span></td><td><span class="badge badge-blue">Good</span></td><td><span class="badge badge-blue">Good</span></td><td><span class="badge badge-blue">Good</span></td><td><span class="badge badge-red">Weak / Incomplete</span></td></tr>
+            <tr><td><strong>Cross-Category Parametric Search</strong></td><td><span class="badge badge-green">Full</span></td><td><span class="badge badge-green">Full</span></td><td><span class="badge badge-green">Full</span></td><td><span class="badge badge-blue">Good</span></td><td><span class="badge badge-green">Full</span></td><td><span class="badge badge-blue">Good</span></td><td><span class="badge badge-amber">Category-Only</span></td></tr>
+            <tr><td><strong>Online Cross-Reference Tool</strong></td><td><span class="badge badge-green">Intellimatch</span></td><td><span class="badge badge-amber">Partner</span></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-blue">IC Ref</span></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-amber">Request</span></td><td><span class="badge badge-red">None</span></td></tr>
+            <tr><td><strong>Part-Number Builder / Validator</strong></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-amber">Partial</span></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-amber">Partial</span></td><td><span class="badge badge-red">None (PDF-Only)</span></td></tr>
+            <tr><td><strong>Live Distributor Stock / Buy API</strong></td><td><span class="badge badge-green">SiTimeDirect</span></td><td><span class="badge badge-green">Live API</span></td><td><span class="badge badge-green">Live API</span></td><td><span class="badge badge-amber">Regional</span></td><td><span class="badge badge-green">Live API</span></td><td><span class="badge badge-blue">Disti</span></td><td><span class="badge badge-red">None (DK Mktpl only)</span></td></tr>
+            <tr><td><strong>Per-Row Sample / RFQ CTA</strong></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-green">48h Free</span></td><td><span class="badge badge-red">None</span></td></tr>
+            <tr><td><strong>CAD (3D STEP) / IBIS / ECAD</strong></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-amber">Partial</span></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-red">None</span></td></tr>
+            <tr><td><strong>Application Notes / Academy</strong></td><td><span class="badge badge-green">Deep</span></td><td><span class="badge badge-green">Deep</span></td><td><span class="badge badge-green">Deep</span></td><td><span class="badge badge-green">Academy</span></td><td><span class="badge badge-blue">Good</span></td><td><span class="badge badge-blue">Good</span></td><td><span class="badge badge-red">Empty (0 items)</span></td></tr>
+            <tr><td><strong>SEO / AI Spec Crawlability</strong></td><td><span class="badge badge-green">High</span></td><td><span class="badge badge-green">High</span></td><td><span class="badge badge-green">High</span></td><td><span class="badge badge-blue">Med-High</span></td><td><span class="badge badge-green">High</span></td><td><span class="badge badge-green">High</span></td><td><span class="badge badge-red">Blocked (robots.txt)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SWOT & TOWS -->
+  <section id="swot">
+    <div class="section-header">
+      <h2>3. SWOT &amp; TOWS Strategic Analysis</h2>
+      <span class="section-tag">Company &amp; Market Positioning</span>
+    </div>
+
+    <div class="swot-grid">
+      <div class="swot-box swot-s">
+        <h3>Strengths (Internal) <span class="badge badge-green">Under-Marketed Assets</span></h3>
+        <ul>
+          <li><strong>50+ Year Taiwan Pioneer &amp; Direct Factory:</strong> Est. 1973 (Taiwan's first crystal maker) with Taiwan HQ volume plant + Kunshan China plant—enabling direct custom specs vs. fabless peers (Abracon/ECS).</li>
+          <li><strong>Non-China / Global Agile Footprint:</strong> Taiwan manufacturing + <strong>US Quick-Turn R&amp;D/Production (California)</strong> + UK Europe office = huge "China+1" &amp; fast-sample BD lever.</li>
+          <li><strong>Standout High-Margin Hardware:</strong> <code>98 fs</code> diff XO (<code>H_EK</code>), <code>2.1 GHz</code> Next-Day prototype XO/VCXO (<code>H_JFN</code>/<code>G_JFN</code>), <code>0.8 µA</code> D-TCXO (<code>MER32T</code>), <code>18 dB</code> SSXO (<code>HM_D</code>), <code>±5 ppb</code> / <code>0.4W</code> SMD OCXOs (<code>OC13</code>/<code>OC51</code>), <code>+125°C</code> Car-Grade <code>HY</code> + <strong>IATF 16949</strong>.</li>
+          <li><strong>Legacy Continuity (286 Series):</strong> Maintains DIP crystals/oscillators &amp; Monolithic Crystal Filters (<code>MCF</code>) that Tier-1s are EOL-ing.</li>
+          <li><strong>Fresh Rebrand Momentum:</strong> New logo (Oct 2025) &amp; Medical EMI thought-leadership start (Jan 2026).</li>
+        </ul>
+      </div>
+
+      <div class="swot-box swot-w">
+        <h3>Weaknesses (Internal) <span class="badge badge-red">High-ROI Fixes</span></h3>
+        <ul>
+          <li><strong>Self-Blocked SEO &amp; AI Search:</strong> <code>robots.txt</code> disallows <code>/upload/</code> for Googlebot; identical metadata site-wide; 0 <code>&lt;h1&gt;</code>; 0 JSON-LD/OG/canonicals; no <code>llms.txt</code>; broken English deep links (session i18n).</li>
+          <li><strong>Zero Digital Lead-Gen Funnel:</strong> No Sample/RFQ/Stock/Cross-Ref/Part-Builder CTAs; <strong>zero analytics (GA4/GTM/CRM)</strong>; empty Application Notes &amp; New Products tabs; no CAD/IBIS models.</li>
+          <li><strong>Broadline Distribution Vacuum:</strong> Not stocked on Mouser, Arrow, Avnet, or Future; DigiKey is Marketplace-only—invisible during early prototyping.</li>
+          <li><strong>Brand &amp; Domain Fragmentation:</strong> Split across <code>mercury-crystal.com</code>, <code>mecxtal-europe.com</code>, <code>MercuryUnited.com</code>, and <em>MEC</em>; search collisions with <em>Mercury Systems</em>.</li>
+          <li><strong>Part-Number Collisions &amp; Site QA Debt:</strong> <code>"3"</code>=3.3V vs 3.0V conflict; PDF contradictions; Automotive page omits <code>HY</code>; typos; legacy jQuery 1.11.3.</li>
+        </ul>
+      </div>
+
+      <div class="swot-box swot-o">
+        <h3>Opportunities (External) <span class="badge badge-blue">BD Growth Levers</span></h3>
+        <ul>
+          <li><strong>"China+1 / Taiwan-Made" Supply Diversification:</strong> Western Industrial, Medical, Telecom, and Automotive OEMs actively seek non-China quartz partners with engineering agility.</li>
+          <li><strong>Generative AI Search (GEO) First-Mover Win:</strong> Publishing HTML spec pages, <code>Schema.org/Product</code>, and <code>llms.txt</code> lets ChatGPT/Gemini/Perplexity recommend Mercury directly for high-intent engineering prompts.</li>
+          <li><strong>High-Margin Vertical Expansion:</strong> Launch a dedicated <strong>Medical</strong> hub (<code>MER32T</code>/<code>HUA</code>/<code>HU</code>/<code>HM_D</code>), upgrade <strong>Industrial</strong> (<code>98 fs</code> TSN / <code>OC51</code> PNT), and fix <strong>Automotive</strong> (<code>HY</code> + IATF 16949 + PPAP).</li>
+          <li><strong>EOL &amp; Lead-Time Displacement:</strong> Public Competitor Cross-Reference engine targeting legacy Epson/NDK/TXC/Abracon parts backed by Next-Day US/TW samples.</li>
+          <li><strong>Prototyping Flywheel:</strong> Stock top 50 hero SKUs on DigiKey/Mouser with 1-click website stock badges.</li>
+        </ul>
+      </div>
+
+      <div class="swot-box swot-t">
+        <h3>Threats (External) <span class="badge badge-amber">Strategic Risks</span></h3>
+        <ul>
+          <li><strong>Silicon MEMS Disruption (SiTime):</strong> Aggressively attacking quartz in Automotive (+175°C AEC-Q100), Medical (MRI immunity), and Industrial (Epoch OCXO) with best-in-class digital tools.</li>
+          <li><strong>Tier-1 Volume Compression:</strong> Epson, NDK, TXC, and Kyocera AVX dominate large OEM AVLs with scale pricing and vertical integration.</li>
+          <li><strong>Digital-First Mid-Tier Peers:</strong> Abracon, ECS, Jauch (48h free custom samples), and IQD capture engineers early via frictionless e-commerce, ECAD libraries, and STM32 reference guides.</li>
+          <li><strong>Zero-Click AI Obscurity:</strong> Staying trapped in blocked PDFs risks total invisibility in AI-assisted component selection.</li>
+          <li><strong>Export/Sanctions Screening Friction:</strong> Listing an Iranian distributor on <code>?action=agent</code> risks silent disqualification by Western OEM compliance teams.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TOWS Action Matrix -->
+    <div class="card" style="margin-top: 18px;">
+      <h3>TOWS Strategic Action Matrix (From Insight to BD Execution)</h3>
+      <div class="grid grid-2" style="margin-top:10px;">
+        <div class="callout success" style="margin:0;">
+          <strong>SO (Leverage Strengths × Capture Opportunities):</strong><br>
+          Lead global BD campaigns with <em>"Taiwan-Made + Next-Day US Prototypes"</em> across 3 vertical hubs: Industrial (<code>H_EK</code> 98 fs, <code>H_JFN</code> 2.1 GHz, <code>OC51</code>), Medical (<code>MER32T</code> 0.8 µA, <code>HM_D</code> 18 dB EMI), and Automotive (<code>HY</code> + IATF 16949).
+        </div>
+        <div class="callout" style="margin:0;">
+          <strong>WO (Fix Weaknesses × Capture Opportunities):</strong><br>
+          Unblock <code>/upload/</code> on Day 1, deploy HTML series pages + <code>Schema.org</code> + <code>llms.txt</code> + interactive Part-Number Builder &amp; Cross-Reference tool, install GA4/CRM tracking, and add per-row Sample/RFQ buttons.
+        </div>
+        <div class="callout warn" style="margin:0;">
+          <strong>ST (Use Strengths × Neutralize Threats):</strong><br>
+          Counter SiTime on <strong>cost-per-femtosecond</strong> (<code>H_EK</code> 98 fs quartz vs. pricier MEMS), counter Tier-1s on <strong>custom specs &amp; legacy DIP/MCF longevity</strong>, and clean up distributor compliance posture.
+        </div>
+        <div class="callout danger" style="margin:0;">
+          <strong>WT (Shore Up Weaknesses × Defend Threats):</strong><br>
+          Stock top 50 hero SKUs on DigiKey/Mouser, resolve part-number voltage collisions (<code>"3"</code> vs <code>"33"</code>), publish PPAP/AEC-Q200 &amp; Medical Longevity/PCN policies, and retire jQuery 1.11.3.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: WEBSITE TECHNICAL, SEO, GEO, SECURITY & BD AUDIT -->
+  <section id="website">
+    <div class="section-header">
+      <h2>4. Website Audit: SEO, Generative AI (GEO), Security &amp; BD Conversion Funnel</h2>
+      <span class="section-tag">Live DOM + Crawl Verification</span>
+    </div>
+
+    <div class="grid grid-2">
+      <!-- SEO -->
+      <div class="card">
+        <h3>A. Technical &amp; On-Page SEO Audit <span class="badge badge-red" style="float:right;">26 / 100</span></h3>
+        <ul class="clean-list">
+          <li><strong>Critical — <code>robots.txt</code> Disallows <code>/upload/</code> for Googlebot:</strong> Blocks indexing of all ~290+ PDF datasheets &amp; 8 flyers while <code>sitemap.xml</code> submits them—causing crawl contradictions and erasing Mercury's technical keywords from Google.</li>
+          <li><strong>Site-Wide Duplicate Metadata:</strong> Every page (Home, Clock Osc, Automotive, About) outputs the exact same <code>&lt;title&gt;Mercury Electronic Ind Co.,Ltd&lt;/title&gt;</code> and stuffed keyword list in <code>&lt;meta description&gt;</code>.</li>
+          <li><strong>Zero <code>&lt;h1&gt;</code> Headings:</strong> 0 <code>&lt;h1&gt;</code> tags across all 4 audited templates; category/application/about pages have 0 <code>h1/h2/h3</code> headings altogether.</li>
+          <li><strong>Broken Multilingual SEO:</strong> Session-based language switch breaks English deep links (appending <code>&amp;language=en_US</code> redirects to homepage!), <code>&lt;html lang="zh-Hant-TW"&gt;</code> stays hardcoded in English mode, and <code>hreflang</code> is absent.</li>
+          <li><strong>Missing Canonicals, OG Tags &amp; Alt Text:</strong> No <code>&lt;link rel="canonical"&gt;</code>, duplicate <code>/?action=</code> vs <code>/index.php?action=</code> in static <code>sitemap.xml</code> (428 URLs, stale May 2026), 0 Open Graph tags for LinkedIn sharing, and ~90% of images lack descriptive English <code>alt</code> text (logo uses Chinese <code>瑪居禮半導體</code>).</li>
+        </ul>
+      </div>
+
+      <!-- GEO -->
+      <div class="card">
+        <h3>B. Generative AI Search (GEO / AEO) Audit <span class="badge badge-red" style="float:right;">18 / 100</span></h3>
+        <ul class="clean-list">
+          <li><strong>No <code>/llms.txt</code> (HTTP 404):</strong> AI agents (ChatGPT, Gemini, Perplexity, Claude) have no curated index of Mercury's portfolio, naming rules, or flagship specs.</li>
+          <li><strong>Zero Structured Data (<code>jsonLdCount: 0</code>):</strong> No <code>Organization</code>, <code>Product</code>, <code>TechArticle</code>, or <code>FAQPage</code> JSON-LD—preventing AI Overviews and LLM agents from verifying MPNs, jitter, voltage, or AEC-Q status.</li>
+          <li><strong>Specs Trapped in Blocked PDFs:</strong> No individual HTML product pages exist per series. Headline differentiators (<code>98 fs</code>, <code>0.8 µA</code>, <code>18 dB EMI</code>, <code>±5 ppb</code>, <code>Next-Day prototypes</code>) never appear in HTML text!</li>
+          <li><strong>Entity Ambiguity ("Mercury"):</strong> Split across 4 domains/names with no <code>sameAs</code> links—causing LLMs to confuse Mercury Electronic with <em>Mercury Systems</em> or unrelated brands.</li>
+          <li><strong>Zero Citable Thought Leadership:</strong> <code>Application Notes</code> &amp; <code>New Products</code> tabs both display <code>"No resources found."</code>—missing high-intent engineering Q&amp;A citations.</li>
+        </ul>
+      </div>
+
+      <!-- Security -->
+      <div class="card">
+        <h3>C. Security, Accessibility &amp; Compliance Audit <span class="badge badge-amber" style="float:right;">48 / 100</span></h3>
+        <ul class="clean-list">
+          <li><strong>HTTPS Cleanliness (Positive):</strong> Served over HTTPS (HTTP 200) with <strong>0 active mixed-content requests</strong> and 0 HTTP 4xx/5xx asset errors across audited pages.</li>
+          <li><strong>Vulnerable Legacy Frontend JS (High Priority):</strong> Self-hosts EOL <strong>jQuery 1.11.3</strong> (2015; multiple known DOM XSS CVEs: CVE-2015-9251, CVE-2019-11358, CVE-2020-11022/11023) plus obsolete IE8 <code>html5shiv.js</code>.</li>
+          <li><strong>Mobile Accessibility Violation:</strong> Viewport sets <code>maximum-scale=1,user-scalable=no</code>, blocking pinch-to-zoom (fails WCAG 2.1 AA / Lighthouse).</li>
+          <li><strong>Outbound HTTP &amp; Legacy CAPTCHA:</strong> Footer (<code>http://www.iware.com.tw/</code>) &amp; distributor links use unencrypted <code>http://</code>; contact form uses a high-friction custom PHP image CAPTCHA.</li>
+          <li><strong>Export/Compliance Risk:</strong> Publicly listing an Iranian distributor on <code>?action=agent</code> needs urgent Executive/Legal review for Western OEM onboarding.</li>
+          <li><strong>Server-Side Checks for IT (<code>iware.com.tw</code>):</strong> Run <em>Mozilla Observatory</em> / <em>SecurityHeaders.com</em> / <em>SSL Labs</em> to enforce HTTP→HTTPS 301 + <code>HSTS</code>, <code>CSP</code>, <code>X-Frame-Options</code>, <code>X-Content-Type-Options</code>, <code>PHPSESSID</code> (<code>HttpOnly; Secure; SameSite</code>), CSRF tokens, and PHP 8.x patching.</li>
+        </ul>
+      </div>
+
+      <!-- BD Conversion Funnel -->
+      <div class="card">
+        <h3>D. Business Development &amp; Marketing Funnel <span class="badge badge-red" style="float:right;">30 / 100</span></h3>
+        <ul class="clean-list">
+          <li><strong>Dead-End Product Tables:</strong> Product rows link only to raw PDFs—zero <strong>"Request Sample"</strong>, <strong>"Get Quote / RFQ"</strong>, <strong>"Check Stock"</strong>, <strong>"Cross-Reference"</strong>, or <strong>"Build Part Number"</strong> actions.</li>
+          <li><strong>100% Marketing Blindness:</strong> <strong>Zero</strong> analytics or attribution scripts (no GA4, GTM, LinkedIn Insight, or CRM tracking). BD cannot measure which datasheets drive interest, by country or company.</li>
+          <li><strong>Missing Engineering Spec-In Assets:</strong> Zero 3D STEP CAD files, zero PCB footprints (Ultra Librarian / SnapMagic / SamacSys), and zero IBIS/SPICE models—creating switching friction vs. Abracon/SiTime/IQD.</li>
+          <li><strong>Brand Credibility &amp; QA Friction:</strong> Homepage says <em>"40-year history"</em> vs. About Us <em>"50-year history"</em>; Environmental page duplicates Quality Policy copy; English pages show Chinese pagination (<code>第1頁</code>); Automotive page omits <code>HY</code>; empty resource tabs.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 30 / 60 / 90 DAY ROADMAP -->
+  <section id="roadmap">
+    <div class="section-header">
+      <h2>Business Development Website Transformation Roadmap (30 / 60 / 90 Days)</h2>
+      <span class="section-tag">Prioritized by BD Impact &amp; Speed</span>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card roadmap-phase p1">
+        <h3>Phase 1: Days 1–30 <span class="badge badge-red" style="float:right;">Quick Wins</span></h3>
+        <p><strong>Goal:</strong> Stop SEO self-sabotage, activate lead capture &amp; attribution, fix credibility bugs (no full redesign needed).</p>
+        <ul class="clean-list">
+          <li><strong>Fix <code>robots.txt</code> Day 1:</strong> Remove <code>Disallow: /upload/</code> and regenerate clean canonical <code>sitemap.xml</code>.</li>
+          <li><strong>Install Attribution Stack:</strong> Deploy GA4 + GTM (track every PDF datasheet click &amp; RFQ submit) + Google Search Console + CRM UTM capture.</li>
+          <li><strong>Add Per-Row BD CTAs:</strong> Put <em>"Request Sample"</em> &amp; <em>"Get Quote"</em> buttons on every product row pre-filling <code>?action=contact&amp;series=...</code>.</li>
+          <li><strong>Fix Credibility Bugs:</strong> Add <code>HY</code> to Automotive page, upload IATF 16949/ISO/RoHS PDFs, fix typos/Chinese pagination/"50-year" copy, populate empty resource tabs with flyers/articles, review <code>?action=agent</code> compliance.</li>
+        </ul>
+        <div style="margin-top:12px;font-size:12.5px;color:var(--muted);"><strong>Target KPI:</strong> 286+ PDFs indexed; 100% download/RFQ attribution; immediate lift in sample inquiries.</div>
+      </div>
+
+      <div class="card roadmap-phase p2">
+        <h3>Phase 2: Days 31–60 <span class="badge badge-amber" style="float:right;">SEO + GEO + Verticals</span></h3>
+        <p><strong>Goal:</strong> Capture high-intent engineering search &amp; AI citations across Industrial, Medical, and Automotive.</p>
+        <ul class="clean-list">
+          <li><strong>Localized Semantic URLs:</strong> Move to <code>/en/</code>, <code>/zh-tw/</code>, <code>/zh-cn/</code> with <code>hreflang</code>, canonicals, unique <code>&lt;title&gt;</code>/<code>&lt;h1&gt;</code>/OG tags so global BD can share English deep links.</li>
+          <li><strong>Launch 3 Vertical Hubs:</strong> Dedicated <strong>Industrial</strong> (98 fs TSN / <code>OC51</code> / <code>MER32T</code>), <strong>Medical</strong> (NEW: <code>HM_D</code> EMI / <code>HU</code>/<code>HUA</code>/<code>MER32T</code> + Longevity/PCN), and <strong>Automotive</strong> (<code>HY</code> + IATF 16949 + PPAP Level 3) pages with block diagrams.</li>
+          <li><strong>HTML Series Pages + GEO Pack:</strong> Auto-generate 286 HTML series pages with spec tables, <code>Product</code>/<code>Organization</code> JSON-LD, and publish <code>/llms.txt</code>.</li>
+          <li><strong>Security Upgrade:</strong> Replace jQuery 1.11.3 → 3.7+/vanilla JS, fix viewport zoom, harden HTTP security headers, swap CAPTCHA → Cloudflare Turnstile.</li>
+        </ul>
+        <div style="margin-top:12px;font-size:12.5px;color:var(--muted);"><strong>Target KPI:</strong> 3–5× organic engineering impressions; first AI search citations for hero specs.</div>
+      </div>
+
+      <div class="card roadmap-phase p3">
+        <h3>Phase 3: Days 61–90 <span class="badge badge-green" style="float:right;">Spec-In Flywheel</span></h3>
+        <p><strong>Goal:</strong> Match Abracon/SiTime/IQD self-service engineering UX and eliminate prototyping friction.</p>
+        <ul class="clean-list">
+          <li><strong>Cross-Category Parametric Search + Part-Number Builder:</strong> Unify search across all 286 series, deploy live MPN configurator (standardizing <code>"3"</code> vs <code>"33"</code> docs), and highlight <em>"Next-Day US/TW Prototype"</em> badge.</li>
+          <li><strong>Competitor Cross-Reference Engine:</strong> Map top 500 Epson, NDK, TXC, Kyocera, Abracon, and ECS parts to drop-in Mercury equivalents (top organic B2B lead magnet).</li>
+          <li><strong>ECAD &amp; Simulation Library:</strong> Publish 3D STEP + Ultra Librarian/SnapMagic footprints for top 50 series + IBIS models for <code>H_EK</code>/<code>H_JFN</code>.</li>
+          <li><strong>Broadline Stock Activation:</strong> Stock top 50 hero frequencies on DigiKey/Mouser and embed live stock/Buy-Now API widgets directly on product pages.</li>
+        </ul>
+        <div style="margin-top:12px;font-size:12.5px;color:var(--muted);"><strong>Target KPI:</strong> Measurable design-in sample pipeline &amp; self-service distributor prototyping velocity.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Prepared for Day-1 Business Development &amp; Digital Marketing Strategy at <strong>Mercury Electronic Industrial Co., Ltd.</strong> · Companion Markdown research files saved in <code>research/</code>.
+</footer>
+
+<script>
+  // Vertical tab switcher
+  function switchVertical(id, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('vert-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Token table filter
+  document.getElementById('tokenSearch').addEventListener('input', function(e) {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll('#tokenTable tbody tr').forEach(tr => {
+      tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+
+  // Nav active state on scroll
+  const navLinks = document.querySelectorAll('.topnav a');
+  window.addEventListener('scroll', () => {
+    let cur = 'executive';
+    document.querySelectorAll('main section').forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) cur = sec.id;
+    });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  });
+
+  // Interactive Part-Number Decoder
+  const vddStd = { '10':'+1.0V', '12':'+1.2V', '18':'+1.8V', '25':'+2.5V', '3':'+3.3V', '5':'+5.0V', '12V3':'+1.2V ~ +3.3V', '18V3':'+1.8V ~ +3.3V', '25V3':'+2.5V ~ +3.3V' };
+  const vddTcxo = { '18':'+1.8V', '25':'+2.5V', '28':'+2.8V', '3':'+3.0V (TCXO rule!)', '33':'+3.3V', '5':'+5.0V', '50':'+5.0V (p.1 alias)', '18V5':'+1.8V ~ +5.0V' };
+  const outMap = { 'T':'CMOS / Square Wave', 'S':'Clipped Sine Wave', 'E':'True Sine Wave', 'P':'LVPECL Differential', 'D':'LVDS Differential', 'C':'HCSL Differential', 'CL':'LPHCSL Differential', 'Q':'CML Differential' };
+  const stabOsc = {
+    'A':'±25 ppm (-20~+70°C)', 'B':'±50 ppm (-20~+70°C)', 'C':'±100 ppm (-20~+70°C)',
+    'D':'±25 ppm (-40~+85°C)', 'E':'±50 ppm (-40~+85°C)', 'F':'±100 ppm (-40~+85°C)',
+    'G':'±25 ppm (-40~+105°C)', 'H':'±50 ppm (-40~+105°C)', 'J':'±100 ppm (-40~+105°C)',
+    'K50':'±50 ppm (-40~+125°C Car Grade)', 'K100':'±100 ppm (-40~+125°C Car Grade)'
+  };
+  const xtalTemp = { 'W':'0~+50°C', 'X':'-10~+60°C', 'Y':'-20~+70°C', 'F':'-30~+70°C', 'G':'-10~+80°C', 'H':'-30~+85°C', 'I':'-40~+85°C', 'J':'-40~+90°C', 'K':'-40~+105°C', 'L':'-40~+125°C', 'M':'-55~+105°C', 'N':'-55~+125°C' };
+  const pkgMap = { '11':'1.6×1.2mm (4-pad)', '21':'2.0×1.6mm (4-pad)', '22':'2.5×2.0mm (4-pad)', '32':'3.2×2.5mm (4-pad)', '53':'5.0×3.2mm (4-pad)', '57':'7.0×5.0mm (4-pad)', '572':'7.0×5.0mm (Tall SMD)', 'SWO':'7.0×5.0mm (4-pad)', '216':'2.0×1.6mm (6-pad)', '226':'2.5×2.0mm (6-pad)', '326':'3.2×2.5mm (6-pad)', '536':'5.0×3.2mm (6-pad)', '576':'7.0×5.0mm (6-pad)', '328':'3.2×2.5mm (8-pad)', '538':'5.0×3.2mm (8-pad)', '578':'7.0×5.0mm (8-pad)', '2012':'2.0×1.2mm (2-pad kHz)', '3215':'3.2×1.5mm (2-pad kHz)', 'MJ':'5.0×3.2mm SMD', 'MQ':'7.0×5.0mm SMD' };
+
+  function setMPN(v) {
+    document.getElementById('mpnInput').value = v;
+    decodeMPN();
+  }
+
+  function renderDecode(title, badge, fields, warn) {
+    let html = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong>${title}</strong><span class="badge ${badge.cls}">${badge.text}</span></div>
+      <div class="decode-grid">` +
+      fields.map(f => `<div class="decode-cell"><div class="lbl">${f[0]}</div><div class="val">${f[1]}</div></div>`).join('') +
+      `</div>` +
+      (warn ? `<div class="callout warn" style="margin:12px 0 0;font-size:13px;"><strong>Schema Note:</strong> ${warn}</div>` : '');
+    document.getElementById('decodeOutput').innerHTML = html;
+  }
+
+  function decodeMPN() {
+    const raw = document.getElementById('mpnInput').value.trim().toUpperCase();
+    let m;
+
+    // 1. OCXO
+    if ((m = raw.match(/^(OC\d{2})([TES])([35])-([0-9.]+)-(\d+)\/([+-]?\d+[+-]\d+)$/))) {
+      return renderDecode('OCXO (Oven Controlled Crystal Oscillator)', {cls:'badge-purple', text:'Family 5 · OCXO'}, [
+        ['Case / Series', m[1]], ['Output Waveform', outMap[m[2]] || m[2]], ['Supply Voltage (Infix)', vddStd[m[3]] || m[3]],
+        ['Frequency', m[4] + ' MHz'], ['Stability', '±' + m[5] + ' ppb'], ['Operating Temp', m[6] + ' °C']
+      ], 'In OCXO, stability is numeric ±ppb and voltage code "3" = +3.3V (differs from TCXO where "3" = +3.0V).');
+    }
+    // 2. TCXO / VCTCXO
+    if ((m = raw.match(/^(V?M(?:ER|E|JF|QN|QF|TF)?\d{2,3})([STPDQC])(18V5|33|28|25|18|50|3|5)-([0-9.]+K?)-([0-9.]+)\/([+-]?\d+[+-]\d+)(?:-(AB))?$/))) {
+      const isVC = m[1].startsWith('V');
+      const warn = m[3] === '3'
+        ? 'Collision alert: In TCXO, voltage code "3" = +3.0V (whereas in XO/VCXO/OCXO, "3" = +3.3V; TCXO uses "33" for +3.3V).'
+        : 'TCXO places Supply Voltage as an INFIX after Holder+Waveform and uses explicit numeric ±ppm and temperature bounds.';
+      return renderDecode((isVC ? 'VCTCXO' : 'TCXO') + ' (Temperature Compensated Crystal Oscillator)', {cls:'badge-blue', text:'Family 4 · TCXO/VCTCXO'}, [
+        ['Type & Holder', m[1] + (isVC ? ' (Voltage Controlled)' : ' (Fixed TCXO)')],
+        ['Output Waveform', outMap[m[2]] || m[2]],
+        ['Supply Voltage (Infix)', vddTcxo[m[3]] || m[3]],
+        ['Frequency', m[4].endsWith('K') ? m[4] + 'Hz' : m[4] + ' MHz'],
+        ['Stability', '±' + m[5] + ' ppm'],
+        ['Operating Temp', m[6] + ' °C' + (m[7] ? ' · Adapter Board (-AB)' : '')]
+      ], warn);
+    }
+    // 3. Monolithic Crystal Filter (MCF)
+    if ((m = raw.match(/^([0-9.]+)(MQ|M)([0-9.]+)([ABCD])(49T|U1|U5)?(?:\/([+-]?\d+[+-]\d+))?$/))) {
+      const poles = {A:'2 Poles', B:'4 Poles', C:'6 Poles', D:'8 Poles'}[m[4]];
+      return renderDecode('Monolithic Crystal Filter (M.C.F.)', {cls:'badge-green', text:'Family 6 · Crystal Filter'}, [
+        ['Center Freq Code', m[1] + ' MHz series'], ['Mount / Series', m[2] === 'MQ' ? '7.0×5.0mm SMD (MQ)' : 'Thru-Hole DIP (' + (m[5]||'DIP') + ')'],
+        ['3 dB Pass Bandwidth', '±' + (parseFloat(m[3])/2) + ' kHz (code ' + m[3] + ')'], ['Poles', poles + ' (' + m[4] + ')'],
+        ['Temp Range', m[6] ? m[6] + ' °C' : '-20°C to +70°C (Std)']
+      ], 'MCF is the only family that puts Center Frequency at position [1] (prefix).');
+    }
+    // 4. SSXO (HM_D)
+    if ((m = raw.match(/^(18V3|25V3|18|25|3)(HM\d{2,3})-([EH])(T?)-([0-9.]+)([BCD])-([CD][0-9.]+)$/))) {
+      return renderDecode('Spread Spectrum Clock Oscillator (SSXO — EMI Reduction)', {cls:'badge-amber', text:'Family 2B · SSXO'}, [
+        ['Supply Voltage', vddStd[m[1]] || m[1]], ['Holder / Pkg', m[2]], ['Stability / Temp', stabOsc[m[3]] || m[3]],
+        ['OE Function', m[4] === 'T' ? 'Pad 1 Output Enable' : 'No OE'], ['Frequency & Group', m[5] + ' MHz (Group ' + m[6] + ')'],
+        ['Spread Profile', (m[7].startsWith('C') ? 'Center Spread ±' : 'Down Spread -') + m[7].slice(1) + '%']
+      ], 'HM_D delivers up to 18 dB EMI reduction—ideal for Medical (IEC 60601) and Automotive (CISPR 25).');
+    }
+    // 5. VCXO
+    if ((m = raw.match(/^(18|25|33|3)(G[PDCQT]?(?:JFN|QN|QF|C[PDCQT]QF)?\d{1,3})-([A-J]|C\d+|F\d+)-(\d+)([MNT])-([0-9.]+)$/))) {
+      const qual = {M:'Maximum', N:'Minimum', T:'Typical (±20%)'}[m[5]];
+      return renderDecode('VCXO (Voltage Controlled Crystal Oscillator)', {cls:'badge-purple', text:'Family 3 · VCXO'}, [
+        ['Supply Voltage', m[1] === '33' ? '+3.3V (p.1 alias)' : (vddStd[m[1]]||m[1])], ['Series & Pkg', m[2]],
+        ['Stability / Temp', stabOsc[m[3]] || m[3]], ['Pulling Range', '±' + m[4] + ' ppm (' + qual + ')'],
+        ['Center Frequency', m[6] + ' MHz']
+      ], 'VCXO uses "G" root prefix and adds Pulling Range + Qualifier (M/N/T) before Frequency.');
+    }
+    // 6. Differential Clock Oscillator (H_K / H_EK / H_JFN)
+    if ((m = raw.match(/^(25V3|18|25|3)H(CL|[PDCQT])(EK|JK|RK|WH|JFN|QN|QF|K)(\d{3})([12])-([A-J]|C\d+|F\d+|J\d+)-([0-9.]+)$/))) {
+      return renderDecode('Differential Clock Oscillator (' + m[3] + ' Series)', {cls:'badge-blue', text:'Family 2C · Diff XO'}, [
+        ['Supply Voltage', vddStd[m[1]] || m[1]], ['Output Logic', outMap[m[2]] || m[2]],
+        ['Architecture', m[3] === 'EK' ? 'EK (Superb Phase Noise — 98 fs typ!)' : (m[3] === 'JFN' ? 'JFN (Quick-Turn 150 fs, up to 2.1 GHz)' : m[3])],
+        ['Package & Pads', pkgMap[m[4]] || m[4]], ['OE Pad', 'Pad #' + m[5]],
+        ['Stability / Temp', stabOsc[m[6]] || m[6]], ['Frequency', m[7] + ' MHz']
+      ], m[3] === 'EK' ? 'Hero Industrial/Medical/Telecom part: 98 fs RMS jitter @ 156.25 MHz, -157 dBc/Hz floor.' : 'Differential XOs append an OE-pad selector digit ("1" or "2") directly after the 3-digit package/pad code.');
+    }
+    // 7. Standard / AEC-Q / Low-V / kHz CMOS Clock Oscillator
+    if ((m = raw.match(/^(12V3|10|12|18|25|3|5)(H(?:UA|JN|TF|Y|U|A)?\d{1,2}|SWO)-([A-J]|K\d+|C\d+|F\d+|J\d+)(T?)-([0-9.]+K?)(-S)?$/))) {
+      const isHY = m[2].startsWith('HY');
+      return renderDecode('CMOS Clock Oscillator' + (isHY ? ' — Car Grade / AEC-Q' : ''), {cls: isHY ? 'badge-green' : 'badge-blue', text:'Family 2A · CMOS XO'}, [
+        ['Supply Voltage', vddStd[m[1]] || m[1]], ['Holder / Series', m[2]],
+        ['Stability / Temp', stabOsc[m[3]] || (m[3].startsWith('K') ? '±' + m[3].slice(1) + ' ppm (-40~+125°C)' : m[3])],
+        ['OE Function', m[4] === 'T' ? 'Output Enable on Pad 1' : 'No Connection on Pad 1'],
+        ['Frequency', m[5].endsWith('K') ? m[5] + 'Hz' : m[5] + ' MHz'],
+        ['Duty Cycle', m[6] ? '50% ± 5% (-S)' : '50% ± 10% (Std)']
+      ], isHY ? 'HY series (-40~+125°C, 150 fs) is Mercury\'s AEC-Q flagship—currently missing from the website Automotive page!' : 'CMOS XO places Supply Voltage as prefix [1] and Frequency last [5].');
+    }
+    // 8. 32.768 kHz Tuning-Fork Crystal
+    if ((m = raw.match(/^(X2012|X3215|T26|T38)-(32\.768K)-([0-9.]+)(?:-(\d+))?$/))) {
+      return renderDecode('32.768 kHz Tuning-Fork Quartz Crystal', {cls:'badge-green', text:'Family 1B · kHz Crystal'}, [
+        ['Holder / Package', pkgMap[m[1].replace(/^X/,'')] || m[1]], ['Frequency', m[2] + 'Hz (XT-Cut)'],
+        ['Load Capacitance', m[3] + ' pF'], ['25°C Tolerance', '±' + (m[4] || '20') + ' ppm' + (m[4] ? '' : ' (Default blank)')]
+      ], 'Blank position [4] defaults to ±20 ppm @ 25°C; use "-10" or "-5" for tighter tolerance.');
+    }
+    // 9. MHz Quartz Crystal
+    if ((m = raw.match(/^(X11|X21|X22|X32|MJ|MQ|M49|ML49|MP4|MP5|MP24|MP25|H49|HUS|HUSL|U1|U5)-([0-9.]+)(A3|A5|B|SL)?-([0-9S]+[VKRGI]?)-(\d+)\/(\d+)([WXYFGHIJKLMN])(?:\/(.+))?$/))) {
+      const cutMap = {'':'AT-Cut Fundamental', 'A3':'AT-Cut 3rd Overtone', 'A5':'AT-Cut 5th Overtone', 'B':'BT-Cut Fundamental', 'SL':'SL-Cut Fundamental'};
+      return renderDecode('Quartz Crystal Unit (Passive Resonator)', {cls:'badge-green', text:'Family 1A · MHz Crystal'}, [
+        ['Holder / Pkg', pkgMap[m[1].replace(/^X/,'')] || m[1]], ['Frequency & Cut', m[2] + ' MHz · ' + cutMap[m[3]||'']],
+        ['Load Cap (CL)', m[4] === 'S' ? 'Series Resonance' : m[4] + ' pF Parallel'],
+        ['25°C Tolerance', '±' + m[5] + ' ppm'], ['Temp Stability', '±' + m[6] + ' ppm over ' + (xtalTemp[m[7]]||m[7]) + ' (Code ' + m[7] + ')'],
+        ['Special Option', m[8] ? m[8] + (m[8].endsWith('R') ? ' (Max ESR Ω)' : '') : 'Standard']
+      ], 'Note: Temp letter codes in Crystals (e.g., F=-30~+70°C, K=-40~+105°C) differ from Oscillator stability codes!');
+    }
+
+    renderDecode('Unrecognized or Custom Part Number Format', {cls:'badge-amber', text:'Check Syntax'}, [
+      ['Input', raw || '(empty)'],
+      ['Tip', 'Try one of the verified example chips above to inspect each family grammar.']
+    ], 'Mercury uses 9 distinct family sub-grammars with no unified single parser—another reason to deploy an official online Part-Number Builder.');
+  }
+
+  // Initial decode on load
+  decodeMPN();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,973 @@
+{
+  "schemaVersion": "1.0.0",
+  "vendor": {
+    "id": "sitime",
+    "name": "SiTime",
+    "fullName": "SiTime Corporation",
+    "aliases": ["SiTime", "SiT", "SITIME"],
+    "technology": "MEMS",
+    "website": "https://www.sitime.com",
+    "headquarters": "Santa Clara, CA, USA",
+    "positioning": "Silicon MEMS timing leader known for programmable 6-decimal frequencies, fast lead times, rugged shock/vibration/g-sensitivity immunity, ultra-small CSP 32kHz oscillators, and Elite Super-TCXOs.",
+    "generalCrossNotes": [
+      "MEMS-to-Quartz Architecture Shift: Mercury quartz resonators deliver lower close-in phase noise, lower unit cost at production volume, and zero MEMS PLL fractional-N spur artifacts.",
+      "Mechanical Height Check: SiTime plastic QFN MEMS packages are typically 0.75 mm max height; Mercury ceramic SMD oscillators are 0.8–1.2 mm max height—verify Z-clearance in slim enclosures.",
+      "Pin 1 Behavior: SiTime parts encode Pin 1 as Output Enable (E), Standby (S), or No Connect (N). Standard Mercury CMOS XOs provide Tri-State Output Enable (OE) on Pin 1.",
+      "Extreme Shock / g-Sensitivity: Where customers chose SiTime specifically for >10,000g shock or <0.1 ppb/g vibration immunity (drones, missiles, heavy vibration), validate quartz g-sensitivity with Mercury FAE before drop-in substitution."
+    ],
+    "decoderType": "sitime"
+  },
+  "series": [
+    {
+      "id": "sitime-sit8008",
+      "series": "SiT8008",
+      "aliases": ["SiT8008B", "SiT8008BI", "SiT8008BC", "SiT8008AI", "SiT8008AC"],
+      "technology": "MEMS",
+      "category": "Clock Oscillator",
+      "subCategory": "Low-Power Programmable CMOS XO",
+      "status": "Active",
+      "frequency": "1 ~ 110 MHz",
+      "freqRangesMHz": [{ "min": 1, "max": 110 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.75 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "7" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.75 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "1" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "2" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 0.75 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "3" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 0.90 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 0.90, "pins": 4, "mountType": "SMD", "vendorCode": "8" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3", "1.8~3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 1500,
+      "powerTyp": "3.6 mA @ 20 MHz, 1.8V",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad std: Pin1=OE/ST/NC, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Programmable 1–110 MHz (6 decimals), FlexEdge drive strength, wide 1.62–3.63V (YY) option",
+      "tags": ["mems", "smd", "cmos", "low-power", "programmable", "quick-turn", "low-cost"],
+      "applications": {
+        "verticals": ["industrial", "consumer", "medical", "telecom"],
+        "subApplications": [
+          "Industrial MCU, SoC & FPGA Reference Clocks",
+          "IIoT Gateways, Smart Building & Edge Sensors",
+          "Portable Medical Monitors & Infusion Pumps",
+          "USB, Ethernet PHY (25/50 MHz) & Embedded Linux Boards",
+          "Storage, SSD & Industrial HMI Displays"
+        ],
+        "targetInterfaces": ["MCU Main Clock", "25/50 MHz RMII/RGMII Ethernet PHY", "USB 2.0/3.0", "SPI / I2C / UART"],
+        "designWinDrivers": "Fast programmable prototype lead times, wide continuous supply voltage (YY), and FlexEdge EMI slew-rate tuning."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["H21", "H22", "H32", "H53", "SWO", "HTF21", "HTF22", "HTF32", "HTF53", "HTF57"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Height delta: SiT8008 is 0.75 mm max; Mercury ceramic H22/H32/H53 are 0.9–1.2 mm max—verify mechanical height clearance.",
+          "If SiT8008 uses continuous supply code 'XX' (2.25–3.63V) or 'YY' (1.62–3.63V), confirm exact board rail (1.8V / 2.5V / 3.3V) for Mercury P/N.",
+          "If SiT8008 uses Standby ('S') mode on Pin 1 for <5 µA sleep, verify OE standby current vs. application sleep budget."
+        ],
+        "mercuryAdvantageInternal": "Mercury H-series delivers substantial BOM cost savings (Tier 1 volume quartz) plus superior close-in phase noise vs. MEMS PLL. Recommend HTF series if customer prioritizes SiTime-like quick-turn programmable samples.",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/mhz-oscillators/sit8008-mems-low-power-oscillator",
+        "localPdf": "sources/sitime/sitime_SiT8008_xo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit8009",
+      "series": "SiT8009",
+      "aliases": ["SiT8009B", "SiT8009BI", "SiT8009BC", "SiT8009AI", "SiT8009AC"],
+      "technology": "MEMS",
+      "category": "Clock Oscillator",
+      "subCategory": "High-Frequency Programmable CMOS XO",
+      "status": "Active",
+      "frequency": "115 ~ 137 MHz",
+      "freqRangesMHz": [{ "min": 115, "max": 137 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.75 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "7" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.75 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "1" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "2" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 0.75 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "3" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 0.90 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 0.90, "pins": 4, "mountType": "SMD", "vendorCode": "8" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3", "1.8~3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 1500,
+      "powerTyp": "4.5 mA @ 125 MHz, 1.8V",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad std: Pin1=OE/ST/NC, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "High-frequency CMOS companion to SiT8008 (115–137 MHz, incl. 125 MHz Gigabit Ethernet)",
+      "tags": ["mems", "smd", "cmos", "high-freq", "programmable", "quick-turn"],
+      "applications": {
+        "verticals": ["telecom", "industrial", "consumer"],
+        "subApplications": [
+          "Gigabit Ethernet MAC/PHY (125 MHz CMOS)",
+          "Industrial Switches, Routers & SmartNICs",
+          "FPGA / ASIC High-Speed Reference Clocks",
+          "Industrial Machine Vision Cameras & Frame Grabbers"
+        ],
+        "targetInterfaces": ["125 MHz GbE RGMII/GMII", "FPGA Reference Clock", "High-Speed CMOS Bus"],
+        "designWinDrivers": "Covers 125 MHz single-ended CMOS in compact 2016–7050 footprints with fast availability."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["H22", "H32", "H53", "SWO", "HTF22", "HTF32", "HTF53", "HTF57"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Mercury H22/H32/H53/SWO cleanly support up to 160 MHz CMOS; note 2016 package H21 max frequency—verify datasheet before using 2016 at >100 MHz.",
+          "Verify Z-height (0.75 mm MEMS vs. 0.9–1.2 mm Mercury ceramic)."
+        ],
+        "mercuryAdvantageInternal": "Direct quartz replacement for 125 MHz Gigabit Ethernet clocks at much lower cost and cleaner phase jitter (<1 ps vs. ~1.5 ps MEMS).",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/mhz-oscillators/sit8009-mems-high-frequency-oscillator",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit1602",
+      "series": "SiT1602",
+      "aliases": ["SiT1602B", "SiT1602BI", "SiT1602BC", "SiT1602AI", "SiT1602AC"],
+      "technology": "MEMS",
+      "category": "Clock Oscillator",
+      "subCategory": "Standard-Frequency Low-Power CMOS XO",
+      "status": "Active",
+      "frequency": "3.57 ~ 77.76 MHz (Standard Frequencies)",
+      "freqRangesMHz": [{ "min": 3.57, "max": 77.76 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.75 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "7" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.75 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "1" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "2" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 0.75 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "3" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 0.90 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 0.90, "pins": 4, "mountType": "SMD", "vendorCode": "8" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3", "1.8~3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 1500,
+      "powerTyp": "3.6 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad std: Pin1=OE/ST/NC, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Standard-frequency cost-optimized version of SiT8008 (common MCU/USB/Ethernet frequencies)",
+      "tags": ["mems", "smd", "cmos", "low-cost", "low-power"],
+      "applications": {
+        "verticals": ["consumer", "industrial", "medical"],
+        "subApplications": [
+          "High-Volume Consumer Electronics & Smart Home Hubs",
+          "USB Audio/Video Controllers & Set-Top Boxes",
+          "Industrial PLC & I/O Modules",
+          "Medical Handheld Diagnostics & Displays"
+        ],
+        "targetInterfaces": ["MCU Clock (8/12/16/24/25/48/50 MHz)", "USB 2.0 (12/24/48 MHz)", "Ethernet (25/50 MHz)"],
+        "designWinDrivers": "Lower-cost standard-frequency MEMS drop-in for quartz XO sockets."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["H21", "H22", "H32", "H53", "SWO"],
+        "defaultPriority": ["low-cost"],
+        "dropInCaveats": [
+          "Drop-in 4-pad footprint match across 2016/2520/3225/5032/7050; verify Z-height (0.75 mm vs. 0.9–1.2 mm)."
+        ],
+        "mercuryAdvantageInternal": "Easiest high-win-rate SiTime cross: SiT1602 only serves standard quartz frequencies, where Mercury H-series beats MEMS on unit price and phase noise.",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/mhz-oscillators/sit1602-mems-standard-frequency-oscillator",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit8208",
+      "series": "SiT8208",
+      "aliases": ["SiT8208A", "SiT8208AI", "SiT8208AC"],
+      "technology": "MEMS",
+      "category": "Clock Oscillator",
+      "subCategory": "Ultra-Performance Low-Jitter CMOS XO",
+      "status": "Active",
+      "frequency": "1 ~ 80 MHz",
+      "freqRangesMHz": [{ "min": 1, "max": 80 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.75 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "1" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "2" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 0.75 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "3" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 0.90 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 0.90, "pins": 4, "mountType": "SMD", "vendorCode": "8" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [10, 20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 500,
+      "powerTyp": "31 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-pad std: Pin1=OE/ST, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "0.5 ps typ RMS phase jitter, ±10 ppm stability option, ultra-performance CMOS",
+      "tags": ["mems", "smd", "cmos", "low-jitter", "low-phase-noise"],
+      "applications": {
+        "verticals": ["telecom", "industrial", "medical"],
+        "subApplications": [
+          "Networking Switches, Baseband & Small Cells",
+          "Medical Ultrasound & High-SNR ADC/DAC Sampling Clocks",
+          "Industrial Test & Measurement Instruments",
+          "Pro Audio & Broadcast Video Synchronization"
+        ],
+        "targetInterfaces": ["High-SNR ADC/DAC Clock", "Ethernet PHY", "Pro Audio MCLK (24.576/49.152 MHz)"],
+        "designWinDrivers": "Tight ±10 ppm stability with 0.5 ps jitter in single-ended CMOS."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HJN22", "HJN32", "HJN53", "HJN57", "H22", "H32", "H53"],
+        "defaultPriority": ["low-jitter"],
+        "dropInCaveats": [
+          "Mercury HJN series covers 0.625–60 MHz ultra-low phase noise CMOS; above 60 MHz use standard H-series or HTQN/HTJFN.",
+          "Check ±10 ppm stability availability over full -40~+85°C (custom code may apply on standard XO)."
+        ],
+        "mercuryAdvantageInternal": "Quartz HJN series offers vastly lower supply current (~5–10 mA vs. 31 mA on SiT8208!) and superior close-in phase noise for ADC/audio designs.",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/mhz-oscillators/sit8208-mems-ultra-performance-oscillator",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit8924",
+      "series": "SiT8924",
+      "aliases": ["SiT8924B", "SiT8924BA", "SiT8924BM", "SiT8924BE", "SiT8925", "SiT8925B", "SiT1618", "SiT1625"],
+      "technology": "MEMS",
+      "category": "Clock Oscillator",
+      "subCategory": "Automotive AEC-Q100 High-Temp CMOS XO",
+      "status": "Active",
+      "frequency": "1 ~ 110 MHz (SiT8925: 115 ~ 137 MHz)",
+      "freqRangesMHz": [{ "min": 1, "max": 110 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.75 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "7" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.75 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "1" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "2" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 0.75 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "3" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 0.90 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 0.90, "pins": 4, "mountType": "SMD", "vendorCode": "8" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3", "1.8~3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [20, 25, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -55,
+      "maxTempC": 125,
+      "jitterFsTyp": 1500,
+      "powerTyp": "4.2 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q100 Grade 1 (-40~+125°C; Grade 0 +150°C option on select variants)",
+      "pinout": "4-pad std: Pin1=OE/ST/NC, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "AEC-Q100 automotive CMOS XO, -40~+125°C (Grade 1) and -55~+125°C extended options",
+      "tags": ["mems", "smd", "cmos", "automotive", "aec-q", "125c", "105c"],
+      "applications": {
+        "verticals": ["automotive", "industrial"],
+        "subApplications": [
+          "Automotive ADAS Cameras, Radar & Sensor Fusion ECUs",
+          "EV Battery Management Systems (BMS) & Traction Inverters",
+          "CAN-FD, LIN & Automotive Body Control Modules",
+          "In-Vehicle Infotainment (IVI) & Telematics T-Box",
+          "Harsh-Environment Industrial & Oil/Gas Downhole Controls"
+        ],
+        "targetInterfaces": ["Automotive MCU Clock", "CAN-FD (20/40 MHz)", "100BASE-T1 Automotive Ethernet (25 MHz)", "FPD-Link / GMSL SerDes"],
+        "designWinDrivers": "AEC-Q100 Grade 1 (+125°C) qualification and vibration immunity for automotive ECUs."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HY22", "HY32", "HY53", "HY57"],
+        "defaultPriority": ["aec-q", "125c"],
+        "dropInCaveats": [
+          "Mercury Car-Grade HY series (IATF 16949) covers 1.25–50 MHz (verify >50 MHz requirement with Mercury factory) in 2520/3225/5032/7050 (no 2016 HY series in standard catalog).",
+          "If SiT8924 is ordered at Grade 0 (+150°C) or >50 MHz at +125°C, flag as Spec-Gap and request Mercury Factory Engineering review.",
+          "Mercury HY delivers 150 fs typ jitter—10x cleaner than SiT8924 (~1.5 ps) for ADAS/Ethernet!"
+        ],
+        "mercuryAdvantageInternal": "Huge differentiator: Mercury HY22/HY32/HY53/HY57 is IATF 16949 Car-Grade (-40~+125°C) with 150 fs RMS jitter and -161 dBc/Hz phase noise—dramatically cleaner than SiT8924 MEMS for automotive Ethernet & ADAS cameras.",
+        "knownGapConditions": ["maxTempC > 125 (Grade 0 +150°C)", "dimCode == 2016 for +125°C AEC-Q", "freqMHz > 50 for standard HY catalog"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/automotive-oscillators/sit8924-automotive-oscillator",
+        "localPdf": "sources/sitime/sitime_SiT8924_auto_xo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit2018",
+      "series": "SiT2018",
+      "aliases": ["SiT2018B", "SiT2019", "SiT2024", "SiT2025"],
+      "technology": "MEMS",
+      "category": "Clock Oscillator",
+      "subCategory": "Automotive SOT23-5 Leaded CMOS XO",
+      "status": "Active",
+      "frequency": "1 ~ 110 MHz",
+      "freqRangesMHz": [{ "min": 1, "max": 110 }],
+      "packages": [
+        { "dimCode": "SOT23-5", "dimensions": "2.9 x 2.8 (H: 1.45 mm) SOT23-5", "lengthMm": 2.9, "widthMm": 2.8, "heightMm": 1.45, "pins": 5, "mountType": "SOT23-5", "vendorCode": "S" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 1500,
+      "powerTyp": "3.8 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q100 Grade 1 (-40~+125°C)",
+      "pinout": "5-pin SOT23-5 leaded gull-wing package (AOI inspectable solder joints)",
+      "keyFeatures": "SOT23-5 leaded package for automotive board-level solder-joint reliability & AOI inspection",
+      "tags": ["mems", "cmos", "automotive", "aec-q", "125c", "sot23"],
+      "applications": {
+        "verticals": ["automotive", "industrial"],
+        "subApplications": [
+          "Automotive Under-Hood & Chassis ECUs Requiring AOI Solder Inspection",
+          "EV Powertrain & On-Board Chargers (OBC)",
+          "Heavy Machinery & Railway Vibration-Intense Controllers"
+        ],
+        "targetInterfaces": ["Automotive MCU Clock", "CAN-FD", "Safety-Critical ECU"],
+        "designWinDrivers": "SOT23-5 gull-wing leads absorb PCB thermal flexing and allow optical AOI inspection."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HY22", "HY32"],
+        "defaultPriority": ["aec-q", "125c"],
+        "dropInCaveats": [
+          "FOOTPRINT MISMATCH (Spec-Gap): SiT2018 uses a 5-pin SOT23-5 leaded package. Mercury does not manufacture SOT23-5 oscillators—requires PCB layout change to 4-pad SMD ceramic (HY22 2520 or HY32 3225)."
+        ],
+        "mercuryAdvantageInternal": "Honest mechanical gap on existing PCBs (SOT23-5). Position HY22/HY32 (150 fs, IATF 16949) for next-gen board spins where 4-pad SMD saves BOM cost and improves jitter 10x.",
+        "knownGapConditions": ["SOT23-5 leaded footprint (no drop-in; PCB redesign required)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/automotive-oscillators/sit2018-sot23-oscillator",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit9501",
+      "series": "SiT9501",
+      "aliases": ["SiT9501A", "SiT9501AI", "SiT9505", "SiT9507", "SiT95141"],
+      "technology": "MEMS",
+      "category": "Clock Oscillator",
+      "subCategory": "Ultra-Low Jitter Differential XO (70 fs)",
+      "status": "Active",
+      "frequency": "25 ~ 644.53125 MHz",
+      "freqRangesMHz": [{ "min": 25, "max": 644.53125 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.75 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.75, "pins": 6, "mountType": "SMD", "vendorCode": "P" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.75 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.75, "pins": 6, "mountType": "SMD", "vendorCode": "A" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.75, "pins": 6, "mountType": "SMD", "vendorCode": "B" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.3"],
+      "outputs": ["LVPECL", "LVDS", "HCSL", "LPHCSL"],
+      "stabilityPpmOptions": [20, 25, 30, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": 70,
+      "powerTyp": "32 mA typ (FlexSwing / LPHCSL)",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "6-pad differential: Pin1=OE/NC, Pin2=NC/OE, Pin3=GND, Pin4=OUT+, Pin5=OUT-, Pin6=VDD",
+      "keyFeatures": "70 fs typ RMS jitter (12kHz–20MHz), ultra-compact 2016/2520/3225, LVPECL/LVDS/HCSL/LPHCSL/FlexSwing",
+      "tags": ["mems", "smd", "differential", "ultra-low-jitter", "high-freq", "105c", "telecom", "industrial"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "100G / 200G / 400G / 800G Optical Transceivers (QSFP-DD / OSFP)",
+          "Data Center Switches, AI Accelerator Interconnects & SmartNICs",
+          "PCIe Gen 4 / Gen 5 / Gen 6 Reference Clocks",
+          "5G Fronthaul / Backhaul & Deterministic TSN Industrial Ethernet"
+        ],
+        "targetInterfaces": ["156.25 / 312.5 MHz 100G–800G SerDes", "100 MHz PCIe Gen 4/5/6", "25/50/100GbE Switch ASIC"],
+        "designWinDrivers": "70 fs ultra-low jitter in tiny 2016/2520 optical-module footprints with low-power FlexSwing/LPHCSL."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HDEK226", "HDEK326", "HPEK226", "HPEK326", "HCEK226", "HCEK326", "HCLK226", "HCLK326", "HDWH216", "HPWH216", "HDJFN328", "HPJFN328"],
+        "defaultPriority": ["ultra-low-jitter"],
+        "dropInCaveats": [
+          "Jitter delta: SiT9501 is 70 fs typ; Mercury flagship H_EK series is 98 fs typ (-157 dBc/Hz floor, up to +105°C)—meets 100G/400G/PCIe Gen5 margins, verify strict <80 fs 800G PAM4 budgets.",
+          "2016 footprint: Mercury offers HPWH216/HDWH216 (156–312 MHz, -40~+85°C); for 2520/3225 up to +105°C use H_EK226/326.",
+          "FlexSwing proprietary swing: if customer uses FlexSwing, cross to Mercury LVDS or LPHCSL (HCLK series, 11 mA typ, no external load resistors)."
+        ],
+        "mercuryAdvantageInternal": "Mercury H_EK (98 fs, -157 dBc/Hz, +105°C) + HCLK (11 mA LPHCSL) offer strong cost/supply resilience (Taiwan factory) against SiT9501 in 2520/3225 Ethernet, SmartNIC & PCIe Gen4/5 sockets.",
+        "knownGapConditions": ["Strict <80 fs jitter budget (800G optical)", "2016 package with +105°C or LPHCSL/HCSL"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/differential-oscillators/sit9501",
+        "localPdf": "sources/sitime/sitime_SiT9501_diff_xo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit9365",
+      "series": "SiT9365",
+      "aliases": ["SiT9365A", "SiT9365AI", "SiT9366", "SiT9367", "SiT9375", "SiT9377"],
+      "technology": "MEMS",
+      "category": "Clock Oscillator",
+      "subCategory": "Elite Low-Jitter Differential XO (230 fs)",
+      "status": "Active",
+      "frequency": "25 ~ 325 MHz (SiT9366/9367 up to 725 MHz)",
+      "freqRangesMHz": [{ "min": 25, "max": 325 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.75, "pins": 6, "mountType": "SMD", "vendorCode": "B" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 0.75 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 0.75, "pins": 6, "mountType": "SMD", "vendorCode": "C" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 0.90 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 0.90, "pins": 6, "mountType": "SMD", "vendorCode": "E" }
+      ],
+      "voltages": ["2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["LVPECL", "LVDS", "HCSL"],
+      "stabilityPpmOptions": [10, 20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": 230,
+      "powerTyp": "42 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "6-pad differential: Pin1=OE, Pin2=NC, Pin3=GND, Pin4=OUT+, Pin5=OUT-, Pin6=VDD",
+      "keyFeatures": "230 fs typ RMS phase jitter, ±10 ppm stability option, high PSNR, -40~+105°C",
+      "tags": ["mems", "smd", "differential", "ultra-low-jitter", "high-freq", "105c", "telecom", "industrial"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "10G / 25G / 40G / 100G Ethernet Switches & Routers",
+          "5G Base Stations, RRH & Optical Line Cards",
+          "Enterprise Servers, PCIe Gen 3/4/5 & Storage Arrays",
+          "Industrial EtherCAT / TSN High-Speed Networking"
+        ],
+        "targetInterfaces": ["156.25 MHz 10G/100GbE", "100 MHz PCIe", "125 / 200 / 312.5 MHz SerDes"],
+        "designWinDrivers": "230 fs jitter + -40~+105°C + ±10 ppm stability in standard 3225/5032/7050 6-pad footprints."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HDEK326", "HDEK536", "HDEK576", "HPEK326", "HPEK536", "HPEK576", "HCEK326", "HCEK536", "HCEK576", "HDJFN328", "HPJFN328", "HCJFN328"],
+        "defaultPriority": ["ultra-low-jitter"],
+        "dropInCaveats": [
+          "Mercury H_EK (98 fs) and H_JFN (150 fs) BOTH outperform SiT9365 (230 fs) on RMS phase jitter!",
+          "Verify OE pin (Pin 1 vs Pin 2) and exact height (0.75 mm MEMS vs 1.0–1.4 mm Mercury ceramic)."
+        ],
+        "mercuryAdvantageInternal": "OUTPERFORMANCE CROSS: Mercury H_EK (98 fs) delivers more than 2x lower jitter than SiT9365 (230 fs) at -40~+105°C, and H_JFN (150 fs) matches SiTime's quick-turn advantage with Next-Day prototyping!",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/differential-oscillators/sit9365",
+        "localPdf": "sources/sitime/sitime_SiT9365_diff_xo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit9120",
+      "series": "SiT9120",
+      "aliases": ["SiT9120A", "SiT9120AC", "SiT9120AI", "SiT9121", "SiT9102"],
+      "technology": "MEMS",
+      "category": "Clock Oscillator",
+      "subCategory": "Standard Differential XO (600 fs)",
+      "status": "Active",
+      "frequency": "25 ~ 212.5 MHz (SiT9121: 220 ~ 625 MHz)",
+      "freqRangesMHz": [{ "min": 25, "max": 212.5 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.75, "pins": 6, "mountType": "SMD", "vendorCode": "1" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 0.75 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 0.75, "pins": 6, "mountType": "SMD", "vendorCode": "2" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 0.90 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 0.90, "pins": 6, "mountType": "SMD", "vendorCode": "3" }
+      ],
+      "voltages": ["2.5", "3.3"],
+      "outputs": ["LVPECL", "LVDS"],
+      "stabilityPpmOptions": [10, 20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 600,
+      "powerTyp": "55 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "6-pad differential: Pin1=OE, Pin2=NC, Pin3=GND, Pin4=OUT+, Pin5=OUT-, Pin6=VDD",
+      "keyFeatures": "Workhorse 0.6 ps RMS jitter LVPECL/LVDS differential oscillator in 3225/5032/7050",
+      "tags": ["mems", "smd", "differential", "low-jitter", "high-freq", "telecom", "industrial"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "10GbE Networking, Fibre Channel & SONET/SDH",
+          "PCIe & SATA Storage Controllers",
+          "Industrial FPGA High-Speed Transceivers",
+          "Video Broadcast & Medical Imaging Data Links"
+        ],
+        "targetInterfaces": ["100/125/156.25/200 MHz LVDS/LVPECL", "FPGA GTY/GTX Ref Clock", "10GbE"],
+        "designWinDrivers": "Broadly deployed legacy & mainstream differential MEMS XO with 0.6 ps jitter."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HDK326", "HDK536", "HDK576", "HPK326", "HPK536", "HPK576", "HDQN326", "HPQN326", "HDEK326", "HPEK326"],
+        "defaultPriority": ["low-jitter"],
+        "dropInCaveats": [
+          "Standard 6-pad differential footprint (3225/5032/7050); confirm OE polarity and Pin 1 vs Pin 2 assignment."
+        ],
+        "mercuryAdvantageInternal": "Easy win: Mercury HDK/HPK and HDQN/HPQN (0.6 ps) match or beat SiT9120 on price, while H_EK (98 fs) upgrades jitter 6x in the exact same footprint.",
+        "knownGapConditions": []
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/differential-oscillators/sit9120",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit9396",
+      "series": "SiT9396",
+      "aliases": ["SiT9396A", "SiT9397"],
+      "technology": "MEMS",
+      "category": "Clock Oscillator",
+      "subCategory": "Automotive AEC-Q100 Differential XO",
+      "status": "Active",
+      "frequency": "1 ~ 220 MHz (SiT9397: 220 ~ 725 MHz)",
+      "freqRangesMHz": [{ "min": 1, "max": 220 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.75, "pins": 6, "mountType": "SMD", "vendorCode": "B" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 0.90 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 0.90, "pins": 6, "mountType": "SMD", "vendorCode": "E" }
+      ],
+      "voltages": ["2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["LVPECL", "LVDS", "HCSL"],
+      "stabilityPpmOptions": [20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 125,
+      "jitterFsTyp": 150,
+      "powerTyp": "42 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "AEC-Q100 Grade 1 (-40~+125°C)",
+      "pinout": "6-pad differential: Pin1=OE, Pin2=NC, Pin3=GND, Pin4=OUT+, Pin5=OUT-, Pin6=VDD",
+      "keyFeatures": "AEC-Q100 Grade 1 (-40~+125°C) low-jitter (150 fs) differential oscillator for ADAS & Automotive Ethernet",
+      "tags": ["mems", "smd", "differential", "ultra-low-jitter", "automotive", "aec-q", "125c"],
+      "applications": {
+        "verticals": ["automotive"],
+        "subApplications": [
+          "ADAS Domain Controllers & Autonomous Driving Compute",
+          "Multi-Gigabit Automotive Ethernet (1000BASE-T1 / MultiGBASE-T1)",
+          "Automotive PCIe Gen 4/5 & LiDAR/Radar Sensor Fusion"
+        ],
+        "targetInterfaces": ["100 MHz Automotive PCIe", "156.25 MHz Multi-GbE", "ADAS SerDes"],
+        "designWinDrivers": "Combines 150 fs differential jitter with AEC-Q100 Grade 1 (+125°C)."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HDEK326", "HPEK326", "HCEK326", "HDEK576", "HPEK576", "HCEK576"],
+        "defaultPriority": ["ultra-low-jitter", "105c"],
+        "dropInCaveats": [
+          "SPEC-GAP WARNING: Mercury's ultra-low jitter differential H_EK (98 fs) and H_JFN (150 fs) standard catalog max temperature is +105°C (Grade 2), not +125°C (Grade 1) AEC-Q. If cabin/compute operates ≤+105°C, H_EK is a superior 98 fs drop-in; for strict +125°C AEC-Q100 Grade 1, request Mercury factory qualification."
+        ],
+        "mercuryAdvantageInternal": "Honest portfolio gap at +125°C differential AEC-Q. If customer's actual ambient is ≤+105°C (many ADAS cabin domain controllers), pitch H_EK (98 fs vs 150 fs) backed by IATF 16949.",
+        "knownGapConditions": ["+125°C Grade 1 Differential AEC-Q100 (Mercury diff max catalog is +105°C)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/automotive-oscillators/sit9396-automotive-differential-oscillator",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit9005",
+      "series": "SiT9005",
+      "aliases": ["SiT9005A", "SiT9005AI", "SiT9005AC", "SiT9001", "SiT9002", "SiT9025"],
+      "technology": "MEMS",
+      "category": "Clock Oscillator",
+      "subCategory": "Spread Spectrum EMI-Reduction XO (SSXO)",
+      "status": "Active",
+      "frequency": "1 ~ 141 MHz",
+      "freqRangesMHz": [{ "min": 1, "max": 141 }],
+      "packages": [
+        { "dimCode": "2016", "dimensions": "2.0 x 1.6 (H: 0.75 mm)", "lengthMm": 2.0, "widthMm": 1.6, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "7" },
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.75 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "1" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "2" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3", "1.8~3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [20, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "5.5 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": "SiT9025 variant is AEC-Q100 (-40~+125°C)",
+      "pinout": "4-pad std: Pin1=OE/ST/SS_CTRL, Pin2=GND, Pin3=OUT, Pin4=VDD",
+      "keyFeatures": "Center/Down spread spectrum (±0.125% to ±2.0% center, -0.25% to -4.0% down) + FlexEdge slew control for EMI reduction",
+      "tags": ["mems", "smd", "cmos", "ssxo", "emi-reduction", "medical", "automotive", "industrial"],
+      "applications": {
+        "verticals": ["medical", "automotive", "industrial", "consumer"],
+        "subApplications": [
+          "Medical Bedside Monitors & Diagnostic Systems Passing IEC 60601-1-2 EMC",
+          "Automotive In-Cabin Displays, Cameras & Infotainment (CISPR 25)",
+          "Industrial Touch Panels, Printers, Scanners & POS Terminals",
+          "PCIe / LVDS Display Bridge Clock EMI Remediation without PCB Respin"
+        ],
+        "targetInterfaces": ["LCD/Display Pixel Clock", "Camera Sensor Clock", "MCU/Bus Clock Failing FCC/CE/CISPR 25"],
+        "designWinDrivers": "Drop-in EMI peak reduction to pass FCC Class B / CISPR 25 / IEC 60601-1-2 without shielding."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HM22_D", "HM32_D", "HM53_D", "HM572_D"],
+        "defaultPriority": ["emi-reduction"],
+        "dropInCaveats": [
+          "Mercury HM_D SSXO covers 2520/3225/5032/7050 up to +105°C with up to 18 dB EMI drop and ±0.0625% to ±2.0% spread (no 2016 SSXO in catalog).",
+          "Match exact Center (C) vs. Down (D) spread profile and percentage to prevent downstream PLL unlock."
+        ],
+        "mercuryAdvantageInternal": "Great match! Mercury HM_D series supports -40~+105°C (beating SiT9005's +85°C!), wide 1.8~3.3V, and 18 dB EMI drop at lower cost. Note SiT9025 automotive variant goes to +125°C.",
+        "knownGapConditions": ["2016 SSXO footprint", "SiT9025 +125°C Grade 1"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/spread-spectrum-oscillators/sit9005",
+        "localPdf": "sources/sitime/sitime_SiT9005_ssxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit1532",
+      "series": "SiT1532",
+      "aliases": ["SiT1532A", "SiT1533", "SiT1534", "SiT1572"],
+      "technology": "MEMS",
+      "category": "Clock Oscillator",
+      "subCategory": "Ultra-Low-Power 32.768 kHz MEMS XO",
+      "status": "Active",
+      "frequency": "32.768 kHz",
+      "freqRangesMHz": [{ "min": 0.032768, "max": 0.032768 }],
+      "packages": [
+        { "dimCode": "CSP1508", "dimensions": "1.5 x 0.8 (H: 0.55 mm) CSP", "lengthMm": 1.5, "widthMm": 0.8, "heightMm": 0.55, "pins": 4, "mountType": "CSP", "vendorCode": "U" },
+        { "dimCode": "2012", "dimensions": "2.0 x 1.2 (H: 0.60 mm) SMD", "lengthMm": 2.0, "widthMm": 1.2, "heightMm": 0.60, "pins": 4, "mountType": "SMD", "vendorCode": "H" }
+      ],
+      "voltages": ["1.2", "1.8", "2.5", "3.0", "3.3", "1.2~3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [20, 75, 100],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "0.99 µA typ @ 1.8V",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-ball CSP (1.5x0.8mm) or 4-pad 2012 SMD (SiT1533)",
+      "keyFeatures": "Sub-1 µA ultra-low current, NanoDrive reduced-swing output, tiny 1.5×0.8 mm CSP footprint",
+      "tags": ["mems", "32.768khz", "rtc", "ultra-low-power", "low-power", "wearable", "medical", "miniature"],
+      "applications": {
+        "verticals": ["medical", "consumer", "industrial"],
+        "subApplications": [
+          "Medical Wearables, ECG Patches, CGM & Hearing Aids",
+          "Smartwatches, Fitness Trackers & Hearables",
+          "Battery-Powered IIoT Nodes, BLE/LoRa Sleep Clocks & Asset Trackers",
+          "Smart Utility Meters (Water/Gas/Electric RTC)"
+        ],
+        "targetInterfaces": ["32.768 kHz RTC Sleep Clock", "BLE / Zigbee / LoRa Low-Power Wakeup"],
+        "designWinDrivers": "Replaces 32 kHz tuning-fork crystal + load caps with sub-1 µA tiny CSP active clock."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["HUA22", "HUA32", "ME21T", "MER32T", "X2012", "X3215"],
+        "defaultPriority": ["low-power"],
+        "dropInCaveats": [
+          "FOOTPRINT & CURRENT DELTA: SiT1532 uses a 1.5×0.8 mm CSP (0.99 µA). Mercury's smallest 32.768 kHz active oscillators are ME21T (2.1×1.3 mm D-TCXO, ±5 ppm!) and HUA22 (2.5×2.0 mm, 6 µA @ 1.2V, up to +105°C), or MER32T (3.2×2.5 mm, 0.8 µA typ D-TCXO!).",
+          "If customer used NanoDrive reduced output swing, verify MCU XIN input threshold against full-swing CMOS."
+        ],
+        "mercuryAdvantageInternal": "If PCB space permits 3225, Mercury MER32T actually BEATS SiT1532 on BOTH current (0.8 µA vs 0.99 µA!) AND accuracy (±5 ppm D-TCXO vs ±75–100 ppm over temp!) while supporting 1.8–5.0V!",
+        "knownGapConditions": ["1.5×0.8 mm CSP footprint (requires PCB redesign to 2012/2520/3225)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/32-khz-oscillators/sit1532",
+        "localPdf": "sources/sitime/sitime_SiT1532_32khz_xo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit1552",
+      "series": "SiT1552",
+      "aliases": ["SiT1552A", "SiT1566", "SiT1568", "SiT1580", "SiT1581"],
+      "technology": "MEMS",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "Ultra-Low-Power 32.768 kHz µPower TCXO",
+      "status": "Active",
+      "frequency": "32.768 kHz",
+      "freqRangesMHz": [{ "min": 0.032768, "max": 0.032768 }],
+      "packages": [
+        { "dimCode": "CSP1508", "dimensions": "1.5 x 0.8 (H: 0.55 mm) CSP", "lengthMm": 1.5, "widthMm": 0.8, "heightMm": 0.55, "pins": 4, "mountType": "CSP", "vendorCode": "U" }
+      ],
+      "voltages": ["1.8", "2.5", "3.0", "3.3", "1.8~3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [5, 10, 20],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": null,
+      "powerTyp": "1.0 µA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": null,
+      "aecQ": null,
+      "pinout": "4-ball CSP (1.5×0.8 mm)",
+      "keyFeatures": "±5 ppm over -40~+85°C 32.768 kHz TCXO at ~1.0 µA in 1.5×0.8 mm CSP",
+      "tags": ["mems", "32.768khz", "tcxo", "rtc", "ultra-low-power", "low-power", "medical", "wearable", "industrial"],
+      "applications": {
+        "verticals": ["medical", "industrial", "consumer"],
+        "subApplications": [
+          "Smart Electric/Gas/Water Meters Requiring ±5 ppm Billing Timekeeping",
+          "Medical Wearables & Clinical Patch Timestamping",
+          "NB-IoT / LoRaWAN / BLE Sleep-Window Precision Sync"
+        ],
+        "targetInterfaces": ["Precision 32.768 kHz RTC", "Low-Power Radio Sleep Timer"],
+        "designWinDrivers": "±5 ppm over full industrial temp at 1 µA eliminates tuning-fork parabolic temperature drift (-160 ppm at extremes)."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["MER32T", "ME21T", "ME32T"],
+        "defaultPriority": ["low-power"],
+        "dropInCaveats": [
+          "FOOTPRINT MISMATCH: SiT1552 is 1.5×0.8 mm CSP; Mercury equivalents are ceramic SMD ME21T (2.1×1.3 mm) and MER32T (3.2×2.5 mm, 0.8 µA typ, ±5.0 ppm, 1.8–5.0V).",
+          "Electrical spec is a 100% match or upgrade (±5 ppm, 0.8 µA on MER32T); requires SMD pad layout."
+        ],
+        "mercuryAdvantageInternal": "Mercury MER32T matches ±5 ppm (-40~+85°C) with LOWER current (0.8 µA vs 1.0 µA) and wider 1.8~5.0V supply—ideal for smart meters & medical monitors where CSP isn't mandatory.",
+        "knownGapConditions": ["1.5×0.8 mm CSP footprint (requires PCB redesign to 2012/3225)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/32-khz-oscillators/sit1552",
+        "localPdf": "sources/sitime/sitime_SiT1552_32khz_tcxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit3808",
+      "series": "SiT3808",
+      "aliases": ["SiT3808A", "SiT3808AI", "SiT3808AC", "SiT3809", "SiT3809A"],
+      "technology": "MEMS",
+      "category": "VCXO",
+      "subCategory": "Programmable CMOS MEMS VCXO",
+      "status": "Active",
+      "frequency": "1 ~ 80 MHz (SiT3809: 80 ~ 220 MHz)",
+      "freqRangesMHz": [{ "min": 1, "max": 80 }],
+      "packages": [
+        { "dimCode": "2520", "dimensions": "2.5 x 2.0 (H: 0.75 mm)", "lengthMm": 2.5, "widthMm": 2.0, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "1" },
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.75, "pins": 4, "mountType": "SMD", "vendorCode": "2" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 0.75 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 0.75, "pins": 6, "mountType": "SMD", "vendorCode": "3" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 0.90 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 0.90, "pins": 6, "mountType": "SMD", "vendorCode": "8" }
+      ],
+      "voltages": ["1.8", "2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["CMOS"],
+      "stabilityPpmOptions": [10, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 500,
+      "powerTyp": "35 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±25 to ±1600 ppm (Kv linearity <=1%)",
+      "aecQ": null,
+      "pinout": "4-pad (2520/3225: Pin1=Vc) or 6-pad (5032/7050: Pin1=Vc, Pin2=OE)",
+      "keyFeatures": "Wide programmable pull range (±25 to ±1600 ppm), <1% Kv linearity, 0.5 ps jitter",
+      "tags": ["mems", "smd", "vcxo", "cmos", "pll", "low-jitter"],
+      "applications": {
+        "verticals": ["telecom", "industrial", "consumer"],
+        "subApplications": [
+          "Broadcast Video Genlock & Pro Audio Clock Recovery (27 MHz / 24.576 MHz)",
+          "Telecom PLL Synchronization & xDSL / GPON CPE",
+          "Industrial RF Modems & Test Instrumentation",
+          "Set-Top Box & Studio Video Timing"
+        ],
+        "targetInterfaces": ["Analog PLL Loop Filter (Vc)", "Broadcast 27/74.25 MHz Video", "Audio MCLK Recovery"],
+        "designWinDrivers": "Ultra-wide pull range (up to ±1600 ppm) and linear Kv slope."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["G226", "G326", "G536", "G576", "GTQN326", "GTQN536", "GTQN576", "GTJFN538", "GTJFN578"],
+        "defaultPriority": ["low-jitter"],
+        "dropInCaveats": [
+          "Pull Range Check: Quartz VCXOs (Mercury G/GTQN/GTJFN) typically support ±50 to ±200 ppm APR. If SiT3808 is configured for ultra-wide pull (±400 to ±1600 ppm), flag as Spec-Gap!",
+          "Pin Count Check: SiT3808 2520/3225 can be 4-pad, whereas Mercury G226/G326/GTQN326 are 6-pad SMD—verify PCB footprint.",
+          "Above 50 MHz CMOS, use Mercury GTQN (10–250 MHz, 0.6 ps) or GTJFN (15–250 MHz, 150 fs)."
+        ],
+        "mercuryAdvantageInternal": "For standard ±50 to ±150 ppm pull requirements, Mercury quartz VCXOs (G/GTQN/GTJFN) offer dramatically lower power and cleaner close-in phase noise (GTJFN: 150 fs vs 500 fs!).",
+        "knownGapConditions": ["Ultra-wide pull range > ±200 ppm", "4-pad 2520/3225 VCXO footprint (Mercury VCXOs are 6-pad)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/vcxo/sit3808",
+        "localPdf": "sources/sitime/sitime_SiT3808_vcxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit3821",
+      "series": "SiT3821",
+      "aliases": ["SiT3821A", "SiT3822", "SiT3921", "SiT3922"],
+      "technology": "MEMS",
+      "category": "VCXO",
+      "subCategory": "High-Frequency Differential MEMS VCXO",
+      "status": "Active",
+      "frequency": "1 ~ 220 MHz (SiT3822: 220 ~ 625 MHz)",
+      "freqRangesMHz": [{ "min": 1, "max": 625 }],
+      "packages": [
+        { "dimCode": "3225", "dimensions": "3.2 x 2.5 (H: 0.75 mm)", "lengthMm": 3.2, "widthMm": 2.5, "heightMm": 0.75, "pins": 6, "mountType": "SMD", "vendorCode": "1" },
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 0.75 mm)", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 0.75, "pins": 6, "mountType": "SMD", "vendorCode": "2" },
+        { "dimCode": "7050", "dimensions": "7.0 x 5.0 (H: 0.90 mm)", "lengthMm": 7.0, "widthMm": 5.0, "heightMm": 0.90, "pins": 6, "mountType": "SMD", "vendorCode": "3" }
+      ],
+      "voltages": ["2.5", "3.3"],
+      "outputs": ["LVPECL", "LVDS"],
+      "stabilityPpmOptions": [10, 25, 50],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 85,
+      "jitterFsTyp": 600,
+      "powerTyp": "55 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±25 to ±1600 ppm",
+      "aecQ": null,
+      "pinout": "6-pad differential VCXO: Pin1=Vc, Pin2=OE/NC, Pin3=GND, Pin4=OUT+, Pin5=OUT-, Pin6=VDD",
+      "keyFeatures": "High-frequency LVPECL/LVDS VCXO with wide pull range and 0.6 ps typ jitter",
+      "tags": ["mems", "smd", "vcxo", "differential", "low-jitter", "high-freq", "telecom"],
+      "applications": {
+        "verticals": ["telecom", "industrial"],
+        "subApplications": [
+          "Optical Transport (OTN), SONET/SDH & 10G/100G Line Cards",
+          "SyncE / IEEE 1588 Clock Recovery PLLs",
+          "4K/8K SDI Broadcast Video Timing (148.5 / 148.35 MHz)",
+          "RF / Microwave Synthesizer Reference Loops"
+        ],
+        "targetInterfaces": ["155.52 / 156.25 / 622.08 MHz OTN/SONET", "148.5 MHz 12G-SDI", "Differential PLL Loop"],
+        "designWinDrivers": "High-frequency differential VCXO with programmable pull range up to 625 MHz."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["GDQN326", "GDQN536", "GDQN576", "GPQN326", "GPQN536", "GPQN576", "GDJFN538", "GDJFN578", "GPJFN538", "GPJFN578"],
+        "defaultPriority": ["ultra-low-jitter"],
+        "dropInCaveats": [
+          "Mercury GDQN/GPQN (0.6 ps, 10–1500 MHz, 3225/5032/7050) and GDJFN/GPJFN (150 fs, 15–2100 MHz, Next-Day!) are strong drop-in matches for ±50 to ±200 ppm pull ranges.",
+          "If SiT3821 uses >±200 ppm pull range or SiT3921 I2C digital pull, flag as Spec-Gap."
+        ],
+        "mercuryAdvantageInternal": "SUPERIOR CROSS: Mercury G_JFN delivers 150 fs jitter (4x better than SiT3821's 600 fs!) up to 2,100 MHz with Next-Day samples.",
+        "knownGapConditions": ["Pull range > ±200 ppm", "SiT3921/3922 I2C digital pull (DCXO)"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/vcxo/sit3821",
+        "localPdf": null,
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit5156",
+      "series": "SiT5156",
+      "aliases": ["SiT5155", "SiT5157", "SiT5156A", "SiT5156AI"],
+      "technology": "MEMS",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "Elite Platform Super-TCXO (±0.5 to ±2.5 ppm)",
+      "status": "Active",
+      "frequency": "1 ~ 60 MHz (SiT5157: 60 ~ 220 MHz)",
+      "freqRangesMHz": [{ "min": 1, "max": 60 }],
+      "packages": [
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 0.80 mm) 10-pad", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 0.80, "pins": 10, "mountType": "SMD", "vendorCode": "F" }
+      ],
+      "voltages": ["2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["Clipped Sine Wave", "CMOS"],
+      "stabilityPpmOptions": [0.5, 1.0, 2.5],
+      "stabilityPpbOptions": [],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": null,
+      "powerTyp": "31 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±6.25 to ±3200 ppm (VCTCXO / I2C DCTCXO)",
+      "aecQ": null,
+      "pinout": "10-pad 5.0×3.2 mm (compatible with 4-pad 5032 footprint via corner pads; supports optional I2C DCTCXO)",
+      "keyFeatures": "DualMEMS + TurboCompensation, ±0.5–2.5 ppm over -40~+105°C, ±15 ppb/°C thermal slope, airflow/vibration resistant",
+      "tags": ["mems", "smd", "tcxo", "vctcxo", "105c", "telecom", "industrial", "gnss", "ptp"],
+      "applications": {
+        "verticals": ["telecom", "industrial", "aerospace-defense"],
+        "subApplications": [
+          "5G Small Cells, Outdoor RRH & Fixed Wireless Access (FWA)",
+          "IEEE 1588 PTP / SyncE Industrial Timing & Smart Grid",
+          "Precision GNSS / RTK Receivers & Drone Navigation",
+          "Microwave Backhaul & Satellite Ground Terminals"
+        ],
+        "targetInterfaces": ["10/19.2/20/26/30.72/38.4/40 MHz Telecom Ref", "IEEE 1588 / GNSS Timing", "I2C DCTCXO"],
+        "designWinDrivers": "Resists rapid thermal transients/airflow in fan-cooled outdoor telecom boxes; optional I2C digital tuning."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["(V)M53S", "(V)M53T", "(V)MTF538T", "(V)M53S-AB"],
+        "defaultPriority": ["telecom"],
+        "dropInCaveats": [
+          "Temp & Stability Check: Mercury (V)M53S / (V)M53T standard catalog covers ±1.0 ppm over -40~+85°C (custom ±0.5 ppm available via factory). If customer requires +105°C or ±0.5 ppm over -40~+105°C, flag as Spec-Gap / Factory Review.",
+          "I2C DCTCXO Warning: If customer uses SiT5156 I2C digital pulling (DCTCXO), Mercury (V)M53 uses analog Vc voltage control—not a drop-in for I2C software control.",
+          "Pinout: SiT5156 is 10-pad 5032; Mercury (V)M53S is 4-pad 5032 (check corner-pad landing compatibility)."
+        ],
+        "mercuryAdvantageInternal": "For -40~+85°C ±1.0 ppm Clipped Sine or CMOS designs without I2C, Mercury (V)M53S/T slashes power consumption (2–6 mA vs 31 mA on SiT5156!) and cuts cost significantly.",
+        "knownGapConditions": ["+105°C TCXO operating temp", "I2C DCTCXO digital pull", "Sub-0.5 ppm dynamic thermal slope under direct airflow"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/super-tcxo/sit5156",
+        "localPdf": "sources/sitime/sitime_SiT5156_supertcxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    },
+    {
+      "id": "sitime-sit5356",
+      "series": "SiT5356",
+      "aliases": ["SiT5357", "SiT5358", "SiT5359", "SiT5501", "SiT5503"],
+      "technology": "MEMS",
+      "category": "TCXO/VCTCXO",
+      "subCategory": "Stratum 3 / Precision Super-TCXO (±100 ppb)",
+      "status": "Active",
+      "frequency": "1 ~ 60 MHz (SiT5357: 60 ~ 220 MHz)",
+      "freqRangesMHz": [{ "min": 1, "max": 60 }],
+      "packages": [
+        { "dimCode": "5032", "dimensions": "5.0 x 3.2 (H: 0.80 mm) 10-pad", "lengthMm": 5.0, "widthMm": 3.2, "heightMm": 0.80, "pins": 10, "mountType": "SMD", "vendorCode": "F" }
+      ],
+      "voltages": ["2.5", "2.8", "3.0", "3.3"],
+      "outputs": ["Clipped Sine Wave", "CMOS"],
+      "stabilityPpmOptions": [0.1, 0.2, 0.25],
+      "stabilityPpbOptions": [100, 200, 250],
+      "minTempC": -40,
+      "maxTempC": 105,
+      "jitterFsTyp": null,
+      "powerTyp": "32 mA typ",
+      "loadCapPfOptions": [],
+      "pullRangePpm": "±6.25 to ±3200 ppm (VCTCXO / I2C DCTCXO)",
+      "aecQ": null,
+      "pinout": "10-pad 5.0×3.2 mm Stratum 3 Super-TCXO",
+      "keyFeatures": "±100 ppb (±0.1 ppm) Telcordia GR-1244-CORE Stratum 3 Super-TCXO, ±1 ppb/°C slope, -40~+105°C",
+      "tags": ["mems", "smd", "tcxo", "ultra-high-stability", "holdover", "ptp", "gnss", "telecom", "smart-grid", "105c"],
+      "applications": {
+        "verticals": ["telecom", "industrial", "aerospace-defense"],
+        "subApplications": [
+          "5G Macro/Small Cell Stratum 3 / IEEE 1588 Class C/D Timing",
+          "Resilient PNT & GNSS Holdover Synchronization",
+          "Smart Grid Synchrophasors & Substation Timing",
+          "Defense / Tactical Radio & Satellite Communications"
+        ],
+        "targetInterfaces": ["10 / 19.2 / 20 / 25 / 30.72 / 38.4 MHz Stratum-3 Ref", "IEEE 1588v2 PTP Holdover"],
+        "designWinDrivers": "Replaces bulky OCXOs with ±100 ppb Stratum 3 stability in a 5.0×3.2 mm SMD footprint."
+      },
+      "crossGuidance": {
+        "preferredMercurySeries": ["OC51T", "OC51S", "(V)M53S", "(V)M572S"],
+        "defaultPriority": ["holdover", "miniature"],
+        "dropInCaveats": [
+          "SPEC-GAP WARNING: Mercury's standard 5032 TCXO ((V)M53S) is ±1.0 ppm (not ±100 ppb Stratum 3). To meet or BEAT ±100 ppb stability, step up to Mercury OC51T/OC51S Mini SMD OCXO (±20 ppb, 9.7×7.5 mm, 0.4W steady-state — requires footprint change) or request custom Stratum 3 TCXO factory review."
+        ],
+        "mercuryAdvantageInternal": "Honest 5032 Stratum-3 gap. Where board space permits 9.7×7.5 mm and 0.4W power, Mercury OC51T/OC51S delivers 5x BETTER stability (±20 ppb vs ±100 ppb) at competitive quartz OCXO pricing!",
+        "knownGapConditions": ["±100 ppb Stratum 3 stability in 5.0×3.2 mm SMD footprint", "+105°C Stratum 3 operation", "I2C DCTCXO"]
+      },
+      "sourceRef": {
+        "datasheetUrl": "https://www.sitime.com/products/super-tcxo/sit5356",
+        "localPdf": "sources/sitime/sitime_SiT5356_stratum3_tcxo.pdf",
+        "verifiedDate": "2026-12-03"
+      }
+    }
+  ]
+}
