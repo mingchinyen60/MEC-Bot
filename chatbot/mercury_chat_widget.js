@@ -6,6 +6,7 @@
  *   <script src="/chatbot/mercury_catalog.js"></script>
  *   <script src="/chatbot/mercury_competitor_db.js"></script>
  *   <script src="/chatbot/mercury_competitor_cross.js"></script>
+ *   <script src="/chatbot/mercury_pn_decoder.js"></script>
  *   <script src="/chatbot/mercury_fae_engine.js"></script>
  *   <script src="/chatbot/mercury_chat_widget.js"></script>
  *   <script>MercuryChatWidget.mount({ rfqEndpoint: '/api/rfq', lang: 'auto' });</script>
@@ -160,6 +161,17 @@
       const el = document.createElement('div');
       el.className = 'mcw-b bot';
       let html = `<div>${mdLight(res.message)}</div>`;
+
+      if (res.mecDecode) {
+        const md = res.mecDecode;
+        const pills = (md.decodedTokens || []).map(t => `<span style="display:inline-block;background:#fff;border:1px solid #6ee7b7;border-radius:5px;padding:1px 6px;margin:2px 3px 0 0;font-size:10.5px;"><strong>${esc(t.field)}:</strong> ${esc(t.code)}</span>`).join('');
+        const tip = (md.learningNotes && md.learningNotes[0]) ? `<div style="margin-top:4px;color:#0c4a6e;">💡 ${esc(md.learningNotes[0])}</div>` : '';
+        html += `<div style="margin-top:7px;padding:8px;border-radius:8px;background:#ecfdf5;border:1px solid #6ee7b7;font-size:11.5px;">
+          <strong style="color:#065f46;">🔍 MEC P/N: ${esc(md.rawToken)} → ${esc(md.fields.series)}</strong>
+          <div style="margin-top:3px;">${pills}</div>
+          ${tip}
+        </div>`;
+      }
 
       if (res.competitorCross) {
         const cx = res.competitorCross;

@@ -11,6 +11,7 @@ This guide explains how to deploy the Stage 1 local prototype (`chatbot/`) direc
 | `mercury_catalog.js` | Enriched 286-series catalog + verified PDF URLs + cost/jitter/vertical tags (UMD) | Loaded locally | Upload to `/chatbot/mercury_catalog.js` |
 | `mercury_competitor_db.js` | Auto-compiled Competitor DB (51 verified series across NDK, SiTime, TXC; 24 local PDFs) | Loaded locally | Upload to `/chatbot/mercury_competitor_db.js` |
 | `mercury_competitor_cross.js` | Deterministic Competitor P/N Decoder & Cross-Reference adapter (UMD) | Loaded locally | Upload to `/chatbot/mercury_competitor_cross.js` |
+| `mercury_pn_decoder.js` | Mercury (MEC) Official & Internal ERP P/N Decoder + Spec & BD Learning Advisor (UMD) | Loaded locally | Upload to `/chatbot/mercury_pn_decoder.js` |
 | `mercury_fae_engine.js` | Bilingual NLU (EN / 繁中 / 简中), clarification planner, scorer, exact MPN builder & optional LLM adapter | Loaded locally | Upload to `/chatbot/mercury_fae_engine.js` |
 | `mercury_chat_widget.js` | Self-contained, CSS-scoped (`mcw-*`) floating bottom-right widget | Preview tab | Embed in global footer template |
 | `mercury_chatbot.html` | Full-page FAE Product Selector Studio | Double-click locally | Optional standalone page (`/ai-selector/`) |
@@ -26,6 +27,7 @@ Because `mercury_fae_engine.js` runs **100% client-side with zero API cost and z
 <script src="/chatbot/mercury_catalog.js" defer></script>
 <script src="/chatbot/mercury_competitor_db.js" defer></script>
 <script src="/chatbot/mercury_competitor_cross.js" defer></script>
+<script src="/chatbot/mercury_pn_decoder.js" defer></script>
 <script src="/chatbot/mercury_fae_engine.js" defer></script>
 <script src="/chatbot/mercury_chat_widget.js" defer></script>
 <script>

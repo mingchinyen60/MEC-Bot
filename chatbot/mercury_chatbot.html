@@ -443,6 +443,18 @@
         <span class="st">⚑ Spec-Gap Demo: SiT5356 ±100ppb TCXO</span>
         <span class="sq">Honest Stratum-3 gap notice + OC51 / Factory RFQ</span>
       </button>
+      <button class="scenario-btn" style="background:#ecfdf5;border-color:#6ee7b7;" onclick="runDemoScenario('Decode HPK56710D-156.250')">
+        <span class="st">🔍 Decode MEC P/N: HPK56710D-156.250</span>
+        <span class="sq">Smart typo recovery → 3HPK5761-D-156.250 + Specs</span>
+      </button>
+      <button class="scenario-btn" style="background:#ecfdf5;border-color:#6ee7b7;" onclick="runDemoScenario('FH3HM572-ET-16.000R-C1.5')">
+        <span class="st">🔍 Decode ERP P/N: FH3HM572-ET-16.000R-C1.5</span>
+        <span class="sq">ERP FH prefix + Legacy SSXO Group R + ±1.5% Spread</span>
+      </button>
+      <button class="scenario-btn" style="background:#ecfdf5;border-color:#6ee7b7;" onclick="runDemoScenario('幫我解析 FXX32-25.000-18-10/10I 規格')">
+        <span class="st">🔍 Decode ERP Crystal (繁中): FXX32-25.000-18-10/10I</span>
+        <span class="sq">3225 AT-cut Crystal, 18pF, ±10/±10ppm -40~+85°C</span>
+      </button>
     </div>
   </aside>
 
@@ -456,24 +468,25 @@
     </div>
 
     <div style="padding:9px 16px;background:#f5f3ff;border-bottom:1px solid #ddd6fe;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-      <span style="font-size:12px;font-weight:800;color:#4c1d95;white-space:nowrap;">⇄ Quick Cross Competitor P/N:</span>
+      <span style="font-size:12px;font-weight:800;color:#4c1d95;white-space:nowrap;">🔍 Decode MEC P/N or ⇄ Cross Competitor:</span>
       <select id="crossVendorSelect" style="padding:5px 8px;border:1px solid #c4b5fd;border-radius:7px;font-size:12px;font-weight:700;background:#fff;color:#4c1d95;">
-        <option value="">Auto-Detect (6 Vendors)</option>
-        <option value="SiTime">SiTime</option>
-        <option value="TXC">TXC</option>
-        <option value="NDK">NDK</option>
-        <option value="Abracon">Abracon</option>
-        <option value="Taitien">Taitien</option>
-        <option value="Kyocera AVX">Kyocera AVX</option>
+        <option value="">Auto-Detect (MEC P/N or 6 Vendors)</option>
+        <option value="MEC">🔍 Decode Mercury (MEC) P/N</option>
+        <option value="SiTime">⇄ Cross SiTime</option>
+        <option value="TXC">⇄ Cross TXC</option>
+        <option value="NDK">⇄ Cross NDK</option>
+        <option value="Abracon">⇄ Cross Abracon</option>
+        <option value="Taitien">⇄ Cross Taitien</option>
+        <option value="Kyocera AVX">⇄ Cross Kyocera AVX</option>
       </select>
-      <input id="crossPnInput" type="text" placeholder="Paste competitor P/N (e.g. 7C-48.000MBE-T, SiT8008..., AX3DBF1-156.2500T, XYCDDLNANF-40.000000, KC3225X156.250L3KK00)..." style="flex:1;min-width:220px;padding:6px 10px;border:1.5px solid #c4b5fd;border-radius:7px;font-size:12.5px;font-family:var(--mono);background:#fff;" />
-      <button class="btn btn-sm" style="background:#6d28d9;color:#fff;" onclick="runQuickCross()">Cross Part →</button>
+      <input id="crossPnInput" type="text" placeholder="Paste MEC P/N (e.g. HPK56710D-156.250, FH3HM572-ET-16.000R-C1.5) or Competitor P/N (7C-48.000MBE-T, SiT8008...)..." style="flex:1;min-width:220px;padding:6px 10px;border:1.5px solid #c4b5fd;border-radius:7px;font-size:12.5px;font-family:var(--mono);background:#fff;" />
+      <button class="btn btn-sm" style="background:#6d28d9;color:#fff;" onclick="runQuickCross()">Analyze P/N →</button>
     </div>
 
     <div class="chat-messages" id="chatMessages"></div>
 
     <div class="composer">
-      <input id="chatInput" type="text" placeholder="Describe timing specs OR paste a competitor P/N (e.g. 48MHz XO 5032 low cost, or Cross TXC 7C-48.000MBE-T)..." />
+      <input id="chatInput" type="text" placeholder="Describe timing specs, cross a competitor P/N, or paste a MEC P/N (e.g. 3H53-ET-48.000, FH3HM572-ET-16.000R-C1.5)..." />
       <button class="btn btn-primary" onclick="handleUserSend()">Send</button>
     </div>
   </section>
@@ -496,6 +509,7 @@
     <pre class="code-block">&lt;script src="/chatbot/mercury_catalog.js"&gt;&lt;/script&gt;
 &lt;script src="/chatbot/mercury_competitor_db.js"&gt;&lt;/script&gt;
 &lt;script src="/chatbot/mercury_competitor_cross.js"&gt;&lt;/script&gt;
+&lt;script src="/chatbot/mercury_pn_decoder.js"&gt;&lt;/script&gt;
 &lt;script src="/chatbot/mercury_fae_engine.js"&gt;&lt;/script&gt;
 &lt;script src="/chatbot/mercury_chat_widget.js"&gt;&lt;/script&gt;
 &lt;script&gt;
@@ -608,6 +622,7 @@
 <script src="./mercury_catalog.js"></script>
 <script src="./mercury_competitor_db.js"></script>
 <script src="./mercury_competitor_cross.js"></script>
+<script src="./mercury_pn_decoder.js"></script>
 <script src="./mercury_fae_engine.js"></script>
 <script src="./mercury_chat_widget.js"></script>
 
@@ -924,9 +939,60 @@ function appendBotMessage(res) {
       </div>`;
   }
 
+  let mecHtml = '';
+  if (res.mecDecode) {
+    const md = res.mecDecode;
+    const modeMeta = {
+      exact: { bg: '#d1fae5', color: '#065f46', label: '✓ EXACT MEC P/N DECODED' },
+      fuzzy: { bg: '#fef3c7', color: '#92400e', label: `⚠ SMART TYPO RECOVERY (${md.confidence}%)` },
+      series: { bg: '#e0f2fe', color: '#075985', label: '📘 MERCURY SERIES SPEC GUIDE' }
+    }[md.mode] || { bg: '#e0f2fe', color: '#075985', label: 'DECODED' };
+
+    const tokenPills = (md.decodedTokens || []).map(t =>
+      `<span style="background:#fff;border:1px solid #6ee7b7;border-radius:6px;padding:3px 8px;font-size:11.5px;color:#0f172a;"><strong>${esc(t.field)}:</strong> <code>${esc(t.code)}</code> → ${esc(t.meaning)}</span>`
+    ).join('');
+
+    const corrHtml = (md.corrections && md.corrections.length)
+      ? `<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:12px;">
+          <strong>🛠 Typo Diagnostics &amp; Corrections Applied:</strong>
+          <ul style="margin:4px 0 0;padding-left:18px;">${md.corrections.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+          ${(md.suggestedMPNs && md.suggestedMPNs.length) ? `<div style="margin-top:6px;"><strong>Valid Orderable MPNs:</strong> ${md.suggestedMPNs.map(s => `<code style="margin-right:6px;">${esc(s.mpn)}</code> (${esc(s.label)})`).join(' · ')}</div>` : ''}
+        </div>` : '';
+
+    const specTable = (md.specRows && md.specRows.length)
+      ? `<div style="margin-top:9px;overflow-x:auto;background:#fff;border:1px solid #d1fae5;border-radius:8px;">
+          <table style="font-size:12px;">
+            <thead><tr><th style="padding:6px 9px;width:32%;">Specification Parameter</th><th style="padding:6px 9px;">Decoded Value &amp; Official Catalog Data</th></tr></thead>
+            <tbody>${md.specRows.map(rw => `<tr><td style="padding:5px 9px;font-weight:700;color:#334155;">${esc(rw.k)}</td><td style="padding:5px 9px;">${esc(rw.v)}</td></tr>`).join('')}</tbody>
+          </table>
+        </div>` : '';
+
+    const learnHtml = (md.learningNotes && md.learningNotes.length)
+      ? `<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#f0f9ff;border:1px solid #bae6fd;color:#0c4a6e;font-size:12px;">
+          <strong>💡 FAE / BD Learning &amp; Positioning Notes:</strong>
+          <ul style="margin:4px 0 0;padding-left:18px;">${md.learningNotes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+        </div>` : '';
+
+    const relUpgrades = (md.related && md.related.upgrades && md.related.upgrades.length)
+      ? `<div style="margin-top:7px;font-size:11.8px;color:#334155;"><strong>Same-Footprint Alternatives / Upgrades:</strong> ${md.related.upgrades.map(u => `<code>${esc(u.series)}</code>`).join(' · ')}</div>` : '';
+
+    mecHtml = `
+      <div style="margin:10px 0;padding:12px 14px;border-radius:10px;background:#ecfdf5;border:1.5px solid #6ee7b7;font-size:12.5px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+          <strong style="color:#065f46;">🔍 MEC Part Number Breakdown: <code>${esc(md.rawToken)}</code> → <code>${esc(md.fields.series)}</code></strong>
+          <span class="badge" style="background:${modeMeta.bg};color:${modeMeta.color};">${esc(modeMeta.label)}</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin:6px 0;">${tokenPills}</div>
+        ${corrHtml}
+        ${specTable}
+        ${learnHtml}
+        ${relUpgrades}
+      </div>`;
+  }
+
   const llmBadge = res.llmEnhanced ? `<div style="font-size:11px;color:var(--purple);font-weight:700;margin-bottom:4px;">✦ Grounded Hybrid LLM Explanation (MPNs verified against catalog)</div>` : '';
 
-  div.innerHTML = `<div class="bubble">${llmBadge}<div>${renderMarkdown(res.message)}</div>${crossHtml}${recHtml}${qrHtml}</div>`;
+  div.innerHTML = `<div class="bubble">${llmBadge}<div>${renderMarkdown(res.message)}</div>${mecHtml}${crossHtml}${recHtml}${qrHtml}</div>`;
   div.querySelectorAll('.qr-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       if (btn.dataset.skip) sendTurn('', { forceRecommend: true });
@@ -973,7 +1039,9 @@ function runQuickCross() {
   const pnInp = document.getElementById('crossPnInput');
   const pn = pnInp.value.trim();
   if (!pn) { pnInp.focus(); return; }
-  const query = v && !pn.toLowerCase().includes(v.toLowerCase()) ? `Cross ${v} ${pn}` : `Cross ${pn}`;
+  let query = pn;
+  if (v === 'MEC') query = `Decode ${pn}`;
+  else if (v) query = !pn.toLowerCase().includes(v.toLowerCase()) ? `Cross ${v} ${pn}` : `Cross ${pn}`;
   pnInp.value = '';
   runDemoScenario(query);
 }
@@ -1257,6 +1325,31 @@ const SCENARIOS = [
     name: 'Cross Kyocera EOL VCXO Rescue: KV7050L25.0000C3G000 (7050)',
     turns: ['Cross KV7050L25.0000C3G000'],
     expectTurn1: 'recommend', expectSeries: 'G576', expectMPN: '3G576-E-100N-25.000'
+  },
+  {
+    name: 'Decode MEC P/N (Typo Recovery): HPK56710D-156.250',
+    turns: ['Decode HPK56710D-156.250'],
+    expectTurn1: 'decode_mec', expectSeries: 'HPK576', expectMPN: '3HPK5761-D-156.250'
+  },
+  {
+    name: 'Decode MEC ERP SSXO (Legacy Group R): FH3HM572-ET-16.000R-C1.5',
+    turns: ['FH3HM572-ET-16.000R-C1.5'],
+    expectTurn1: 'decode_mec', expectSeries: 'HM572_D', expectMPN: '3HM572-ET-16.000R-C1.5'
+  },
+  {
+    name: 'Decode MEC ERP Crystal (繁中): FXX32-25.000-18-10/10I',
+    turns: ['幫我解析 FXX32-25.000-18-10/10I 規格'],
+    expectTurn1: 'decode_mec', expectSeries: 'X32', expectMPN: 'X32-25.000-18-10/10I'
+  },
+  {
+    name: 'Decode MEC ERP Custom Temp/Duty: FH3H32-M40T-12.000/-40+105-S',
+    turns: ['FH3H32-M40T-12.000/-40+105-S'],
+    expectTurn1: 'decode_mec', expectSeries: 'H32', expectMPN: '3H32-M40T-12.000/-40+105-S'
+  },
+  {
+    name: 'Decode MEC Official TCXO: What is MER32T33-32.768K-5.0/-40+85?',
+    turns: ['What is MER32T33-32.768K-5.0/-40+85?'],
+    expectTurn1: 'decode_mec', expectSeries: 'MER32T', expectMPN: 'MER32T33-32.768K-5.0/-40+85'
   }
 ];
 

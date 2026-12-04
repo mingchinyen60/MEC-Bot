@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monolithic Crystal Filter (MCF) — Technical &amp; Commercial Briefing | Benchmark vs. Mercury Crystal</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --bg-alt: #f1f5f9;
+    --surface: #ffffff;
+    --surface-hover: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --cyan: #0284c7;
+    --cyan-soft: #e0f2fe;
+    --emerald: #059669;
+    --emerald-soft: #d1fae5;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --rose: #e11d48;
+    --rose-soft: #ffe4e6;
+    --violet: #7c3aed;
+    --violet-soft: #ede9fe;
+    --shadow-sm: 0 1px 2px rgba(15,23,42,0.05);
+    --shadow: 0 4px 16px rgba(15,23,42,0.06);
+    --shadow-lg: 0 12px 32px rgba(15,23,42,0.09);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --bg-alt: #111827;
+    --surface: #1e293b;
+    --surface-hover: #263348;
+    --border: #334155;
+    --border-strong: #475569;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --text-subtle: #94a3b8;
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+    --primary-soft: rgba(59,130,246,0.16);
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56,189,248,0.15);
+    --emerald: #34d399;
+    --emerald-soft: rgba(52,211,153,0.15);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251,191,36,0.15);
+    --rose: #fb7185;
+    --rose-soft: rgba(251,113,133,0.15);
+    --violet: #a78bfa;
+    --violet-soft: rgba(167,139,250,0.15);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.25);
+    --shadow: 0 4px 18px rgba(0,0,0,0.35);
+    --shadow-lg: 0 12px 34px rgba(0,0,0,0.45);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Sticky Nav */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0.7rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 0.65rem; font-weight: 700;
+    font-size: 0.98rem; color: var(--text); letter-spacing: -0.01em;
+  }
+  .brand-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, #1d4ed8, #0284c7);
+    color: #fff; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800;
+  }
+  .nav-links {
+    display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center;
+  }
+  .nav-links a {
+    padding: 0.4rem 0.75rem; border-radius: 7px; font-size: 0.85rem; font-weight: 500;
+    color: var(--text-muted); transition: all 0.15s ease;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--primary-soft); color: var(--primary); text-decoration: none;
+  }
+  .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+  .btn-icon {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.42rem 0.78rem; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text-muted); font-size: 0.82rem; font-weight: 500;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn-icon:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+  /* Layout */
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 3.2rem 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0369a1 100%);
+    color: #f8fafc; padding: 3.6rem 0 3.2rem; border-bottom: none;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 82% 24%, rgba(56,189,248,0.22), transparent 45%),
+                radial-gradient(circle at 12% 85%, rgba(99,102,241,0.18), transparent 42%);
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.3rem 0.8rem; border-radius: 999px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    margin-bottom: 1rem; color: #bae6fd;
+  }
+  .hero h1 {
+    font-size: clamp(1.95rem, 3.6vw, 2.95rem); font-weight: 800; line-height: 1.16;
+    letter-spacing: -0.025em; max-width: 880px; margin-bottom: 1rem;
+  }
+  .hero-sub {
+    font-size: 1.06rem; color: #cbd5e1; max-width: 780px; margin-bottom: 2rem; line-height: 1.65;
+  }
+  .hero-meta {
+    display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.84rem; color: #94a3b8;
+    margin-bottom: 2rem;
+  }
+  .hero-meta a { color: #7dd3fc; }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;
+  }
+  .kpi-card {
+    background: rgba(15,23,42,0.45); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius);
+    padding: 1.15rem 1.25rem;
+  }
+  .kpi-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: #93c5fd; font-weight: 600; }
+  .kpi-value { font-size: 1.55rem; font-weight: 800; color: #fff; margin: 0.25rem 0; font-family: var(--font-mono); }
+  .kpi-desc { font-size: 0.82rem; color: #cbd5e1; line-height: 1.45; }
+
+  /* Section Headings */
+  .section-tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--primary); background: var(--primary-soft);
+    padding: 0.25rem 0.65rem; border-radius: 6px; margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-size: clamp(1.5rem, 2.5vw, 2.05rem); font-weight: 800; letter-spacing: -0.02em;
+    margin-bottom: 0.55rem; color: var(--text);
+  }
+  .section-lead {
+    font-size: 1rem; color: var(--text-muted); max-width: 840px; margin-bottom: 1.8rem;
+  }
+
+  /* Cards & Grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.35rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.4rem; box-shadow: var(--shadow-sm); transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+  .card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
+  .card h4 { font-size: 0.96rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text); }
+  .card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.65rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .callout {
+    border-radius: var(--radius); padding: 1.15rem 1.35rem; margin: 1.4rem 0;
+    border-left: 4px solid var(--primary); background: var(--primary-soft);
+  }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout.emerald { border-left-color: var(--emerald); background: var(--emerald-soft); }
+  .callout-title { font-weight: 700; font-size: 0.94rem; margin-bottom: 0.3rem; color: var(--text); }
+  .callout p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+
+  /* Badges */
+  .pill {
+    display: inline-flex; align-items: center; padding: 0.18rem 0.55rem; border-radius: 999px;
+    font-size: 0.74rem; font-weight: 600; white-space: nowrap;
+  }
+  .pill-blue { background: var(--primary-soft); color: var(--primary); }
+  .pill-cyan { background: var(--cyan-soft); color: var(--cyan); }
+  .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber); }
+  .pill-rose { background: var(--rose-soft); color: var(--rose); }
+  .pill-violet { background: var(--violet-soft); color: var(--violet); }
+  .mono { font-family: var(--font-mono); font-size: 0.86em; }
+
+  /* Interactive Controls */
+  .controls-bar {
+    display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+    padding: 0.95rem 1.15rem; background: var(--bg-alt); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); margin-bottom: 1.15rem;
+  }
+  .control-group { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+  .control-label { font-size: 0.8rem; font-weight: 600; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  select, input[type="text"] {
+    padding: 0.42rem 0.72rem; border-radius: 7px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--text); font-size: 0.86rem; font-family: inherit;
+  }
+  select:focus, input[type="text"]:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+
+  .tab-btn {
+    padding: 0.42rem 0.85rem; border-radius: 7px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--text-muted); font-size: 0.84rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow-sm);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  thead th {
+    background: var(--bg-alt); color: var(--text); font-weight: 700; text-align: left;
+    padding: 0.75rem 0.85rem; border-bottom: 2px solid var(--border); white-space: nowrap;
+  }
+  tbody td {
+    padding: 0.68rem 0.85rem; border-bottom: 1px solid var(--border); color: var(--text-muted);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--surface-hover); }
+  tr.highlight-row td { background: color-mix(in srgb, var(--primary-soft) 55%, var(--surface)); color: var(--text); font-weight: 500; }
+
+  /* Interactive SVG Panels */
+  .viz-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .viz-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    flex-wrap: wrap; margin-bottom: 1rem;
+  }
+  .viz-title { font-size: 1.06rem; font-weight: 700; color: var(--text); }
+  .viz-sub { font-size: 0.84rem; color: var(--text-subtle); }
+  svg { max-width: 100%; height: auto; display: block; }
+
+  /* Range slider */
+  input[type="range"] {
+    accent-color: var(--primary); cursor: pointer; vertical-align: middle;
+  }
+
+  /* Spec stat mini grid */
+  .stat-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 0.7rem; margin-top: 1rem;
+  }
+  .stat-mini {
+    background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px;
+    padding: 0.65rem 0.8rem;
+  }
+  .stat-mini .k { font-size: 0.72rem; text-transform: uppercase; color: var(--text-subtle); font-weight: 600; }
+  .stat-mini .v { font-size: 0.98rem; font-weight: 700; color: var(--text); font-family: var(--font-mono); margin-top: 0.12rem; }
+
+  /* Filter Advisor */
+  .advisor-result {
+    background: linear-gradient(135deg, var(--primary-soft), var(--cyan-soft));
+    border: 1px solid var(--primary); border-radius: var(--radius);
+    padding: 1.25rem 1.4rem; margin-top: 1rem;
+  }
+
+  /* Lists */
+  ul.clean { padding-left: 1.15rem; margin: 0.45rem 0; }
+  ul.clean li { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+  ul.clean li strong { color: var(--text); }
+
+  /* SWOT Grid */
+  .swot-card { border-top: 4px solid var(--primary); }
+  .swot-card.strength { border-top-color: var(--emerald); }
+  .swot-card.gap { border-top-color: var(--amber); }
+  .swot-card.opp { border-top-color: var(--cyan); }
+  .swot-card.threat { border-top-color: var(--rose); }
+
+  /* Footer */
+  footer {
+    background: var(--bg-alt); border-top: 1px solid var(--border);
+    padding: 2rem 0; font-size: 0.84rem; color: var(--text-subtle);
+  }
+
+  /* Print */
+  @media print {
+    .topbar, .controls-bar, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    .hero { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section { page-break-inside: avoid; padding: 1.5rem 0; }
+    .card, .viz-box, .table-wrap { box-shadow: none; border-color: #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAVIGATION -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge">MCF</span>
+      <span>Monolithic Crystal Filter Briefing</span>
+    </div>
+    <nav class="nav-links" aria-label="Section Navigation">
+      <a href="#mercury-lineup">Mercury Catalog</a>
+      <a href="#core-physics">1. Core Concept</a>
+      <a href="#filter-landscape">2. Filter Comparison</a>
+      <a href="#sweet-spot">3. Sweet-Spot Apps</a>
+      <a href="#competitors">4. Competitors</a>
+      <a href="#advisor">Selection Advisor</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-icon" id="themeToggle" title="Toggle Dark/Light Theme">🌙 Dark</button>
+      <button class="btn-icon" onclick="window.print()" title="Print or Save as PDF">🖨️ Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-kicker">Technical &amp; Commercial Intelligence Report</div>
+    <h1>Monolithic Crystal Filters (MCF): Core Physics, Filter Positioning, Sweet-Spot Markets &amp; Competitive Landscape</h1>
+    <p class="hero-sub">
+      An integrated engineering and business deep-dive into quartz Monolithic Crystal Filter technology—grounded in the exact product portfolio of <strong>Mercury Electronic Ind. Co., Ltd.</strong> and benchmarked across the complete RF/IF filtering landscape (SAW, Piezo-Ceramic, Dielectric Ceramic, BAW/FBAR, Air Cavity, LC, and Discrete Crystal).
+    </p>
+    <div class="hero-meta">
+      <span><strong>Source Benchmark:</strong> <a href="https://www.mercury-crystal.com/?action=products&cid=JDN3LF7S2J" target="_blank" rel="noopener">mercury-crystal.com (CRYSTAL FILTER / MCF Catalog + 4 Official PDF Datasheets)</a></span>
+      <span><strong>Scope:</strong> Core Physics · 8-Technology Comparison · Application Matrix · Global Competitor Benchmark</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Unloaded Quality Factor (Q<sub>u</sub>)</div>
+        <div class="kpi-value">10<sup>4</sup> – 10<sup>5</sup>+</div>
+        <div class="kpi-desc">10–50× higher than SAW or ceramic resonators, enabling brick-wall adjacent-channel selectivity.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Fractional Bandwidth (FBW)</div>
+        <div class="kpi-value">0.005% – 0.2%</div>
+        <div class="kpi-desc">Carves razor-thin 7.5–30 kHz voice/data channels out of 10.7–150 MHz intermediate frequencies.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mercury Crystal MCF Lineup</div>
+        <div class="kpi-value">4 Series · 48 Models</div>
+        <div class="kpi-desc">MQ (7050 SMD, 2–4p) &amp; 49T/U1/U5 (DIP, 2–8p) covering 10.7, 21.4, 21.7, 45.0 &amp; 50.85 MHz.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Guaranteed Stopband Rejection</div>
+        <div class="kpi-value">70 – 90 dB</div>
+        <div class="kpi-desc">Single 7050 MQ 4-pole achieves 80 dB @ −910 kHz image; 8-pole tandem hits 90 dB adjacent rejection.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 0: MERCURY CRYSTAL LINEUP -->
+<section id="mercury-lineup">
+  <div class="container">
+    <span class="section-tag">Source Page Extraction · Mercury Electronic</span>
+    <h2 class="section-title">What Is on the Mercury Crystal MCF Page?</h2>
+    <p class="section-lead">
+      The referenced Mercury Crystal catalog page (<span class="mono">CRYSTAL FILTER</span>) lists <strong>4 fundamental-mode Monolithic Crystal Filter series</strong>—1 surface-mount ceramic family (<strong>MQ</strong>) and 3 through-hole metal-can families (<strong>49T, U1, U5</strong>)—backed by 4 detailed engineering PDF datasheets covering <strong>48 standard models</strong>.
+    </p>
+
+    <div class="grid-4" style="margin-bottom: 1.6rem;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+          <h3 style="margin:0;">MQ Series</h3>
+          <span class="pill pill-blue">SMD · 7050</span>
+        </div>
+        <p><strong>Surface Mount Ceramic</strong> — integrates <strong>2 or 4 poles in one single package</strong> (6-pad, 1,000 pcs/reel). External <span class="mono">C<sub>c</sub></span> via Pads 2 &amp; 5 for 4-pole.</p>
+        <div class="stat-row">
+          <div class="stat-mini"><div class="k">Freq Range</div><div class="v">21.4–50.85 MHz</div></div>
+          <div class="stat-mini"><div class="k">Size (mm)</div><div class="v">7.0×5.0×1.3</div></div>
+        </div>
+        <p style="margin-top:0.65rem;font-size:0.8rem;"><a href="https://www.mercury-crystal.com/upload/2026/10/20261015131926747QKFUSD68HD.pdf" target="_blank" rel="noopener">📄 Official MQ Datasheet PDF ↗</a></p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+          <h3 style="margin:0;">49T Series</h3>
+          <span class="pill pill-emerald">DIP · 10.7 MHz</span>
+        </div>
+        <p><strong>Classic Thru-Hole</strong> — workhorse 10.7 MHz IF filter in 2, 4 (pair), 6 (3 pcs / L-1), and 8 poles (4 pcs / L-2) reaching <strong>90 dB</strong> stopband rejection.</p>
+        <div class="stat-row">
+          <div class="stat-mini"><div class="k">Frequency</div><div class="v">10.700 MHz</div></div>
+          <div class="stat-mini"><div class="k">Size (mm)</div><div class="v">11.5×4.5×11.2</div></div>
+        </div>
+        <p style="margin-top:0.65rem;font-size:0.8rem;"><a href="https://www.mercury-crystal.com/upload/2025/09/20250905101214347T3GNXZDZMH.pdf" target="_blank" rel="noopener">📄 Official 49T Datasheet PDF ↗</a></p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+          <h3 style="margin:0;">U1 Series</h3>
+          <span class="pill pill-violet">DIP · UM-1</span>
+        </div>
+        <p><strong>Miniature Metal Can</strong> — compact thru-hole footprint supporting 21.4 MHz (2–8 poles, S-1/S-2 single-can options) and 45.0 MHz (2–4 poles).</p>
+        <div class="stat-row">
+          <div class="stat-mini"><div class="k">Freq Range</div><div class="v">21.4 / 45.0 MHz</div></div>
+          <div class="stat-mini"><div class="k">Size (mm)</div><div class="v">7.8×3.1×8.0</div></div>
+        </div>
+        <p style="margin-top:0.65rem;font-size:0.8rem;"><a href="https://www.mercury-crystal.com/upload/2025/09/20250905101221939UX3HECL3YR.pdf" target="_blank" rel="noopener">📄 Official U1 Datasheet PDF ↗</a></p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+          <h3 style="margin:0;">U5 Series</h3>
+          <span class="pill pill-cyan">DIP · Low-Profile</span>
+        </div>
+        <p><strong>Low-Profile UM-5</strong> — shares electrical specs with U1 at 21.4 &amp; 45.0 MHz while cutting package height by 25% (6.0 mm vs. 8.0 mm).</p>
+        <div class="stat-row">
+          <div class="stat-mini"><div class="k">Freq Range</div><div class="v">21.4 / 45.0 MHz</div></div>
+          <div class="stat-mini"><div class="k">Size (mm)</div><div class="v">7.8×3.1×6.0</div></div>
+        </div>
+        <p style="margin-top:0.65rem;font-size:0.8rem;"><a href="https://www.mercury-crystal.com/upload/2025/09/20250905101229405TKJKC8TAGX.pdf" target="_blank" rel="noopener">📄 Official U5 Datasheet PDF ↗</a></p>
+      </div>
+    </div>
+
+    <div class="callout emerald">
+      <div class="callout-title">Key Engineering Clues Hidden Inside Mercury's Datasheets</div>
+      <p>
+        <strong>1) Why is MQ attenuation guaranteed at −910 kHz?</strong> In classic dual-conversion superheterodyne radios with a 455 kHz 2nd IF, the 2nd local oscillator sits 455 kHz away, placing the <strong>image frequency exactly 2 × 455 kHz = 910 kHz below</strong> the 1st IF! Guaranteeing 70–80 dB at −910 kHz proves Mercury's MQ series is purpose-built for dual-conversion FM/LMR/mobile transceivers.<br>
+        <strong>2) Terminating Impedance Matters:</strong> Notice MCFs are <em>not</em> 50 Ω native devices—Mercury models specify exact <span class="mono">R // C</span> terminations (from <span class="mono">200 Ω // 4.0 pF</span> at 45 MHz up to <span class="mono">5.5 kΩ</span> at 10.7 MHz) plus external inter-stage coupling capacitance <span class="mono">C<sub>c</sub></span> (5–16 pF) on 4-pole tandems.<br>
+        <strong>3) Catalog Note:</strong> Although Mercury's web filter UI shows <span class="mono">( 455kHz = 0.455 )</span> as a search hint and lists MQ passband up to <span class="mono">±25 kHz</span>, all 4 active series are fundamental-mode quartz filters from <strong>10.7 MHz to 50.85 MHz</strong> with standard datasheet passbands of <strong>±3.75, ±6.0, ±7.5, and ±15 kHz</strong> (standard operating temp <span class="mono">−20°C to +70°C</span>, custom temp ranges available on request).
+      </p>
+    </div>
+
+    <!-- INTERACTIVE MERCURY MODEL EXPLORER -->
+    <div class="viz-box" style="margin-top:1.4rem;">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">Interactive Mercury Crystal MCF Model Explorer (All 48 Datasheet Models)</div>
+          <div class="viz-sub">Filter by series, center frequency, pole count, channel spacing, or search part number.</div>
+        </div>
+        <span class="pill pill-blue" id="mercuryCount">Showing 48 of 48 models</span>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <span class="control-label">Series</span>
+          <select id="mSeries">
+            <option value="ALL">All Series</option>
+            <option value="MQ">MQ (SMD 7050)</option>
+            <option value="49T">49T (DIP 10.7M)</option>
+            <option value="U1/U5">U1 / U5 (DIP 21.4/45M)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Frequency</span>
+          <select id="mFreq">
+            <option value="ALL">All Frequencies</option>
+            <option value="10.700">10.700 MHz</option>
+            <option value="21.400">21.400 MHz</option>
+            <option value="21.700">21.700 MHz</option>
+            <option value="45.000">45.000 MHz</option>
+            <option value="50.850">50.850 MHz</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Poles</span>
+          <select id="mPoles">
+            <option value="ALL">All Poles</option>
+            <option value="2">2 Poles</option>
+            <option value="4">4 Poles</option>
+            <option value="6">6 Poles</option>
+            <option value="8">8 Poles</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Search</span>
+          <input type="text" id="mSearch" placeholder="e.g. 45MQ15B or 10M7.5D">
+        </div>
+      </div>
+
+      <div class="table-wrap" style="max-height: 410px; overflow-y: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Series</th>
+              <th>Freq (MHz)</th>
+              <th>Poles</th>
+              <th>Ch. Space</th>
+              <th>3 dB Pass BW</th>
+              <th>Stopband Skirt</th>
+              <th>IL (max)</th>
+              <th>Ripple</th>
+              <th>Guaranteed Attn.</th>
+              <th>Term. Imp. (Ω // pF)</th>
+            </tr>
+          </thead>
+          <tbody id="mercuryTableBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:0.78rem;color:var(--text-subtle);margin-top:0.55rem;">* Note: <span class="mono">10M12D</span> is printed as <span class="mono">2.0 dB</span> max IL in Mercury's official 49T PDF datasheet (other 8-pole 49T models specify 3.5–4.0 dB; confirm with factory before design-in).</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: CORE CONCEPT -->
+<section id="core-physics">
+  <div class="container">
+    <span class="section-tag">Question 1 · Technology Core Concept</span>
+    <h2 class="section-title">How a Monolithic Crystal Filter Works: Acoustic Coupling Inside a Single Quartz Plate</h2>
+    <p class="section-lead">
+      A conventional discrete crystal filter wires 2 to 8 separate quartz crystals together with external transformers and capacitors. A <strong>Monolithic Crystal Filter (MCF)</strong> eliminates those internal electrical interconnections by fabricating <strong>two acoustically coupled resonators on a single wafer of AT-cut quartz</strong>—turning pure mechanical vibration physics into a precision bandpass filter.
+    </p>
+
+    <div class="grid-3" style="margin-bottom: 1.6rem;">
+      <div class="card">
+        <span class="pill pill-blue" style="margin-bottom:0.6rem;">Principle 1</span>
+        <h3>Energy Trapping (Mass Loading)</h3>
+        <p>Evaporating thin metal electrodes (Ag, Al, or Au) onto an AT-cut quartz blank adds local mass and alters piezoelectric stiffness. This lowers the local thickness-shear cutoff frequency under the electrodes (<strong>&omega;<sub>e</sub></strong>) below the bare surrounding quartz (<strong>&omega;<sub>u</sub></strong>).</p>
+        <p>For any signal with <strong>&omega;<sub>e</sub> &lt; &omega; &lt; &omega;<sub>u</sub></strong>, shear waves propagate freely beneath the metal pads but become <strong>evanescent</strong> (exponentially decaying) outside them—<em>trapping</em> acoustic energy inside each resonator island via total internal reflection.</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-cyan" style="margin-bottom:0.6rem;">Principle 2</span>
+        <h3>Lateral Acoustic Coupling</h3>
+        <p>When two electrode pairs are placed microns apart on the same quartz wafer, their decaying evanescent tails overlap across the bare quartz gap. Mechanical thickness-shear energy from the input resonator leaks sideways into the output resonator.</p>
+        <p>That bare inter-electrode gap acts as a <strong>lossless mechanical coupling spring</strong>, replacing external discrete capacitors/inductors. Controlling gap width and electrode mass precisely dials in the <strong>acoustic coupling coefficient (k)</strong>.</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-violet" style="margin-bottom:0.6rem;">Principle 3</span>
+        <h3>Mode Splitting &amp; Cascading</h3>
+        <p>Coupling two identical resonators splits their shared frequency into two distinct eigenmodes: a lower-frequency <strong>Symmetric (in-phase) mode f<sub>sym</sub></strong> and a higher-frequency <strong>Antisymmetric (out-of-phase) mode f<sub>asym</sub></strong>. Their separation <strong>&Delta;f = f<sub>asym</sub> &minus; f<sub>sym</sub> &prop; k</strong> directly sets the filter passband!</p>
+        <p>One monolithic quartz wafer yields a <strong>2-pole</strong> filter. Cascading 2, 3, or 4 wafers in tandem with external coupling capacitors (<span class="mono">C<sub>c</sub></span>) creates razor-sharp <strong>4-pole, 6-pole, and 8-pole</strong> filters.</p>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE SIMULATOR 1: TRAPPED ENERGY & GAP COUPLING -->
+    <div class="viz-box" style="margin-bottom: 1.5rem;">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">Interactive Simulator: Trapped-Energy Coupling &amp; Eigenmode Splitting</div>
+          <div class="viz-sub">Switch vibration modes and drag the Inter-Electrode Gap slider to observe how physical geometry directly controls filter bandwidth.</div>
+        </div>
+        <div class="control-group">
+          <button class="tab-btn active" id="modeSymBtn">Symmetric Mode (f<sub>sym</sub>)</button>
+          <button class="tab-btn" id="modeAsymBtn">Antisymmetric Mode (f<sub>asym</sub>)</button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group" style="flex:1;min-width:260px;">
+          <span class="control-label">Inter-Electrode Gap (d)</span>
+          <input type="range" id="gapSlider" min="1" max="100" value="45" style="flex:1;max-width:260px;">
+          <span class="mono" id="gapLabel" style="font-weight:700;color:var(--primary);">Medium Gap (25 kHz Ch. / ±7.5 kHz)</span>
+        </div>
+        <div class="control-group">
+          <span class="pill pill-cyan" id="kBadge">Coupling k: Moderate</span>
+          <span class="pill pill-emerald" id="bwBadge">3 dB BW: ±7.5 kHz</span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="align-items:center;">
+        <div>
+          <svg id="physicsSvg" viewBox="0 0 560 285" role="img" aria-label="MCF AT-Cut Quartz Cross Section and Trapped Energy Diagram"></svg>
+        </div>
+        <div>
+          <svg id="modeSpectrumSvg" viewBox="0 0 520 285" role="img" aria-label="Mode Splitting and Bandpass S21 Response"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE SIMULATOR 2: POLE CASCADING -->
+    <div class="viz-box">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">Interactive Pole-Order Explorer: 2-Pole vs. 4-Pole vs. 6-Pole vs. 8-Pole Skirt Steepness</div>
+          <div class="viz-sub">Modeled directly on Mercury Crystal's 10.7 MHz 25 kHz-channel family (<span class="mono">10M15A / B / C / D</span>). Click poles to inspect real trade-offs.</div>
+        </div>
+        <div class="control-group" id="poleButtons">
+          <button class="tab-btn" data-poles="2">2-Pole (10M15A)</button>
+          <button class="tab-btn active" data-poles="4">4-Pole (10M15B)</button>
+          <button class="tab-btn" data-poles="6">6-Pole (10M15C)</button>
+          <button class="tab-btn" data-poles="8">8-Pole (10M15D)</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="align-items:center;">
+        <div>
+          <svg id="poleSvg" viewBox="0 0 560 290" role="img" aria-label="MCF Frequency Response S21 by Pole Count"></svg>
+        </div>
+        <div>
+          <h4 id="poleHeading" style="font-size:1.05rem;margin-bottom:0.45rem;">4-Pole Tandem Configuration (10M15B / MQ 4-Pole)</h4>
+          <p id="poleExplain" style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.85rem;"></p>
+          <div class="stat-row" id="poleStats"></div>
+          <div style="margin-top:1rem;padding:0.85rem 1rem;border-radius:8px;background:var(--bg-alt);border:1px solid var(--border);">
+            <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;color:var(--text-subtle);margin-bottom:0.35rem;">Fundamental vs. 3rd Overtone Physical Ceiling</div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">
+              AT-cut quartz frequency follows <strong>f<sub>0</sub> &approx; 1.66 MHz&middot;mm / thickness</strong>. At 10.7 MHz a blank is a sturdy <strong>155 &mu;m</strong> thick; at 45 MHz it shrinks to <strong>37 &mu;m</strong> (thinner than a human hair!). Beyond ~50–90 MHz, manufacturers must either chemically etch ultra-thin inverted-mesa membranes or switch to <strong>3rd overtone</strong> (60–150+ MHz)—which triples wafer robustness at the cost of higher motional resistance (<span class="mono">R<sub>1</sub></span>) and narrower achievable fractional bandwidth.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: FILTER LANDSCAPE COMPARISON -->
+<section id="filter-landscape">
+  <div class="container">
+    <span class="section-tag">Question 2 · Why MCF Is Different</span>
+    <h2 class="section-title">MCF vs. SAW, Ceramic, BAW/FBAR, Air Cavity, LC &amp; Discrete Crystal Filters</h2>
+    <p class="section-lead">
+      No single filter technology rules the entire electromagnetic spectrum. Every filter family occupies a distinct physical niche defined by its <strong>operating frequency</strong>, <strong>unloaded Q-factor</strong>, and <strong>fractional bandwidth (FBW)</strong>. Crucially, "ceramic filters" actually split into <em>two very different technologies</em>—low-cost <strong>Piezo-Ceramic IF filters</strong> (455 kHz / 10.7 MHz) and <strong>RF Dielectric Ceramic monoblock/coaxial filters</strong> (300 MHz–6 GHz)—both of which behave differently from MCF.
+    </p>
+
+    <!-- INTERACTIVE FREQUENCY VS FBW POSITIONING MAP -->
+    <div class="viz-box" style="margin-bottom: 1.5rem;">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">RF &amp; IF Filter Positioning Map: Center Frequency vs. Fractional Bandwidth (Log–Log)</div>
+          <div class="viz-sub">Hover or click any technology region to inspect its physics, boundaries, and why MCF holds an unchallenged monopoly in the ultra-narrowband VHF/IF corner.</div>
+        </div>
+        <span class="pill pill-amber">★ Highlighted: Mercury MCF Window (10.7–50.85 MHz)</span>
+      </div>
+      <svg id="positioningSvg" viewBox="0 0 980 420" role="img" aria-label="Frequency vs Fractional Bandwidth Filter Positioning Map"></svg>
+      <div id="mapInspector" class="callout" style="margin-top:0.9rem;margin-bottom:0;">
+        <div class="callout-title" id="mapInspTitle">Monolithic Crystal Filter (MCF) — The Ultra-Narrowband IF Specialist</div>
+        <p id="mapInspBody">Operates from ~5 MHz to ~150 MHz (Mercury: 10.7–50.85 MHz) with ultra-narrow fractional bandwidths of 0.005% to 0.2% and Q-factors of 10,000–100,000+. SAW filters struggle below 0.1% FBW due to huge die size &amp; temperature drift; Piezo-Ceramic lacks the Q to carve 12.5 kHz channels at 45 MHz; Air Cavity filters would be meters long at 21.4 MHz.</p>
+      </div>
+    </div>
+
+    <!-- HEAD-TO-HEAD RADAR CHART + DIFFERENTIATORS -->
+    <div class="grid-2" style="margin-bottom: 1.6rem;">
+      <div class="viz-box">
+        <div class="viz-header">
+          <div>
+            <div class="viz-title">Interactive Multi-Axis Capability Radar</div>
+            <div class="viz-sub">Toggle filter technologies to compare relative engineering trade-offs (1–10 scale).</div>
+          </div>
+        </div>
+        <div class="controls-bar" id="radarToggles" style="padding:0.65rem 0.85rem;"></div>
+        <svg id="radarSvg" viewBox="0 0 460 360" style="margin:0 auto;" role="img" aria-label="Filter Technology Radar Comparison"></svg>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:0.95rem;">
+        <div class="card">
+          <h4>MCF vs. SAW Filter (Surface Acoustic Wave)</h4>
+          <p><strong>Why they don't replace each other:</strong> SAW propagates waves across a substrate surface (LiTaO<sub>3</sub>/LiNbO<sub>3</sub>/quartz), thriving at <strong>70 MHz–2.7 GHz</strong> with moderate bandwidths (0.1%–5% FBW) in tiny 1.1×0.9 mm packages. At 10.7–45 MHz with a ±3.75 kHz passband (0.017% FBW), a SAW die becomes physically huge, suffers higher insertion loss (6–15 dB vs. MCF's 1.5–4 dB), and drifts more over temperature.</p>
+        </div>
+        <div class="card">
+          <h4>MCF vs. Piezo-Ceramic (IF) &amp; Dielectric Ceramic (RF)</h4>
+          <p><strong>Piezo-Ceramic (PZT, 455 kHz / 10.7 MHz):</strong> Ultra-cheap ($0.10–$0.30), great for wideband broadcast FM (180–280 kHz BW) or low-cost AM, but its modest Q (500–2,000) and poor thermal/aging stability cannot match MCF's brick-wall 12.5 kHz LMR channel masks.<br>
+          <strong>RF Dielectric Ceramic (300 MHz–6 GHz):</strong> Excels at UHF/5G front-ends with moderate power handling, far above quartz MCF frequencies.</p>
+        </div>
+        <div class="card">
+          <h4>MCF vs. Air Cavity &amp; BAW/FBAR Filters</h4>
+          <p><strong>Air Cavity:</strong> Unmatched for high power (tens to thousands of watts) and ultra-low loss (&lt;0.5 dB) at <strong>400 MHz–20+ GHz</strong>—but cavity size scales with wavelength (&lambda;/4 at 21.4 MHz is <strong>3.5 meters</strong>!). Acoustic waves in quartz travel 100,000× slower than EM waves in air, shrinking a 3.5 m cavity into a 7×5 mm MCF.<br>
+          <strong>BAW/FBAR:</strong> Uses sub-micron AlN films strictly for <strong>1.5–10+ GHz</strong> cellular/Wi-Fi; physically impossible at MHz IFs.</p>
+        </div>
+        <div class="card">
+          <h4>MCF vs. LC Lumped-Element &amp; Discrete Crystal Filters</h4>
+          <p><strong>LC Filters:</strong> Cheap and flexible from DC–3 GHz, but inductor Q (~10–100) makes narrowband &lt;1% FBW filtering impossible due to massive insertion loss and rounded skirts.<br>
+          <strong>Discrete Crystal Filters:</strong> Use separate crystals + transformers for ultra-custom SSB/CW shapes or higher drive levels, but are much bulkier, require manual tuning, and cost 3–10× more than SMD MCFs.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLETE 8-TECHNOLOGY BENCHMARK TABLE -->
+    <div class="viz-box">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">Comprehensive 8-Technology RF/IF Filter Comparison Matrix</div>
+          <div class="viz-sub">Side-by-side engineering &amp; commercial benchmark across all major analog filter architectures.</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Filter Technology</th>
+              <th>Physical Mechanism</th>
+              <th>Typical Freq Range</th>
+              <th>Unloaded Q (Q<sub>u</sub>)</th>
+              <th>Fractional BW (FBW)</th>
+              <th>Insertion Loss</th>
+              <th>Skirt Selectivity</th>
+              <th>Temp Stability</th>
+              <th>Power Handling</th>
+              <th>Size &amp; Cost</th>
+              <th>Primary Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td><strong>MCF (Monolithic Crystal)</strong></td>
+              <td>Bulk thickness-shear acoustic wave in AT-cut quartz; lateral coupling</td>
+              <td class="mono">5 – 150 MHz<br><span style="font-size:0.76rem;color:var(--primary);">(Mercury: 10.7–50.85)</span></td>
+              <td class="mono">10,000 – 100,000+</td>
+              <td class="mono">0.005% – 0.2%</td>
+              <td>Low–Mod (1.5–4 dB)</td>
+              <td><span class="pill pill-emerald">Brick-Wall</span></td>
+              <td><span class="pill pill-emerald">Excellent</span> (~±10–20 ppm)</td>
+              <td>Low (~1–10 mW / 0–10 dBm)</td>
+              <td>Small SMD/DIP · Moderate ($1–$8)</td>
+              <td>Narrowband 1st IF channel selection (LMR, telemetry, marine/aviation)</td>
+            </tr>
+            <tr>
+              <td><strong>SAW / TC-SAW</strong></td>
+              <td>Surface acoustic wave via IDT fingers on piezo wafer</td>
+              <td class="mono">30 MHz – 2.7 GHz</td>
+              <td class="mono">1,000 – 3,000</td>
+              <td class="mono">0.1% – 5% (up to 10%)</td>
+              <td>Mod–High (1.5–6 dB RF; 6–15 dB narrow IF)</td>
+              <td><span class="pill pill-blue">High</span></td>
+              <td>Fair (Good w/ TC-SAW)</td>
+              <td>Mod (up to ~1–2 W)</td>
+              <td>Ultra-tiny · Very Low ($0.10–$1.50)</td>
+              <td>Smartphone RF front-end, GPS, Wi-Fi, wideband IF</td>
+            </tr>
+            <tr>
+              <td><strong>Piezo-Ceramic (IF)</strong></td>
+              <td>Bulk piezoelectric resonance in PZT ceramic discs/plates</td>
+              <td class="mono">455 kHz, 4.5 / 10.7 / 21.4 MHz</td>
+              <td class="mono">500 – 2,000</td>
+              <td class="mono">0.5% – 5%</td>
+              <td>Mod (2–6 dB)</td>
+              <td><span class="pill pill-amber">Moderate</span></td>
+              <td>Poor–Fair (±0.3–0.5%)</td>
+              <td>Low (~10 mW)</td>
+              <td>Small · Ultra-Low ($0.08–$0.40)</td>
+              <td>Consumer AM/FM broadcast radios, low-cost walkie-talkies, 2nd IF</td>
+            </tr>
+            <tr>
+              <td><strong>Dielectric Ceramic (RF)</strong></td>
+              <td>TEM electromagnetic resonance in high-&epsilon;<sub>r</sub> ceramic monoblock</td>
+              <td class="mono">300 MHz – 6 GHz</td>
+              <td class="mono">1,000 – 5,000</td>
+              <td class="mono">0.5% – 10%</td>
+              <td>Low (0.8–3 dB)</td>
+              <td><span class="pill pill-blue">High</span></td>
+              <td>Good</td>
+              <td>Mod–High (2–50 W)</td>
+              <td>Medium SMD · Low–Mod ($1–$15)</td>
+              <td>4G/5G small cells, base station RF, rugged UHF/SHF links</td>
+            </tr>
+            <tr>
+              <td><strong>BAW / FBAR</strong></td>
+              <td>Vertical bulk acoustic wave in thin AlN / ScAlN membrane</td>
+              <td class="mono">1.5 GHz – 10+ GHz</td>
+              <td class="mono">1,500 – 3,500+</td>
+              <td class="mono">1% – 6%</td>
+              <td>Low (1–2.5 dB)</td>
+              <td><span class="pill pill-emerald">Very High</span></td>
+              <td>Very Good</td>
+              <td>Mod (2–5 W)</td>
+              <td>Ultra-tiny · Mod ($0.40–$2.50)</td>
+              <td>High-band 5G/LTE duplexers, Wi-Fi 6E/7 coexistence</td>
+            </tr>
+            <tr>
+              <td><strong>Air Cavity / Combline</strong></td>
+              <td>Electromagnetic standing waves inside machined metal cavity</td>
+              <td class="mono">400 MHz – 20+ GHz</td>
+              <td class="mono">5,000 – 20,000+</td>
+              <td class="mono">0.1% – 20%+</td>
+              <td><span class="pill pill-emerald">Ultra-Low</span> (0.2–1 dB)</td>
+              <td><span class="pill pill-emerald">Very High</span></td>
+              <td>Very Good (Invar/comp.)</td>
+              <td><span class="pill pill-emerald">Extreme</span> (50 W – kW+)</td>
+              <td>Bulky/Heavy · High ($50–$2,000+)</td>
+              <td>Macro base station duplexers, radar, broadcast transmitters</td>
+            </tr>
+            <tr>
+              <td><strong>LC Lumped-Element</strong></td>
+              <td>Discrete or LTCC/PCB inductors (L) and capacitors (C)</td>
+              <td class="mono">DC – 3 GHz</td>
+              <td class="mono">10 – 100</td>
+              <td class="mono">5% – 50%+</td>
+              <td>Low (wide) / Severe (narrow)</td>
+              <td><span class="pill pill-rose">Gentle</span></td>
+              <td>Fair (component tol.)</td>
+              <td>Mod–High (1–100+ W)</td>
+              <td>Small–Med · Ultra-Low ($0.05–$2)</td>
+              <td>Harmonic suppression, anti-aliasing, wideband pre-selection</td>
+            </tr>
+            <tr>
+              <td><strong>Discrete Crystal</strong></td>
+              <td>Multiple individual quartz crystals wired in ladder/lattice</td>
+              <td class="mono">1 MHz – 100+ MHz</td>
+              <td class="mono">20,000 – 150,000+</td>
+              <td class="mono">0.001% – 0.5%</td>
+              <td>Low–Mod (2–5 dB)</td>
+              <td><span class="pill pill-emerald">Ultimate</span> (Custom)</td>
+              <td><span class="pill pill-emerald">Excellent</span></td>
+              <td>Low–Mod (up to +15 dBm)</td>
+              <td>Large Module · High ($15–$150+)</td>
+              <td>Custom SSB/CW ham transceivers, mil/aerospace specialty filters</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: SWEET SPOT APPLICATIONS -->
+<section id="sweet-spot">
+  <div class="container">
+    <span class="section-tag">Question 3 · The Sweet-Spot Application</span>
+    <h2 class="section-title">Where MCF Wins Decisively: Narrowband Superheterodyne IF Gatekeeping</h2>
+    <p class="section-lead">
+      MCF's undisputed commercial sweet spot is the <strong>1st Intermediate Frequency (IF) roofing &amp; channel-selection stage</strong> of narrowband VHF/UHF superheterodyne receivers operating in crowded, mission-critical RF environments—where weak desired signals sit mere kilohertz away from high-power adjacent transmitters.
+    </p>
+
+    <!-- SUPERHETERODYNE ARCHITECTURE SVG -->
+    <div class="viz-box" style="margin-bottom: 1.6rem;">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">Inside a Dual-Conversion VHF/UHF Receiver: Why the MCF Sits at the 1st IF</div>
+          <div class="viz-sub">Illustrating how a 45 MHz or 21.4 MHz MCF strips out adjacent interferers and blocks the −910 kHz image before the 2nd mixer or ADC saturates.</div>
+        </div>
+        <span class="pill pill-blue">Classic LMR / DMR / Marine Architecture</span>
+      </div>
+      <svg viewBox="0 0 980 230" role="img" aria-label="Dual Conversion Superheterodyne Receiver Block Diagram with MCF at 1st IF">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+          </marker>
+          <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+          </marker>
+        </defs>
+        <!-- Antenna -->
+        <g transform="translate(18,72)">
+          <line x1="22" y1="32" x2="22" y2="8" stroke="#64748b" stroke-width="2.5"/>
+          <polyline points="8,8 22,22 36,8" fill="none" stroke="#64748b" stroke-width="2.5"/>
+          <text x="22" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">VHF/UHF RF</text>
+          <text x="22" y="68" text-anchor="middle" font-size="10" fill="#64748b">136–520 MHz</text>
+        </g>
+        <line x1="48" y1="104" x2="88" y2="104" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- RF Preselector + LNA -->
+        <rect x="92" y="72" width="118" height="64" rx="8" fill="var(--bg-alt)" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <text x="151" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">RF BPF + LNA</text>
+        <text x="151" y="114" text-anchor="middle" font-size="10" fill="#64748b">LC / SAW / Cavity</text>
+        <text x="151" y="128" text-anchor="middle" font-size="9.5" fill="#64748b">Wideband (MHz)</text>
+        <line x1="210" y1="104" x2="246" y2="104" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- 1st Mixer -->
+        <circle cx="272" cy="104" r="24" fill="var(--bg-alt)" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <line x1="258" y1="90" x2="286" y2="118" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="286" y1="90" x2="258" y2="118" stroke="#64748b" stroke-width="1.8"/>
+        <text x="272" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">1st Mixer</text>
+        <line x1="272" y1="168" x2="272" y2="132" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+        <rect x="234" y="172" width="76" height="28" rx="6" fill="var(--bg-alt)" stroke="var(--border-strong)"/>
+        <text x="272" y="190" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">1st LO (PLL)</text>
+
+        <line x1="296" y1="104" x2="342" y2="104" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+
+        <!-- MCF HERO BLOCK -->
+        <rect x="348" y="46" width="218" height="116" rx="12" fill="var(--primary-soft)" stroke="#1d4ed8" stroke-width="2.5"/>
+        <rect x="364" y="34" width="186" height="22" rx="11" fill="#1d4ed8"/>
+        <text x="457" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">★ 1st IF MCF (SWEET SPOT)</text>
+        <text x="457" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="var(--primary)">21.4 / 45.0 / 50.85 MHz</text>
+        <text x="457" y="98" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">±3.75 to ±7.5 kHz Brick-Wall</text>
+        <text x="457" y="116" text-anchor="middle" font-size="10" fill="var(--text-muted)">• Strips adjacent ±12.5/25 kHz blockers</text>
+        <text x="457" y="131" text-anchor="middle" font-size="10" fill="var(--text-muted)">• 70–80 dB rejection at −910 kHz image</text>
+        <text x="457" y="147" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--emerald)">Mercury: 45MQ15B / 21M7.5D</text>
+
+        <line x1="566" y1="104" x2="610" y2="104" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+
+        <!-- 2nd Mixer -->
+        <circle cx="636" cy="104" r="24" fill="var(--bg-alt)" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <line x1="622" y1="90" x2="650" y2="118" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="650" y1="90" x2="622" y2="118" stroke="#64748b" stroke-width="1.8"/>
+        <text x="636" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">2nd Mixer</text>
+        <line x1="636" y1="168" x2="636" y2="132" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+        <rect x="590" y="172" width="92" height="28" rx="6" fill="var(--bg-alt)" stroke="var(--border-strong)"/>
+        <text x="636" y="190" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">2nd LO (−455k)</text>
+
+        <line x1="660" y1="104" x2="700" y2="104" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- 2nd IF Ceramic / DSP -->
+        <rect x="704" y="72" width="124" height="64" rx="8" fill="var(--bg-alt)" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <text x="766" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">2nd IF (455 kHz)</text>
+        <text x="766" y="112" text-anchor="middle" font-size="10" fill="#64748b">Piezo-Ceramic or</text>
+        <text x="766" y="126" text-anchor="middle" font-size="10" fill="#64748b">Direct IF ADC</text>
+
+        <line x1="828" y1="104" x2="862" y2="104" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Demod / DSP -->
+        <rect x="866" y="72" width="98" height="64" rx="8" fill="var(--emerald-soft)" stroke="var(--emerald)" stroke-width="1.5"/>
+        <text x="915" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--emerald)">DSP / Demod</text>
+        <text x="915" y="114" text-anchor="middle" font-size="10" fill="var(--text-muted)">Voice / Data</text>
+        <text x="915" y="128" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Clean SNR</text>
+      </svg>
+    </div>
+
+    <!-- 6 APPLICATION VERTICALS -->
+    <div class="grid-3">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+          <h3 style="margin:0;">1. LMR / PMR &amp; Public Safety</h3>
+          <span class="pill pill-emerald">#1 Core Market</span>
+        </div>
+        <p><strong>Standards:</strong> DMR, APCO P25 (Phase 1 &amp; 2), TETRA, NXDN, analog VHF/UHF two-way radios (police, fire, EMS, logistics).</p>
+        <p><strong>Why MCF:</strong> Strict regulatory adjacent-channel selectivity masks at <strong>12.5 kHz &amp; 25 kHz spacing</strong> plus flat passband ripple (&le;1 dB) to prevent ISI in C4FM/CQPSK/DQPSK digital modulation.</p>
+        <p class="mono" style="font-size:0.78rem;color:var(--primary);">Mercury Fit: 45MQ7.5B · 45MQ15B · 21MQ15B</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+          <h3 style="margin:0;">2. Base Stations &amp; Repeaters</h3>
+          <span class="pill pill-blue">High-Pole Niche</span>
+        </div>
+        <p><strong>Systems:</strong> Trunked radio towers, simulcast repeaters, multi-transmitter co-site installations where transmitters sit inches from receivers.</p>
+        <p><strong>Why MCF:</strong> Demands <strong>6-pole to 8-pole</strong> tandem quartz filters achieving <strong>65–90 dB stopband attenuation</strong> to prevent receiver desense from neighboring channels.</p>
+        <p class="mono" style="font-size:0.78rem;color:var(--primary);">Mercury Fit: 10M7.5D (49T/L2) · 21M15D (U1/S2)</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+          <h3 style="margin:0;">3. Marine &amp; Aviation Radios</h3>
+          <span class="pill pill-cyan">Safety-Critical</span>
+        </div>
+        <p><strong>Bands:</strong> Marine VHF (156–162 MHz, 25 kHz ch.), Civil Airband AM (118–137 MHz, 8.33/25 kHz ch.), AIS transponders.</p>
+        <p><strong>Why MCF:</strong> Uncompromising blocking immunity near high-power harbor/airport transmitters, thermal stability across harsh sea/cabin environments, and decades-long reliability.</p>
+        <p class="mono" style="font-size:0.78rem;color:var(--primary);">Mercury Fit: 21MQ7.5A · 45MQ15B · 21M15C</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+          <h3 style="margin:0;">4. Industrial Telemetry &amp; SCADA</h3>
+          <span class="pill pill-amber">Long-Range</span>
+        </div>
+        <p><strong>Systems:</strong> Oil/gas pipeline RTUs, electrical smart-grid monitoring, water utilities, mining &amp; railway narrowband telemetry links.</p>
+        <p><strong>Why MCF:</strong> Pulls ultra-weak narrowband FSK/GFSK data packets (6.25–12.5 kHz) out of high-EMI industrial noise floors over tens of kilometers with minimal insertion loss.</p>
+        <p class="mono" style="font-size:0.78rem;color:var(--primary);">Mercury Fit: 21MQ7.5A · 10M7.5B/C · 45M7.5B</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+          <h3 style="margin:0;">5. High-Dynamic-Range SDR &amp; Ham</h3>
+          <span class="pill pill-violet">Roofing Filter</span>
+        </div>
+        <p><strong>Systems:</strong> Contest-grade HF/VHF amateur transceivers, hybrid superhet-SDR receivers.</p>
+        <p><strong>Why MCF:</strong> Acts as a narrow analog <strong>"roofing filter"</strong> ahead of the ADC/DSP so strong adjacent stations don't clip the ADC dynamic range—combining quartz blocking immunity with DSP flexibility.</p>
+        <p class="mono" style="font-size:0.78rem;color:var(--primary);">Mercury Fit: 10M7.5C/D · 45MQ7.5B · 50.85MQ15B</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+          <h3 style="margin:0;">6. Defense, Tactical &amp; Test Gear</h3>
+          <span class="pill pill-rose">High-Spec</span>
+        </div>
+        <p><strong>Systems:</strong> Military tactical VHF/UHF radios, spectrum analyzer resolution-bandwidth (RBW) IF chains, RF signal monitoring.</p>
+        <p><strong>Why MCF:</strong> Extreme out-of-band spurious suppression, zero software/clock-spur leakage, and rugged shock/temperature resilience (note: defense often demands 70–150 MHz 3rd OT &amp; −40/+85°C).</p>
+        <p class="mono" style="font-size:0.78rem;color:var(--amber);">Growth Area for Mercury (Custom Temp / Higher IF)</p>
+      </div>
+    </div>
+
+    <div class="callout amber" style="margin-top:1.5rem;">
+      <div class="callout-title">Commercial Reality Check: Has Direct-Conversion SDR / Zero-IF Killed the MCF Market?</div>
+      <p>
+        <strong>No—it reshaped it into a high-margin, defensible niche.</strong> In low-cost consumer radios and wideband IoT (where BOM cost and panoramic bandwidth trump blocking immunity), single-chip direct-conversion / zero-IF transceivers with digital FIR filters have largely replaced MCFs. However, in <strong>mission-critical LMR (P25/TETRA/DMR), maritime/aviation safety, industrial SCADA, and military co-site comms</strong>, zero-IF ADCs still suffer from strong adjacent-channel overload, reciprocal mixing, and higher power draw. Consequently, MCF demand remains structurally sticky with high switching costs, long 10–15 year product lifecycles, and shrinking legacy supplier competition.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: COMPETITIVE LANDSCAPE -->
+<section id="competitors">
+  <div class="container">
+    <span class="section-tag">Question 4 · Competitive Landscape</span>
+    <h2 class="section-title">Global MCF Competitors &amp; Strategic Benchmark vs. Mercury Crystal</h2>
+    <p class="section-lead">
+      The global MCF supply base has consolidated significantly—several historical Japanese crystal giants (such as Toyocom/Epson and Kyocera) shifted R&amp;D heavily toward timing oscillators and SAW/BAW, leaving a well-defined ecosystem across <strong>Tier-1 Japanese leaders</strong>, <strong>Western Hi-Rel/Specialty makers</strong>, and <strong>Taiwan/China volume &amp; peer suppliers</strong>.
+    </p>
+
+    <div class="viz-box" style="margin-bottom: 1.6rem;">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">Global MCF Competitor Matrix (Benchmarked Against Mercury Electronic)</div>
+          <div class="viz-sub">Filter by market tier to compare packages, frequency ceilings, pole capabilities, and strategic focus.</div>
+        </div>
+        <div class="control-group" id="compTierFilters">
+          <button class="tab-btn active" data-tier="ALL">All Tiers (12)</button>
+          <button class="tab-btn" data-tier="Benchmark">Mercury (Focal)</button>
+          <button class="tab-btn" data-tier="Tier-1 Japan">Tier-1 Japan</button>
+          <button class="tab-btn" data-tier="Western Hi-Rel">Western Hi-Rel / Catalog</button>
+          <button class="tab-btn" data-tier="TW/CN Peer">Taiwan &amp; China Peers</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Manufacturer</th>
+              <th>Tier / HQ</th>
+              <th>Key MCF Series</th>
+              <th>Package Footprints</th>
+              <th>Freq Ceiling (Mode)</th>
+              <th>Max Poles</th>
+              <th>Strategic Positioning vs. Mercury</th>
+            </tr>
+          </thead>
+          <tbody id="compTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MERCURY STRATEGIC GAP & POSITIONING SUMMARY -->
+    <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:1rem;">Strategic Benchmark: Mercury Crystal's Position &amp; Whitespace Opportunities</h3>
+    <div class="grid-4">
+      <div class="card swot-card strength">
+        <h4>✅ Core Strengths</h4>
+        <ul class="clean">
+          <li><strong>Single-Package 4-Pole 7050 SMD (<span class="mono">MQ</span>):</strong> Matches Tier-1 NDK (<span class="mono">NM7050SE</span>) and KDS (<span class="mono">DSF753</span>) footprint &amp; 80 dB image rejection.</li>
+          <li><strong>Full Workhorse IF Coverage:</strong> Covers 10.7, 21.4, 21.7, 45.0, 50.85 MHz across all 12.5/20/25/50 kHz LMR masks.</li>
+          <li><strong>High-Pole Legacy Continuity:</strong> Thru-hole 49T/U1/U5 &amp; single-case L1/L2/S1/S2 up to <strong>8 poles / 90 dB</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="card swot-card gap">
+        <h4>⚠️ Key Portfolio Gaps</h4>
+        <ul class="clean">
+          <li><strong>No 3rd-Overtone / High-IF (&gt;51 MHz):</strong> Stops at 50.85 MHz fundamental; misses 70, 73.35, 90, and 110–150 MHz IF markets served by NDK &amp; Golledge.</li>
+          <li><strong>No Sub-7050 SMD:</strong> Lacks 5032 or 4×4 / 3×3 mm ultra-compact SMD options offered by KDS (<span class="mono">DSF444/334</span>).</li>
+          <li><strong>Standard Temp Spec:</strong> Catalog defaults to −20°C~+70°C (customizable, but industrial/auto buyers expect −40°C~+85°C standard).</li>
+        </ul>
+      </div>
+
+      <div class="card swot-card opp">
+        <h4>🚀 Commercial Opportunities</h4>
+        <ul class="clean">
+          <li><strong>Japanese Legacy Exit Capture:</strong> As some legacy makers EOL thru-hole or low-volume MCF lines, Mercury is well-placed to capture long-lifecycle LMR/marine redesigns.</li>
+          <li><strong>73.35 / 90 MHz Line Extension:</strong> Adding 73.35 MHz 4-pole 7050 SMD directly targets modern DMR/P25 up-conversion receivers.</li>
+          <li><strong>Better Web Spec Discovery:</strong> Exposing exact model parameters &amp; −40/+85°C grades directly on the catalog page improves engineer design-in speed.</li>
+        </ul>
+      </div>
+
+      <div class="card swot-card threat">
+        <h4>🛡️ Competitive Threats</h4>
+        <ul class="clean">
+          <li><strong>Mainland Price Pressure:</strong> High-volume Chinese makers (e.g., SJK) compete aggressively on cost in standard 7050 / UM-1 walkie-talkie sockets.</li>
+          <li><strong>Architectural Substitution:</strong> Direct-conversion / low-IF RFICs steadily absorb entry-level consumer &amp; mid-tier radio designs.</li>
+          <li><strong>Miniaturization Push:</strong> Next-gen handheld DMR/TETRA terminals squeeze PCB space below 7.0×5.0 mm.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: INTERACTIVE FILTER SELECTION ADVISOR -->
+<section id="advisor">
+  <div class="container">
+    <span class="section-tag">Interactive Engineering &amp; Sales Tool</span>
+    <h2 class="section-title">RF / IF Filter Technology Selection Advisor</h2>
+    <p class="section-lead">
+      Configure your system requirements below to immediately see whether a <strong>Monolithic Crystal Filter (MCF)</strong>—or a competing technology like SAW, Ceramic, BAW, Air Cavity, or LC—is the right architectural fit, along with concrete Mercury model matches where applicable.
+    </p>
+
+    <div class="viz-box">
+      <div class="grid-4" style="margin-bottom:1rem;">
+        <div>
+          <label class="control-label" for="advFreq" style="display:block;margin-bottom:0.35rem;">1. Center Frequency</label>
+          <select id="advFreq" style="width:100%;">
+            <option value="sub1">455 kHz – 5 MHz (Low IF)</option>
+            <option value="if_core" selected>10 – 55 MHz (Classic 1st IF)</option>
+            <option value="if_high">60 – 150 MHz (High VHF IF)</option>
+            <option value="uhf">300 MHz – 2.5 GHz (UHF / L-Band)</option>
+            <option value="shf">2.5 GHz – 10+ GHz (5G / Microwave)</option>
+          </select>
+        </div>
+        <div>
+          <label class="control-label" for="advBw" style="display:block;margin-bottom:0.35rem;">2. Channel Bandwidth (FBW)</label>
+          <select id="advBw" style="width:100%;">
+            <option value="ultra" selected>Ultra-Narrow (&lt;0.15% FBW · e.g. 7.5–30 kHz)</option>
+            <option value="narrow">Narrow–Moderate (0.2% – 5% FBW)</option>
+            <option value="wide">Wideband (&gt;5% FBW)</option>
+          </select>
+        </div>
+        <div>
+          <label class="control-label" for="advPower" style="display:block;margin-bottom:0.35rem;">3. Signal Power Level</label>
+          <select id="advPower" style="width:100%;">
+            <option value="rx" selected>Receive Path (&lt;10 mW / +10 dBm)</option>
+            <option value="med">Moderate TX/RX (0.5 – 20 W)</option>
+            <option value="high">High Power TX (&gt;20 W – kW)</option>
+          </select>
+        </div>
+        <div>
+          <label class="control-label" for="advPriority" style="display:block;margin-bottom:0.35rem;">4. Key Priority</label>
+          <select id="advPriority" style="width:100%;">
+            <option value="selectivity" selected>Max Selectivity &amp; Blocking Immunity</option>
+            <option value="size">Smallest SMD Footprint</option>
+            <option value="cost">Lowest Mass-Market BOM Cost</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="advisor-result" id="advisorOutput"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <strong>Monolithic Crystal Filter (MCF) Technical &amp; Commercial Briefing</strong><br>
+      Primary Catalog Source: <a href="https://www.mercury-crystal.com/?action=products&cid=JDN3LF7S2J" target="_blank" rel="noopener">Mercury Electronic Ind. Co., Ltd. (mercury-crystal.com)</a> — MQ, 49T, U1 &amp; U5 Datasheets.
+    </div>
+    <div style="text-align:right;">
+      Self-contained interactive HTML report · Works 100% offline<br>
+      Includes inline SVG physics simulator, positioning map, radar benchmark &amp; 48-model explorer.
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// 1. THEME TOGGLE & SCROLL SPY
+// ============================================================
+const themeBtn = document.getElementById('themeToggle');
+themeBtn.addEventListener('click', () => {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  themeBtn.textContent = isDark ? '🌙 Dark' : '☀️ Light';
+});
+
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll', () => {
+  const y = window.scrollY + 110;
+  let current = sections[0]?.id;
+  for (const sec of sections) {
+    if (sec.offsetTop <= y) current = sec.id;
+  }
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+}, { passive: true });
+
+// ============================================================
+// 2. MERCURY CRYSTAL 38-MODEL DATASET & EXPLORER
+// ============================================================
+const mercuryModels = [
+  // MQ Series (10 models)
+  { model:'21MQ7.5A', series:'MQ', freq:'21.400', poles:2, ch:'12.5 kHz', pbw:'±3.75 kHz', sbw:'20 dB / ±18 kHz', il:'2.0 dB', rip:'1.0 dB', attn:'70 dB @ −910 kHz', imp:'850 // 6.0 (SMD)' },
+  { model:'21MQ15A', series:'MQ', freq:'21.400', poles:2, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'18 dB / ±25 kHz', il:'1.5 dB', rip:'0.5 dB', attn:'70 dB @ −910 kHz', imp:'1500 // 2.5 (SMD)' },
+  { model:'21MQ15B', series:'MQ', freq:'21.400', poles:4, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'40 dB / ±25 kHz', il:'3.0 dB', rip:'1.0 dB', attn:'70 dB @ −910 kHz', imp:'1800 // 0.35 (Cc=5pF)' },
+  { model:'21MQ30A', series:'MQ', freq:'21.400', poles:2, ch:'50.0 kHz', pbw:'±15 kHz', sbw:'15 dB / ±50 kHz', il:'2.0 dB', rip:'1.5 dB', attn:'60 dB @ −910 kHz', imp:'2500 // 0 (SMD)' },
+  { model:'21.7MQ15A', series:'MQ', freq:'21.700', poles:2, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'18 dB / ±28 kHz', il:'2.0 dB', rip:'1.0 dB', attn:'70 dB @ −910 kHz', imp:'1500 // 2.5 (SMD)' },
+  { model:'45MQ7.5A', series:'MQ', freq:'45.000', poles:2, ch:'12.5 kHz', pbw:'±3.75 kHz', sbw:'15 dB / ±18 kHz', il:'2.0 dB', rip:'1.0 dB', attn:'70 dB @ −910 kHz', imp:'350 // 6.0 (SMD)' },
+  { model:'45MQ7.5B', series:'MQ', freq:'45.000', poles:4, ch:'12.5 kHz', pbw:'±3.75 kHz', sbw:'40 dB / ±15 kHz', il:'4.0 dB', rip:'1.0 dB', attn:'80 dB @ −910 kHz', imp:'300 // 5.0 (Cc=16pF)' },
+  { model:'45MQ15A', series:'MQ', freq:'45.000', poles:2, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'15 dB / ±25 kHz', il:'2.0 dB', rip:'1.0 dB', attn:'70 dB @ −910 kHz', imp:'560 // 6.0 (SMD)' },
+  { model:'45MQ15B', series:'MQ', freq:'45.000', poles:4, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'30 dB / ±25 kHz', il:'3.0 dB', rip:'1.0 dB', attn:'80 dB @ −910 kHz', imp:'800 // 1.7 (Cc=8pF)' },
+  { model:'50.85MQ15B', series:'MQ', freq:'50.850', poles:4, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'35 dB / ±25 kHz', il:'3.0 dB', rip:'1.0 dB', attn:'80 dB @ −910 kHz', imp:'620 // 0.5 (Cc=5pF)' },
+  // 49T Series (16 models)
+  { model:'10M7.5A', series:'49T', freq:'10.700', poles:2, ch:'12.5 kHz', pbw:'±3.75 kHz', sbw:'20 dB / ±18 kHz', il:'1.5 dB', rip:'0.5 dB', attn:'35 dB @ ±300~1000k', imp:'1.8K // 5.0' },
+  { model:'10M7.5B', series:'49T', freq:'10.700', poles:4, ch:'12.5 kHz', pbw:'±3.75 kHz', sbw:'40 dB / ±14 kHz', il:'2.5 dB', rip:'1.0 dB', attn:'65 dB @ ±300~1000k', imp:'1.8K // 4.5 (pair)' },
+  { model:'10M7.5C', series:'49T', freq:'10.700', poles:6, ch:'12.5 kHz', pbw:'±3.75 kHz', sbw:'45 dB / ±8.75 kHz', il:'3.5 dB', rip:'2.0 dB', attn:'65 dB @ ±12.5~300k', imp:'1.8K // 3.5 (3pc/L1)' },
+  { model:'10M7.5D', series:'49T', freq:'10.700', poles:8, ch:'12.5 kHz', pbw:'±3.75 kHz', sbw:'65 dB / ±8.75 kHz', il:'4.0 dB', rip:'2.0 dB', attn:'90 dB @ ±12.5~300k', imp:'1.8K // 3.5 (4pc/L2)' },
+  { model:'10M12A', series:'49T', freq:'10.700', poles:2, ch:'20.0 kHz', pbw:'±6.0 kHz', sbw:'18 dB / ±25 kHz', il:'2.0 dB', rip:'0.5 dB', attn:'35 dB @ ±300~1000k', imp:'2.5K // 2.5' },
+  { model:'10M12B', series:'49T', freq:'10.700', poles:4, ch:'20.0 kHz', pbw:'±6.0 kHz', sbw:'40 dB / ±20 kHz', il:'2.5 dB', rip:'1.0 dB', attn:'65 dB @ ±300~1000k', imp:'2.5K // 1.5 (pair)' },
+  { model:'10M12C', series:'49T', freq:'10.700', poles:6, ch:'20.0 kHz', pbw:'±6.0 kHz', sbw:'45 dB / ±15 kHz', il:'4.0 dB', rip:'2.0 dB', attn:'65 dB @ ±20~300k', imp:'2.5K // 1.5 (3pc/L1)' },
+  { model:'10M12D', series:'49T', freq:'10.700', poles:8, ch:'20.0 kHz', pbw:'±6.0 kHz', sbw:'65 dB / ±15 kHz', il:'2.0 dB*', rip:'2.0 dB', attn:'90 dB @ ±20~300k', imp:'2.5K // 1.5 (4pc/L2)' },
+  { model:'10M15A', series:'49T', freq:'10.700', poles:2, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'18 dB / ±25 kHz', il:'1.5 dB', rip:'0.5 dB', attn:'35 dB @ ±300~1000k', imp:'3.0K // 2.0' },
+  { model:'10M15B', series:'49T', freq:'10.700', poles:4, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'40 dB / ±25 kHz', il:'2.5 dB', rip:'1.0 dB', attn:'55 dB @ ±300~1000k', imp:'3.0K // 1.5 (pair)' },
+  { model:'10M15C', series:'49T', freq:'10.700', poles:6, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'45 dB / ±18 kHz', il:'3.0 dB', rip:'2.0 dB', attn:'65 dB @ ±25~300k', imp:'3.3K // 1.5 (3pc/L1)' },
+  { model:'10M15D', series:'49T', freq:'10.700', poles:8, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'65 dB / ±18 kHz', il:'4.0 dB', rip:'2.0 dB', attn:'90 dB @ ±25~300k', imp:'3.3K // 1.5 (4pc/L2)' },
+  { model:'10M30A', series:'49T', freq:'10.700', poles:2, ch:'50.0 kHz', pbw:'±15 kHz', sbw:'15 dB / ±50 kHz', il:'1.5 dB', rip:'0.5 dB', attn:'30 dB @ ±300~1000k', imp:'5.0K // 0' },
+  { model:'10M30B', series:'49T', freq:'10.700', poles:4, ch:'50.0 kHz', pbw:'±15 kHz', sbw:'30 dB / ±40 kHz', il:'2.5 dB', rip:'1.0 dB', attn:'30 dB @ ±300~1000k', imp:'5.5K // −1.0 (pair)' },
+  { model:'10M30C', series:'49T', freq:'10.700', poles:6, ch:'50.0 kHz', pbw:'±15 kHz', sbw:'60 dB / ±45 kHz', il:'3.0 dB', rip:'2.0 dB', attn:'65 dB @ ±45~300k', imp:'5.5K // −1.0 (3pc/L1)' },
+  { model:'10M30D', series:'49T', freq:'10.700', poles:8, ch:'50.0 kHz', pbw:'±15 kHz', sbw:'60 dB / ±30 kHz', il:'3.5 dB', rip:'2.0 dB', attn:'90 dB @ ±50~300k', imp:'5.5K // −1.0 (4pc/L2)' },
+  // U1/U5 Series - 21.4 MHz (all 16 models) & 45.0 MHz (all 6 models)
+  { model:'21M7.5A', series:'U1/U5', freq:'21.400', poles:2, ch:'12.5 kHz', pbw:'±3.75 kHz', sbw:'20 dB / ±18 kHz', il:'1.5 dB', rip:'0.5 dB', attn:'35 dB @ ±300~1000k', imp:'850 // 6.0' },
+  { model:'21M7.5B', series:'U1/U5', freq:'21.400', poles:4, ch:'12.5 kHz', pbw:'±3.75 kHz', sbw:'40 dB / ±15 kHz', il:'2.5 dB', rip:'1.0 dB', attn:'65 dB @ ±300~1000k', imp:'850 // 5.0 (pair)' },
+  { model:'21M7.5C', series:'U1/U5', freq:'21.400', poles:6, ch:'12.5 kHz', pbw:'±3.75 kHz', sbw:'45 dB / ±8.75 kHz', il:'3.0 dB', rip:'2.0 dB', attn:'65 dB @ ±12.5~300k', imp:'850 // 5.0 (3pc/S1)' },
+  { model:'21M7.5D', series:'U1/U5', freq:'21.400', poles:8, ch:'12.5 kHz', pbw:'±3.75 kHz', sbw:'65 dB / ±8.75 kHz', il:'4.0 dB', rip:'2.0 dB', attn:'90 dB @ ±12.5~300k', imp:'850 // 5.0 (4pc/S2)' },
+  { model:'21M12A', series:'U1/U5', freq:'21.400', poles:2, ch:'20.0 kHz', pbw:'±6.0 kHz', sbw:'20 dB / ±25 kHz', il:'1.5 dB', rip:'0.5 dB', attn:'35 dB @ ±300~1000k', imp:'1.2K // 3.0' },
+  { model:'21M12B', series:'U1/U5', freq:'21.400', poles:4, ch:'20.0 kHz', pbw:'±6.0 kHz', sbw:'40 dB / ±20 kHz', il:'2.5 dB', rip:'1.0 dB', attn:'65 dB @ ±300~1000k', imp:'1.2K // 2.5 (pair)' },
+  { model:'21M12C', series:'U1/U5', freq:'21.400', poles:6, ch:'20.0 kHz', pbw:'±6.0 kHz', sbw:'45 dB / ±15 kHz', il:'3.0 dB', rip:'2.0 dB', attn:'65 dB @ ±20~300k', imp:'1.2K // 2.5 (3pc/S1)' },
+  { model:'21M12D', series:'U1/U5', freq:'21.400', poles:8, ch:'20.0 kHz', pbw:'±6.0 kHz', sbw:'65 dB / ±15 kHz', il:'4.0 dB', rip:'2.0 dB', attn:'90 dB @ ±20~300k', imp:'1.2K // 2.5 (4pc/S2)' },
+  { model:'21M15A', series:'U1/U5', freq:'21.400', poles:2, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'18 dB / ±25 kHz', il:'1.5 dB', rip:'0.5 dB', attn:'35 dB @ ±300~1000k', imp:'1.5K // 2.0' },
+  { model:'21M15B', series:'U1/U5', freq:'21.400', poles:4, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'40 dB / ±25 kHz', il:'2.5 dB', rip:'1.0 dB', attn:'65 dB @ ±300~1000k', imp:'1.5K // 2.0 (pair)' },
+  { model:'21M15C', series:'U1/U5', freq:'21.400', poles:6, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'45 dB / ±18 kHz', il:'3.0 dB', rip:'2.0 dB', attn:'65 dB @ ±25~300k', imp:'1.5K // 2.0 (3pc/S1)' },
+  { model:'21M15D', series:'U1/U5', freq:'21.400', poles:8, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'65 dB / ±18 kHz', il:'4.0 dB', rip:'2.0 dB', attn:'90 dB @ ±25~300k', imp:'1.5K // 2.0 (4pc/S2)' },
+  { model:'21M30A', series:'U1/U5', freq:'21.400', poles:2, ch:'50.0 kHz', pbw:'±15 kHz', sbw:'15 dB / ±45 kHz', il:'1.5 dB', rip:'0.5 dB', attn:'35 dB @ ±300~1000k', imp:'1.5K // 1.0' },
+  { model:'21M30B', series:'U1/U5', freq:'21.400', poles:4, ch:'50.0 kHz', pbw:'±15 kHz', sbw:'40 dB / ±50 kHz', il:'2.5 dB', rip:'1.0 dB', attn:'65 dB @ ±300~1000k', imp:'2.2K // 0.5 (pair)' },
+  { model:'21M30C', series:'U1/U5', freq:'21.400', poles:6, ch:'50.0 kHz', pbw:'±15 kHz', sbw:'45 dB / ±35 kHz', il:'3.0 dB', rip:'2.0 dB', attn:'65 dB @ ±45~300k', imp:'2.2K // 0.5 (3pc/S1)' },
+  { model:'21M30D', series:'U1/U5', freq:'21.400', poles:8, ch:'50.0 kHz', pbw:'±15 kHz', sbw:'65 dB / ±35 kHz', il:'4.0 dB', rip:'2.0 dB', attn:'90 dB @ ±50~300k', imp:'2.2K // 0.5 (4pc/S2)' },
+  { model:'45M7.5A', series:'U1/U5', freq:'45.000', poles:2, ch:'12.5 kHz', pbw:'±3.75 kHz', sbw:'10 dB / ±12.5 kHz', il:'2.0 dB', rip:'1.0 dB', attn:'65 dB @ ±300~1000k', imp:'200 // 4.0' },
+  { model:'45M7.5B', series:'U1/U5', freq:'45.000', poles:4, ch:'12.5 kHz', pbw:'±3.75 kHz', sbw:'30 dB / ±12.5 kHz', il:'4.0 dB', rip:'1.0 dB', attn:'80 dB @ ±300~1000k', imp:'350 // 6.5 (pair)' },
+  { model:'45M15A', series:'U1/U5', freq:'45.000', poles:2, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'15 dB / ±25 kHz', il:'2.0 dB', rip:'1.0 dB', attn:'35 dB @ ±300~1000k', imp:'650 // 3.0' },
+  { model:'45M15B', series:'U1/U5', freq:'45.000', poles:4, ch:'25.0 kHz', pbw:'±7.5 kHz', sbw:'30 dB / ±25 kHz', il:'3.0 dB', rip:'1.0 dB', attn:'80 dB @ ±300~1000k', imp:'650 // 3.0 (pair)' },
+  { model:'45M30A', series:'U1/U5', freq:'45.000', poles:2, ch:'50.0 kHz', pbw:'±15 kHz', sbw:'15 dB / ±60 kHz', il:'2.5 dB', rip:'1.5 dB', attn:'35 dB @ ±300~1000k', imp:'1.2K // 0' },
+  { model:'45M30B', series:'U1/U5', freq:'45.000', poles:4, ch:'50.0 kHz', pbw:'±15 kHz', sbw:'30 dB / ±50 kHz', il:'3.0 dB', rip:'1.0 dB', attn:'80 dB @ ±300~1000k', imp:'1.2K // 0.7 (pair)' }
+];
+
+function renderMercuryTable() {
+  const s = document.getElementById('mSeries').value;
+  const f = document.getElementById('mFreq').value;
+  const p = document.getElementById('mPoles').value;
+  const q = document.getElementById('mSearch').value.trim().toLowerCase();
+
+  const filtered = mercuryModels.filter(m =>
+    (s === 'ALL' || m.series === s) &&
+    (f === 'ALL' || m.freq === f) &&
+    (p === 'ALL' || String(m.poles) === p) &&
+    (!q || m.model.toLowerCase().includes(q) || m.series.toLowerCase().includes(q) || m.ch.toLowerCase().includes(q))
+  );
+
+  document.getElementById('mercuryCount').textContent = `Showing ${filtered.length} of ${mercuryModels.length} models`;
+  const tbody = document.getElementById('mercuryTableBody');
+  tbody.innerHTML = filtered.map(m => {
+    const pillClass = m.series === 'MQ' ? 'pill-blue' : m.series === '49T' ? 'pill-emerald' : 'pill-violet';
+    return `<tr>
+      <td class="mono" style="font-weight:700;color:var(--text);">${m.model}</td>
+      <td><span class="pill ${pillClass}">${m.series}</span></td>
+      <td class="mono">${m.freq}</td>
+      <td class="mono">${m.poles}P</td>
+      <td>${m.ch}</td>
+      <td class="mono">${m.pbw}</td>
+      <td class="mono">${m.sbw}</td>
+      <td class="mono">${m.il}</td>
+      <td class="mono">${m.rip}</td>
+      <td class="mono">${m.attn}</td>
+      <td class="mono" style="font-size:0.78rem;">${m.imp}</td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="11" style="text-align:center;padding:1.5rem;">No Mercury models match this filter combination.</td></tr>`;
+}
+
+['mSeries','mFreq','mPoles'].forEach(id => document.getElementById(id).addEventListener('change', renderMercuryTable));
+document.getElementById('mSearch').addEventListener('input', renderMercuryTable);
+renderMercuryTable();
+
+// ============================================================
+// 3. PHYSICS SIMULATOR (TRAPPED ENERGY & MODE SPLITTING)
+// ============================================================
+let currentMode = 'sym';
+const gapSlider = document.getElementById('gapSlider');
+
+function renderPhysics() {
+  const g = Number(gapSlider.value); // 1 = narrow gap (wide BW), 100 = wide gap (narrow BW)
+  const gapPx = 28 + (g / 100) * 112; // pixel spacing between electrodes
+  const coupling = Math.max(0.15, 1.0 - (g / 115)); // stronger when gap smaller
+  const halfBwKhz = (3.0 + coupling * 13.5).toFixed(1);
+
+  let labelText = 'Medium Gap (25 kHz Ch.)';
+  let kText = 'Coupling k: Moderate';
+  if (g < 32) { labelText = 'Narrow Gap (50 kHz Wide Ch.)'; kText = 'Coupling k: Strong'; }
+  else if (g > 68) { labelText = 'Wide Gap (12.5 kHz Ultra-Narrow)'; kText = 'Coupling k: Weak'; }
+
+  document.getElementById('gapLabel').textContent = `${labelText}`;
+  document.getElementById('kBadge').textContent = kText;
+  document.getElementById('bwBadge').textContent = `3 dB BW: ±${halfBwKhz} kHz`;
+
+  // Left SVG: Cross-section of AT-Cut Quartz + Dual Electrodes + Acoustic Displacement Curve
+  const svg = document.getElementById('physicsSvg');
+  const cx = 280;
+  const elecW = 105;
+  const e1x = cx - gapPx/2 - elecW;
+  const e2x = cx + gapPx/2;
+  const e1c = e1x + elecW/2;
+  const e2c = e2x + elecW/2;
+
+  // Build displacement profile path across x=30..530
+  const baseY = 204;
+  const amp = 32;
+  let pts = [];
+  for (let x = 30; x <= 530; x += 4) {
+    const d1 = Math.abs(x - e1c) / (elecW * 0.56);
+    const d2 = Math.abs(x - e2c) / (elecW * 0.56);
+    const env1 = d1 <= 1 ? Math.cos(d1 * Math.PI * 0.42) : Math.cos(Math.PI * 0.42) * Math.exp(-(d1 - 1) * (1.8 + g * 0.012));
+    const env2 = d2 <= 1 ? Math.cos(d2 * Math.PI * 0.42) : Math.cos(Math.PI * 0.42) * Math.exp(-(d2 - 1) * (1.8 + g * 0.012));
+    const sign2 = currentMode === 'sym' ? 1 : -1;
+    const val = (env1 + sign2 * env2);
+    const y = baseY - val * amp;
+    pts.push(`${x},${y.toFixed(1)}`);
+  }
+
+  // Shear arrow directions
+  const arrow2Dir = currentMode === 'sym' ? 1 : -1;
+
+  svg.innerHTML = `
+    <text x="16" y="20" font-size="12" font-weight="700" fill="currentColor">AT-Cut Quartz Cross-Section &amp; Acoustic Displacement</text>
+    <text x="16" y="36" font-size="10.5" fill="var(--text-subtle)">${currentMode === 'sym' ? 'Symmetric Mode (f_sym): Both resonators shear IN-PHASE (+ / +)' : 'Antisymmetric Mode (f_asym): Resonators shear OUT-OF-PHASE (+ / −)'}</text>
+
+    <!-- Quartz Blank -->
+    <rect x="28" y="68" width="504" height="58" rx="6" fill="var(--cyan-soft)" stroke="var(--cyan)" stroke-width="1.8"/>
+    <text x="280" y="101" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--cyan)">AT-Cut Quartz Wafer (Bare Cutoff ω_u)</text>
+
+    <!-- Electrodes Top & Bottom -->
+    <rect x="${e1x}" y="60" width="${elecW}" height="9" rx="2" fill="#f59e0b" stroke="#b45309"/>
+    <rect x="${e1x}" y="125" width="${elecW}" height="9" rx="2" fill="#f59e0b" stroke="#b45309"/>
+    <rect x="${e2x}" y="60" width="${elecW}" height="9" rx="2" fill="#f59e0b" stroke="#b45309"/>
+    <rect x="${e2x}" y="125" width="${elecW}" height="9" rx="2" fill="#f59e0b" stroke="#b45309"/>
+
+    <text x="${e1c}" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Input Resonator (ω_e)</text>
+    <text x="${e2c}" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Output Resonator (ω_e)</text>
+
+    <!-- Shear arrows inside quartz -->
+    <line x1="${e1c-18}" y1="84" x2="${e1c+18}" y2="84" stroke="#1d4ed8" stroke-width="2.5"/>
+    <polygon points="${e1c+18},79 ${e1c+26},84 ${e1c+18},89" fill="#1d4ed8"/>
+    <line x1="${e1c+18}" y1="112" x2="${e1c-18}" y2="112" stroke="#1d4ed8" stroke-width="2.5"/>
+    <polygon points="${e1c-18},107 ${e1c-26},112 ${e1c-18},117" fill="#1d4ed8"/>
+
+    <line x1="${e2c - 18*arrow2Dir}" y1="84" x2="${e2c + 18*arrow2Dir}" y2="84" stroke="${currentMode==='sym'?'#1d4ed8':'#e11d48'}" stroke-width="2.5"/>
+    <polygon points="${e2c + 18*arrow2Dir},79 ${e2c + 26*arrow2Dir},84 ${e2c + 18*arrow2Dir},89" fill="${currentMode==='sym'?'#1d4ed8':'#e11d48'}"/>
+    <line x1="${e2c + 18*arrow2Dir}" y1="112" x2="${e2c - 18*arrow2Dir}" y2="112" stroke="${currentMode==='sym'?'#1d4ed8':'#e11d48'}" stroke-width="2.5"/>
+    <polygon points="${e2c - 18*arrow2Dir},107 ${e2c - 26*arrow2Dir},112 ${e2c - 18*arrow2Dir},117" fill="${currentMode==='sym'?'#1d4ed8':'#e11d48'}"/>
+
+    <!-- Gap Callout -->
+    <line x1="${e1x+elecW}" y1="145" x2="${e2x}" y2="145" stroke="var(--emerald)" stroke-width="2"/>
+    <text x="${cx}" y="157" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--emerald)">Gap d (Evanescent Coupling)</text>
+
+    <!-- Baseline for Acoustic Amplitude -->
+    <line x1="28" y1="${baseY}" x2="532" y2="${baseY}" stroke="var(--border-strong)" stroke-dasharray="4 3"/>
+    <polyline points="${pts.join(' ')}" fill="none" stroke="${currentMode==='sym'?'#1d4ed8':'#e11d48'}" stroke-width="3"/>
+    <text x="28" y="256" font-size="10" fill="var(--text-subtle)">Energy Trapping Profile: Acoustic vibration is confined beneath metal pads &amp; decays exponentially in bare quartz.</text>
+    <text x="28" y="272" font-size="10" font-weight="600" fill="var(--primary)">Overlap in the gap determines coupling k → mode spacing Δf = f_asym − f_sym.</text>
+  `;
+
+  // Right SVG: Mode Splitting & Bandpass Response
+  const specSvg = document.getElementById('modeSpectrumSvg');
+  const f0x = 260;
+  const splitPx = 22 + coupling * 92; // spacing between f_sym and f_asym
+  const fsymX = f0x - splitPx/2;
+  const fasymX = f0x + splitPx/2;
+
+  // Compute S21 curve (2-pole coupled resonator response)
+  let curvePts = [];
+  for (let x = 50; x <= 480; x += 3) {
+    const df = (x - f0x) / (splitPx * 0.62);
+    // 2-pole Chebyshev-like magnitude response in dB
+    const magSq = 1 / (1 + 0.12 * Math.pow(2 * df * df - 1, 2) + 0.55 * Math.pow(df, 4));
+    let db = 10 * Math.log10(magSq);
+    db = Math.max(-55, db);
+    const y = 55 + (-db / 55) * 185;
+    curvePts.push(`${x},${y.toFixed(1)}`);
+  }
+
+  specSvg.innerHTML = `
+    <text x="16" y="20" font-size="12" font-weight="700" fill="currentColor">Resulting 2-Pole Passband (S₂₁ Transmission)</text>
+    <text x="16" y="36" font-size="10.5" fill="var(--text-subtle)">Narrower gap → stronger coupling → wider Δf passband</text>
+
+    <!-- Grid -->
+    <line x1="50" y1="55" x2="480" y2="55" stroke="var(--border)" stroke-dasharray="3 3"/>
+    <line x1="50" y1="122" x2="480" y2="122" stroke="var(--border)" stroke-dasharray="3 3"/>
+    <line x1="50" y1="189" x2="480" y2="189" stroke="var(--border)" stroke-dasharray="3 3"/>
+    <line x1="50" y1="240" x2="480" y2="240" stroke="var(--border-strong)"/>
+    <line x1="50" y1="50" x2="50" y2="240" stroke="var(--border-strong)"/>
+
+    <text x="44" y="59" text-anchor="end" font-size="9.5" fill="var(--text-subtle)">0 dB</text>
+    <text x="44" y="126" text-anchor="end" font-size="9.5" fill="var(--text-subtle)">−20 dB</text>
+    <text x="44" y="193" text-anchor="end" font-size="9.5" fill="var(--text-subtle)">−40 dB</text>
+    <text x="44" y="244" text-anchor="end" font-size="9.5" fill="var(--text-subtle)">−55 dB</text>
+
+    <!-- Passband Shaded Zone -->
+    <rect x="${fsymX}" y="55" width="${splitPx}" height="185" fill="var(--primary-soft)" opacity="0.65"/>
+
+    <!-- Eigenmode vertical markers -->
+    <line x1="${fsymX}" y1="55" x2="${fsymX}" y2="240" stroke="#1d4ed8" stroke-width="${currentMode==='sym'?2.5:1.4}" stroke-dasharray="4 3"/>
+    <line x1="${fasymX}" y1="55" x2="${fasymX}" y2="240" stroke="#e11d48" stroke-width="${currentMode==='asym'?2.5:1.4}" stroke-dasharray="4 3"/>
+
+    <!-- S21 Curve -->
+    <polyline points="${curvePts.join(' ')}" fill="none" stroke="var(--emerald)" stroke-width="3"/>
+
+    <!-- Labels -->
+    <circle cx="${fsymX}" cy="62" r="4.5" fill="#1d4ed8"/>
+    <text x="${fsymX-6}" y="256" text-anchor="end" font-size="10.5" font-weight="700" fill="#1d4ed8">f_sym</text>
+    <circle cx="${fasymX}" cy="62" r="4.5" fill="#e11d48"/>
+    <text x="${fasymX+6}" y="256" text-anchor="start" font-size="10.5" font-weight="700" fill="#e11d48">f_asym</text>
+
+    <!-- Delta F bracket -->
+    <line x1="${fsymX}" y1="88" x2="${fasymX}" y2="88" stroke="var(--text)" stroke-width="1.5"/>
+    <text x="${f0x}" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">Δf = ±${halfBwKhz} kHz</text>
+    <text x="265" y="274" text-anchor="middle" font-size="10" fill="var(--text-subtle)">Frequency Offset Relative to Center Frequency f₀</text>
+  `;
+}
+
+document.getElementById('modeSymBtn').addEventListener('click', () => {
+  currentMode = 'sym';
+  document.getElementById('modeSymBtn').classList.add('active');
+  document.getElementById('modeAsymBtn').classList.remove('active');
+  renderPhysics();
+});
+document.getElementById('modeAsymBtn').addEventListener('click', () => {
+  currentMode = 'asym';
+  document.getElementById('modeAsymBtn').classList.add('active');
+  document.getElementById('modeSymBtn').classList.remove('active');
+  renderPhysics();
+});
+gapSlider.addEventListener('input', renderPhysics);
+renderPhysics();
+
+// ============================================================
+// 4. POLE-ORDER EXPLORER (REAL MERCURY 10M15A/B/C/D SPECS)
+// ============================================================
+const poleSpecs = {
+  2: {
+    heading: '2-Pole Single Quartz Wafer (Mercury 10M15A · 1× 49T)',
+    explain: 'A single AT-cut quartz blank with one coupled electrode pair. Delivers ultra-low insertion loss (1.5 dB max) and minimal ripple (0.5 dB), ideal as a clean front-end roofing filter or cost-sensitive 1st IF stage where moderate skirt slope suffices.',
+    stats: [
+      { k:'3 dB Pass BW', v:'±7.5 kHz' },
+      { k:'Stopband Skirt', v:'18 dB @ ±25k' },
+      { k:'Insertion Loss', v:'1.5 dB max' },
+      { k:'Passband Ripple', v:'0.5 dB max' },
+      { k:'Guaranteed Attn', v:'35 dB' },
+      { k:'Hardware', v:'1× 49T / 1× MQ' }
+    ]
+  },
+  4: {
+    heading: '4-Pole Tandem Pair (Mercury 10M15B · Pair / Single MQ 7050)',
+    explain: 'Two 2-pole wafers linked by an external coupling capacitor (C_c). Doubles the skirt slope to 40 dB @ ±25 kHz while keeping insertion loss at just 2.5–3.0 dB. This is the global industry workhorse for handheld LMR/DMR/P25 radios—and Mercury integrates all 4 poles inside one 7.0×5.0 mm MQ package!',
+    stats: [
+      { k:'3 dB Pass BW', v:'±7.5 kHz' },
+      { k:'Stopband Skirt', v:'40 dB @ ±25k' },
+      { k:'Insertion Loss', v:'2.5 dB max' },
+      { k:'Passband Ripple', v:'1.0 dB max' },
+      { k:'Guaranteed Attn', v:'55–80 dB' },
+      { k:'Hardware', v:'Pair / 1× MQ-B' }
+    ]
+  },
+  6: {
+    heading: '6-Pole Triple Tandem (Mercury 10M15C · 3× 49T or Single L-1)',
+    explain: 'Three cascaded 2-pole quartz sections create a steep 45 dB wall at ±18 kHz (tighter than the 25 kHz channel boundary!). Used in commercial base stations, marine transceivers, and noisy SCADA links requiring strong adjacent-channel protection.',
+    stats: [
+      { k:'3 dB Pass BW', v:'±7.5 kHz' },
+      { k:'Stopband Skirt', v:'45 dB @ ±18k' },
+      { k:'Insertion Loss', v:'3.0 dB max' },
+      { k:'Passband Ripple', v:'2.0 dB max' },
+      { k:'Guaranteed Attn', v:'65 dB' },
+      { k:'Hardware', v:'3 pcs / L-1' }
+    ]
+  },
+  8: {
+    heading: '8-Pole Brick-Wall Tandem (Mercury 10M15D · 4× 49T or Single L-2)',
+    explain: 'Four coupled monolithic pairs achieve near-rectangular brick-wall selectivity: 65 dB rejection at just ±18 kHz and 90 dB guaranteed stopband attenuation! Essential for dense urban repeaters, trunked base stations, and elite HF/VHF receivers.',
+    stats: [
+      { k:'3 dB Pass BW', v:'±7.5 kHz' },
+      { k:'Stopband Skirt', v:'65 dB @ ±18k' },
+      { k:'Insertion Loss', v:'4.0 dB max' },
+      { k:'Passband Ripple', v:'2.0 dB max' },
+      { k:'Guaranteed Attn', v:'90 dB' },
+      { k:'Hardware', v:'4 pcs / L-2' }
+    ]
+  }
+};
+
+function renderPoleChart(activePoles) {
+  const svg = document.getElementById('poleSvg');
+  const cx = 290;
+  const scaleX = 5.4; // pixels per kHz (±40 kHz range)
+
+  function curveFor(n) {
+    let pts = [];
+    for (let khz = -40; khz <= 40; khz += 0.8) {
+      const u = Math.abs(khz) / 7.5;
+      // Butterworth/Chebyshev-inspired attenuation curve calibrated to Mercury 10M15A-D
+      const ripple = u < 1 ? (n * 0.16) * Math.pow(Math.cos(u * n * 1.15), 2) : 0;
+      const il = n === 2 ? 1.0 : n === 4 ? 2.0 : n === 6 ? 2.6 : 3.4;
+      const attn = 10 * Math.log10(1 + Math.pow(u, 2 * n)) + ripple + il;
+      const capped = Math.min(n === 2 ? 42 : n === 4 ? 66 : n === 6 ? 78 : 92, attn);
+      const x = cx + khz * scaleX;
+      const y = 38 + (capped / 95) * 208;
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    return pts.join(' ');
+  }
+
+  const colors = { 2:'#94a3b8', 4:'#0284c7', 6:'#7c3aed', 8:'#059669' };
+  const allPoles = [2,4,6,8];
+
+  let linesHtml = allPoles.map(n => {
+    const isAct = n === activePoles;
+    return `<polyline points="${curveFor(n)}" fill="none" stroke="${colors[n]}" stroke-width="${isAct?3.4:1.6}" opacity="${isAct?1:0.35}" stroke-dasharray="${isAct?'':'4 3'}"/>`;
+  }).join('');
+
+  svg.innerHTML = `
+    <text x="16" y="18" font-size="11.5" font-weight="700" fill="currentColor">S₂₁ Attenuation (dB) vs. Offset from f₀ (10.7 MHz, ±7.5 kHz Passband)</text>
+
+    <!-- Grid lines -->
+    ${[0,20,40,60,80,90].map(db => {
+      const y = 38 + (db/95)*208;
+      return `<line x1="56" y1="${y}" x2="525" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3"/>
+              <text x="50" y="${y+3.5}" text-anchor="end" font-size="9.5" fill="var(--text-subtle)">−${db}</text>`;
+    }).join('')}
+
+    <!-- Passband ±7.5 kHz -->
+    <rect x="${cx - 7.5*scaleX}" y="38" width="${15*scaleX}" height="208" fill="var(--emerald-soft)" opacity="0.45"/>
+    <text x="${cx}" y="53" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--emerald)">Passband ±7.5 kHz</text>
+
+    <!-- Adjacent Channel ±25 kHz markers -->
+    <line x1="${cx - 25*scaleX}" y1="38" x2="${cx - 25*scaleX}" y2="246" stroke="var(--amber)" stroke-dasharray="4 3"/>
+    <line x1="${cx + 25*scaleX}" y1="38" x2="${cx + 25*scaleX}" y2="246" stroke="var(--amber)" stroke-dasharray="4 3"/>
+    <text x="${cx + 25*scaleX}" y="260" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--amber)">+25 kHz Adj. Ch.</text>
+    <text x="${cx - 25*scaleX}" y="260" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--amber)">−25 kHz Adj. Ch.</text>
+    <text x="${cx}" y="260" text-anchor="middle" font-size="9.5" fill="var(--text-subtle)">0 (f₀)</text>
+
+    <line x1="56" y1="246" x2="525" y2="246" stroke="var(--border-strong)"/>
+    <line x1="56" y1="38" x2="56" y2="246" stroke="var(--border-strong)"/>
+
+    ${linesHtml}
+
+    <!-- Legend -->
+    <g transform="translate(65,274)" font-size="10" font-weight="600">
+      <circle cx="0" cy="0" r="4" fill="#94a3b8"/><text x="8" y="3.5" fill="var(--text-muted)">2-Pole</text>
+      <circle cx="70" cy="0" r="4" fill="#0284c7"/><text x="78" y="3.5" fill="var(--text-muted)">4-Pole</text>
+      <circle cx="140" cy="0" r="4" fill="#7c3aed"/><text x="148" y="3.5" fill="var(--text-muted)">6-Pole</text>
+      <circle cx="210" cy="0" r="4" fill="#059669"/><text x="218" y="3.5" fill="var(--text-muted)">8-Pole</text>
+    </g>
+  `;
+
+  const info = poleSpecs[activePoles];
+  document.getElementById('poleHeading').textContent = info.heading;
+  document.getElementById('poleExplain').textContent = info.explain;
+  document.getElementById('poleStats').innerHTML = info.stats.map(s =>
+    `<div class="stat-mini"><div class="k">${s.k}</div><div class="v">${s.v}</div></div>`
+  ).join('');
+}
+
+document.querySelectorAll('#poleButtons .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#poleButtons .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPoleChart(Number(btn.dataset.poles));
+  });
+});
+renderPoleChart(4);
+
+// ============================================================
+// 5. FREQUENCY VS FRACTIONAL BANDWIDTH POSITIONING MAP (SVG)
+// ============================================================
+const mapZones = [
+  {
+    id:'mcf', name:'MCF (Monolithic Crystal)', short:'MCF',
+    fMin:5, fMax:150, bwMin:0.005, bwMax:0.25, color:'#1d4ed8', fill:'rgba(29,78,216,0.22)',
+    title:'Monolithic Crystal Filter (MCF) — The Ultra-Narrowband IF Monopoly',
+    body:'Spans 5–150 MHz (Mercury: 10.7–50.85 MHz) at 0.005%–0.2% FBW with Q = 10,000–100,000+. No other compact filter matches its low insertion loss and thermal stability in this ultra-narrow VHF/IF window.'
+  },
+  {
+    id:'discrete', name:'Discrete Crystal', short:'Discrete Xtal',
+    fMin:1, fMax:100, bwMin:0.001, bwMax:0.5, color:'#6366f1', fill:'rgba(99,102,241,0.12)',
+    title:'Discrete Quartz Crystal Filter — Ultra-Custom / SSB Specialist',
+    body:'Overlaps MCF down to 1 MHz and 0.001% FBW (e.g., 500 Hz CW filters) using separate hand-matched crystals and transformers. Bulkier and 3–10× pricier than SMD MCFs.'
+  },
+  {
+    id:'piezo', name:'Piezo-Ceramic (IF)', short:'Piezo-Ceramic IF',
+    fMin:0.4, fMax:22, bwMin:0.5, bwMax:5.0, color:'#d97706', fill:'rgba(217,119,6,0.20)',
+    title:'Piezo-Ceramic IF Filter — Low-Cost Broadcast & 2nd IF Standard',
+    body:'Centered around 455 kHz and 10.7 MHz with wider 0.5%–5% FBW (e.g., 180 kHz FM broadcast). Ultra-cheap ($0.10–$0.30), but Q (500–2,000) is far too low for tight 12.5 kHz LMR channel masks.'
+  },
+  {
+    id:'saw', name:'SAW / TC-SAW', short:'SAW / TC-SAW',
+    fMin:30, fMax:2700, bwMin:0.15, bwMax:8.0, color:'#0284c7', fill:'rgba(2,132,199,0.20)',
+    title:'SAW & TC-SAW Filter — Mobile & Consumer RF Front-End King',
+    body:'Covers 30 MHz–2.7 GHz at 0.15%–8% FBW in tiny 1.1×0.9 mm packages. Dominates GPS, cellular, and Wi-Fi, but struggles to achieve <0.1% FBW at 10–45 MHz without huge die area and high loss.'
+  },
+  {
+    id:'baw', name:'BAW / FBAR', short:'BAW / FBAR',
+    fMin:1500, fMax:10000, bwMin:1.0, bwMax:6.5, color:'#7c3aed', fill:'rgba(124,58,237,0.22)',
+    title:'BAW / FBAR Filter — High-Band 5G & Wi-Fi 6E/7 Specialist',
+    body:'Sub-micron vertical AlN acoustic films operate from 1.5–10+ GHz with high Q (2,000–3,500) and sharp roll-off. Physically impossible to manufacture for MHz intermediate frequencies.'
+  },
+  {
+    id:'diel', name:'Dielectric Ceramic (RF)', short:'RF Dielectric Ceramic',
+    fMin:300, fMax:6000, bwMin:0.5, bwMax:12.0, color:'#059669', fill:'rgba(5,150,105,0.18)',
+    title:'RF Dielectric Ceramic Filter — Infrastructure & Rugged UHF/SHF',
+    body:'High-permittivity ceramic monoblock/coaxial resonators for 300 MHz–6 GHz. Great balance of compact SMD size, low loss, and 2–50 W power handling for small cells and base stations.'
+  },
+  {
+    id:'cavity', name:'Air Cavity / Combline', short:'Air Cavity',
+    fMin:400, fMax:20000, bwMin:0.1, bwMax:22.0, color:'#e11d48', fill:'rgba(225,29,72,0.16)',
+    title:'Air Cavity Filter — High-Power Macro Infrastructure & Radar',
+    body:'Machined metal cavities deliver Q = 5,000–20,000+, <0.5 dB loss, and kW-class power from 400 MHz to 20+ GHz. Impractical at MHz IFs because quarter-wave cavities would be meters long.'
+  },
+  {
+    id:'lc', name:'LC Lumped-Element', short:'LC Lumped',
+    fMin:0.2, fMax:3000, bwMin:6.0, bwMax:45.0, color:'#64748b', fill:'rgba(100,116,139,0.13)',
+    title:'LC Lumped-Element Filter — Wideband Harmonic & Anti-Aliasing',
+    body:'Spans DC–3 GHz at low cost, but inductor Q (~10–100) confines practical bandpass designs to wide >5% fractional bandwidths.'
+  }
+];
+
+function renderPositioningMap() {
+  const svg = document.getElementById('positioningSvg');
+  // Log X: 0.1 MHz (log=-1) to 30,000 MHz (log=4.48)
+  // Log Y: 0.001% (log=-3) to 60% (log=1.78)
+  const padL = 78, padR = 26, padT = 26, padB = 56;
+  const W = 980 - padL - padR;
+  const H = 420 - padT - padB;
+
+  const xPos = f => padL + ((Math.log10(f) - (-1)) / (4.48 - (-1))) * W;
+  const yPos = bw => padT + H - ((Math.log10(bw) - (-3)) / (1.78 - (-3))) * H;
+
+  const xTicks = [
+    { v:0.1, l:'100 kHz' }, { v:1, l:'1 MHz' }, { v:10, l:'10 MHz' },
+    { v:100, l:'100 MHz' }, { v:1000, l:'1 GHz' }, { v:10000, l:'10 GHz' }
+  ];
+  const yTicks = [
+    { v:0.001, l:'0.001%' }, { v:0.01, l:'0.01%' }, { v:0.1, l:'0.1%' },
+    { v:1, l:'1%' }, { v:10, l:'10%' }, { v:50, l:'50%' }
+  ];
+
+  let grid = xTicks.map(t => {
+    const x = xPos(t.v);
+    return `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT+H}" stroke="var(--border)" stroke-dasharray="3 3"/>
+            <text x="${x}" y="${padT+H+18}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-subtle)">${t.l}</text>`;
+  }).join('') + yTicks.map(t => {
+    const y = yPos(t.v);
+    return `<line x1="${padL}" y1="${y}" x2="${padL+W}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3"/>
+            <text x="${padL-10}" y="${y+3.5}" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--text-subtle)">${t.l}</text>`;
+  }).join('');
+
+  // Render zones (draw larger background zones first, MCF on top)
+  const order = ['lc','discrete','cavity','diel','saw','piezo','baw','mcf'];
+  let rects = order.map(id => {
+    const z = mapZones.find(m => m.id === id);
+    const x1 = xPos(z.fMin), x2 = xPos(z.fMax);
+    const y1 = yPos(z.bwMax), y2 = yPos(z.bwMin);
+    const rw = x2 - x1, rh = y2 - y1;
+    return `<g class="map-zone" data-id="${z.id}" style="cursor:pointer;">
+      <rect x="${x1}" y="${y1}" width="${rw}" height="${rh}" rx="10" fill="${z.fill}" stroke="${z.color}" stroke-width="${id==='mcf'?2.8:1.6}"/>
+      <text x="${x1 + rw/2}" y="${y1 + rh/2 + (id==='discrete'?28:id==='cavity'?-18:4)}" text-anchor="middle" font-size="${id==='mcf'?12.5:11}" font-weight="800" fill="${z.color}">${z.short}</text>
+    </g>`;
+  }).join('');
+
+  // Mercury specific highlighted sub-box inside MCF (10.7 - 50.85 MHz, 0.015% - 0.28% FBW)
+  const mx1 = xPos(10.7), mx2 = xPos(50.85);
+  const my1 = yPos(0.28), my2 = yPos(0.015);
+  const mercuryBox = `
+    <rect x="${mx1}" y="${my1}" width="${mx2-mx1}" height="${my2-my1}" rx="6" fill="rgba(245,158,11,0.28)" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5 3" style="pointer-events:none;"/>
+    <text x="${(mx1+mx2)/2}" y="${my1-6}" text-anchor="middle" font-size="10" font-weight="800" fill="#d97706">★ Mercury Catalog (10.7–50.85 MHz)</text>
+  `;
+
+  svg.innerHTML = `
+    ${grid}
+    <line x1="${padL}" y1="${padT+H}" x2="${padL+W}" y2="${padT+H}" stroke="var(--border-strong)" stroke-width="1.5"/>
+    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+H}" stroke="var(--border-strong)" stroke-width="1.5"/>
+    <text x="${padL+W/2}" y="410" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-muted)">Center Frequency (Log Scale)</text>
+    <text x="18" y="${padT+H/2}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-muted)" transform="rotate(-90, 18, ${padT+H/2})">Fractional Bandwidth Δf/f₀ (Log Scale)</text>
+    ${rects}
+    ${mercuryBox}
+  `;
+
+  svg.querySelectorAll('.map-zone').forEach(el => {
+    const show = () => {
+      const z = mapZones.find(m => m.id === el.dataset.id);
+      document.getElementById('mapInspTitle').textContent = z.title;
+      document.getElementById('mapInspBody').textContent = z.body;
+    };
+    el.addEventListener('mouseenter', show);
+    el.addEventListener('click', show);
+  });
+}
+renderPositioningMap();
+
+// ============================================================
+// 6. INTERACTIVE MULTI-AXIS RADAR CHART
+// ============================================================
+const radarAxes = [
+  'Narrowband Q / Selectivity',
+  'Temp Stability',
+  'Compactness (SMD)',
+  'Low Cost',
+  'Power Handling',
+  'High-Freq Ceiling'
+];
+const radarData = [
+  { id:'mcf', name:'MCF (Crystal)', color:'#1d4ed8', active:true, scores:[10, 9.5, 6.5, 6.0, 2.0, 3.0] },
+  { id:'saw', name:'SAW Filter', color:'#0284c7', active:true, scores:[6.5, 5.5, 10, 9.0, 4.5, 7.5] },
+  { id:'piezo', name:'Piezo-Ceramic (IF)', color:'#d97706', active:true, scores:[4.5, 3.5, 7.5, 10, 2.0, 1.5] },
+  { id:'cavity', name:'Air Cavity', color:'#e11d48', active:true, scores:[9.0, 8.5, 1.5, 1.5, 10, 10] },
+  { id:'baw', name:'BAW / FBAR', color:'#7c3aed', active:false, scores:[8.0, 8.0, 10, 7.0, 5.5, 9.5] },
+  { id:'diel', name:'Dielectric Ceramic', color:'#059669', active:false, scores:[7.0, 7.5, 6.0, 6.5, 7.5, 8.5] }
+];
+
+function renderRadarControls() {
+  const wrap = document.getElementById('radarToggles');
+  wrap.innerHTML = radarData.map(d =>
+    `<button class="tab-btn ${d.active?'active':''}" data-id="${d.id}" style="${d.active?`background:${d.color};border-color:${d.color};`:''}">${d.name}</button>`
+  ).join('');
+  wrap.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = radarData.find(x => x.id === btn.dataset.id);
+      item.active = !item.active;
+      renderRadarControls();
+      renderRadar();
+    });
+  });
+}
+
+function renderRadar() {
+  const svg = document.getElementById('radarSvg');
+  const cx = 230, cy = 182, rMax = 122;
+  const n = radarAxes.length;
+
+  const pt = (axisIdx, val) => {
+    const ang = -Math.PI/2 + (axisIdx * 2 * Math.PI / n);
+    const r = (val / 10) * rMax;
+    return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+  };
+
+  let rings = [2,4,6,8,10].map(v => {
+    const pts = Array.from({length:n}, (_,i) => pt(i,v).map(c=>c.toFixed(1)).join(',')).join(' ');
+    return `<polygon points="${pts}" fill="none" stroke="var(--border)" stroke-width="1"/>`;
+  }).join('');
+
+  let spokes = radarAxes.map((label, i) => {
+    const [x,y] = pt(i, 10);
+    const [lx,ly] = pt(i, 12.1);
+    const anchor = Math.abs(lx - cx) < 12 ? 'middle' : lx > cx ? 'start' : 'end';
+    return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--border-strong)" stroke-dasharray="3 3"/>
+            <text x="${lx}" y="${ly+3}" text-anchor="${anchor}" font-size="10" font-weight="700" fill="var(--text-muted)">${label}</text>`;
+  }).join('');
+
+  let polys = radarData.filter(d => d.active).map(d => {
+    const pts = d.scores.map((s,i) => pt(i,s).map(c=>c.toFixed(1)).join(',')).join(' ');
+    return `<polygon points="${pts}" fill="${d.color}" fill-opacity="0.16" stroke="${d.color}" stroke-width="2.5"/>`;
+  }).join('');
+
+  svg.innerHTML = `${rings}${spokes}${polys}`;
+}
+renderRadarControls();
+renderRadar();
+
+// ============================================================
+// 7. COMPETITOR MATRIX
+// ============================================================
+const competitors = [
+  { name:'Mercury Electronic (MEC)', tier:'Benchmark', hq:'Taiwan', series:'MQ (SMD), 49T, U1, U5', pkgs:'7050 SMD (2/4p); 49T, UM-1, UM-5, L1/L2, S1/S2', freq:'10.7–50.85 MHz (Fund.)', poles:'Up to 8P', pos:'Focal benchmark. Strong 7050 4-pole single-pkg SMD + complete 2–8P DIP portfolio; opportunity in >50 MHz 3rd OT & sub-7050 SMD.' },
+  { name:'NDK (Nihon Dempa Kogyo)', tier:'Tier-1 Japan', hq:'Japan', series:'NM7050SA/SE, UM-1/5, 49T', pkgs:'7050 SMD (2/4p); UM-1, UM-5, leaded', freq:'10.7–150 MHz (Fund. & 3rd OT)', poles:'Up to 8P', pos:'Global #1 quartz leader. Matches Mercury in 7050 SMD (21.4/45 MHz) and leads in 73.35/90/150 MHz 3rd-overtone high-IF filters.' },
+  { name:'KDS (Daishinku Corp.)', tier:'Tier-1 Japan', hq:'Japan', series:'DSF753, DSF444, DSF334, DSF633', pkgs:'7050, 6035, 4×4 & 3×3 mm SMD; UM-1/5', freq:'10.7–130+ MHz (Fund. & 3rd OT)', poles:'Up to 8P', pos:'Miniaturization leader in SMD MCFs—offers smaller footprints (DSF444/DSF334) than Mercury’s 7050 MQ for compact DMR/TETRA handhelds.' },
+  { name:'Toyocom (Seiko Epson) / Kyocera', tier:'Tier-1 Japan', hq:'Japan', series:'Legacy TQF / Kinseki MCFs', pkgs:'Historical SMD & leaded', freq:'Legacy / Reduced Focus', poles:'2–8P (Legacy)', pos:'Historical MCF pioneers that largely pivoted toward timing oscillators & SAW/BAW—creating legacy replacement opportunities for Mercury.' },
+  { name:'MtronPTI (Piezo Technology)', tier:'Western Hi-Rel', hq:'USA', series:'PTI Tandem / Custom MCF & Discrete', pkgs:'Custom metal cans, SMD, MIL-PRF', freq:'5–200+ MHz', poles:'Up to 10P+', pos:'US aerospace, defense & avionics specialist. Higher price tier; excels in MIL-SPEC screening, wide temp (−55/+105°C), and custom specs.' },
+  { name:'KVG Quartz Crystal Tech', tier:'Western Hi-Rel', hq:'Germany', series:'XF Series / Custom Monolithic', pkgs:'Metal cans, SMD, precision modules', freq:'1.4–200 MHz', poles:'Up to 10P', pos:'German precision specialist revered in aerospace, defense, instrumentation, and high-end ham transceivers.' },
+  { name:'Golledge Electronics', tier:'Western Hi-Rel', hq:'UK', series:'GSF Series (GSF-74/75, etc.)', pkgs:'SMD (7050/5032), UM-1, UM-5, HC-49', freq:'Up to 250 MHz', poles:'Up to 8P', pos:'Premier European RF frequency supplier offering ultra-broad frequency reach (up to 250 MHz) and custom engineering support.' },
+  { name:'Euroquartz', tier:'Western Hi-Rel', hq:'UK', series:'96SMF / 98SMF, MCF U1, 49T', pkgs:'SMD ceramic, UM-1/5, 49T, L1/L2', freq:'10.7–150 MHz', poles:'Up to 8P', pos:'Strong UK industrial, aerospace & defense supplier with very similar 49T/UM/SMD architecture plus MIL/industrial temp focus.' },
+  { name:'Raltron Electronics', tier:'Western Hi-Rel', hq:'USA', series:'10M15A–D, 21M, 45M, SMD MCF', pkgs:'7050 SMD, 49T, UM-1, UM-5', freq:'10.7–90 MHz', poles:'Up to 8P', pos:'Direct catalog peer in Americas distribution; uses nearly identical industry-standard 10M/21M/45M part numbering to Mercury.' },
+  { name:'Abracon / ECS Inc.', tier:'Western Hi-Rel', hq:'USA', series:'Standard IF MCF / Crystal Filters', pkgs:'SMD & Thru-Hole', freq:'10.7–70+ MHz', poles:'2–4P', pos:'Broad-line global catalog distributors (DigiKey/Mouser reach); strong channel convenience, less deep custom 6–8P MCF specialization.' },
+  { name:'Argotech & YIC (Taiwan)', tier:'TW/CN Peer', hq:'Taiwan', series:'MCF 7050 / 5032, UM-1/5, 49T', pkgs:'7050/5032 SMD, UM-1, UM-5, 49T', freq:'10.7–90 MHz', poles:'Up to 8P', pos:'Direct Taiwanese peers competing in similar LMR, marine, and telemetry OEM accounts; YIC & Argotech also advertise 5032 SMD options.' },
+  { name:'SJK (Shenzhen Crystal)', tier:'TW/CN Peer', hq:'China', series:'SJK 7050/5032 SMD MCF, UM-1/5', pkgs:'7050, 5032 SMD; UM-1, UM-5, 49T', freq:'10.7–70+ MHz', poles:'Up to 8P', pos:'High-volume, cost-aggressive Mainland China competitor targeting high-volume walkie-talkie & commercial two-way radio OEMs.' }
+];
+
+function renderCompetitors(tier) {
+  const rows = competitors.filter(c => tier === 'ALL' || c.tier === tier);
+  document.getElementById('compTableBody').innerHTML = rows.map(c => {
+    const isBench = c.tier === 'Benchmark';
+    const badge = c.tier === 'Benchmark' ? 'pill-amber' : c.tier === 'Tier-1 Japan' ? 'pill-blue' : c.tier === 'Western Hi-Rel' ? 'pill-violet' : 'pill-cyan';
+    return `<tr class="${isBench ? 'highlight-row' : ''}">
+      <td><strong>${c.name}</strong></td>
+      <td><span class="pill ${badge}">${c.tier}</span><div style="font-size:0.76rem;color:var(--text-subtle);margin-top:0.2rem;">${c.hq}</div></td>
+      <td class="mono" style="font-size:0.8rem;">${c.series}</td>
+      <td>${c.pkgs}</td>
+      <td class="mono" style="font-size:0.8rem;">${c.freq}</td>
+      <td class="mono">${c.poles}</td>
+      <td>${c.pos}</td>
+    </tr>`;
+  }).join('');
+}
+
+document.querySelectorAll('#compTierFilters .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#compTierFilters .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCompetitors(btn.dataset.tier);
+  });
+});
+renderCompetitors('ALL');
+
+// ============================================================
+// 8. INTERACTIVE FILTER SELECTION ADVISOR
+// ============================================================
+function updateAdvisor() {
+  const freq = document.getElementById('advFreq').value;
+  const bw = document.getElementById('advBw').value;
+  const pwr = document.getElementById('advPower').value;
+  const prio = document.getElementById('advPriority').value;
+
+  let rec = '', badge = '', why = '', mercuryNote = '';
+
+  if (pwr === 'high') {
+    rec = 'Air Cavity / Combline Filter (or High-Power LC below 300 MHz)';
+    badge = 'MCF Not Suitable — Power Exceeds Quartz Limit';
+    why = 'Quartz MCFs handle ~1–10 mW (+10 dBm max); high RF drive causes nonlinear intermodulation and crystal fracture. For >20 W transmit paths, machined Air Cavity filters (above 400 MHz) or high-Q air-core LC networks (below 300 MHz) are mandatory.';
+    mercuryNote = 'Use MCF strictly on the low-power receive IF path after the duplexer/T-R switch.';
+  } else if (freq === 'shf') {
+    rec = bw === 'wide' ? 'Dielectric Ceramic or LTCC / LC Filter' : (prio === 'size' ? 'BAW / FBAR Filter' : 'Dielectric Ceramic or Air Cavity Filter');
+    badge = 'MCF Out of Frequency Range';
+    why = 'Above 2.5 GHz, bulk quartz blanks cannot vibrate cleanly. BAW/FBAR dominates tiny mobile/Wi-Fi 6E/7 sockets, while Dielectric Ceramic and Air Cavity lead in 5G infrastructure and moderate-power RF links.';
+    mercuryNote = 'MCF only applies if your architecture down-converts to a 10.7–50.85 MHz IF stage.';
+  } else if (freq === 'uhf') {
+    if (pwr === 'med') {
+      rec = 'RF Dielectric Ceramic Filter (or Cavity for ultra-low loss)';
+      badge = 'RF Front-End — Above MCF Range';
+      why = 'At 300 MHz–2.5 GHz with 0.5–20 W power, RF Dielectric Ceramic monoblock filters offer the best balance of compact SMD size, low loss, and power handling.';
+    } else if (bw === 'wide') {
+      rec = 'LC / LTCC or Wideband SAW Filter';
+      badge = 'Wideband UHF';
+      why = 'Wideband (>5% FBW) receive filtering at UHF is best served by low-cost LC/LTCC or wideband SAW filters.';
+    } else {
+      rec = 'SAW / TC-SAW Filter (or BAW above 1.5 GHz)';
+      badge = 'SAW Sweet Spot';
+      why = 'In 300 MHz–2.5 GHz receive front-ends, SAW/TC-SAW provides tiny footprints, low cost, and good selectivity. Use an MCF downstream if you down-convert to a narrowband VHF IF.';
+    }
+    mercuryNote = 'If using superheterodyne down-conversion from UHF to 45 MHz / 21.4 MHz IF, pair the UHF SAW front-end with a Mercury MQ 4-pole MCF!';
+  } else if (freq === 'sub1') {
+    if (bw === 'ultra' && prio === 'selectivity') {
+      rec = 'Discrete Quartz Crystal Filter (or DSP IF Filtering)';
+      badge = 'Sub-5 MHz Ultra-Narrow Niche';
+      why = 'Below 5 MHz, standard monolithic quartz blanks become bulky; discrete crystal filters or modern IF-ADC DSP filtering handle extreme selectivity.';
+    } else if (bw === 'wide') {
+      rec = 'LC Lumped-Element Filter';
+      badge = 'Low-Freq Wideband';
+      why = 'LC filters easily achieve >5% fractional bandwidth below 5 MHz at minimal cost.';
+    } else {
+      rec = 'Piezo-Ceramic IF Filter (455 kHz Standard)';
+      badge = 'Piezo-Ceramic Sweet Spot';
+      why = '455 kHz PZT ceramic filters are the unbeatable industry standard for compact, low-cost 2nd IF filtering in AM/FM and dual-conversion radios.';
+    }
+    mercuryNote = 'Mercury Crystal does not list 455 kHz MCFs; pair a 455 kHz ceramic 2nd IF with a Mercury 21.4 or 45 MHz 1st IF MCF (with −910 kHz image rejection).';
+  } else if (freq === 'if_high') {
+    if (bw === 'ultra') {
+      rec = '3rd-Overtone Monolithic Crystal Filter (MCF)';
+      badge = '★ MCF Sweet Spot (High-IF 3rd Overtone)';
+      why = 'At 60–150 MHz with <0.15% FBW, 3rd-overtone MCFs (e.g., 73.35 MHz or 90 MHz) deliver unmatched brick-wall selectivity and stability where SAW filters suffer higher loss and wider transition bands.';
+      mercuryNote = 'Gap Alert: Mercury’s active catalog caps at 50.85 MHz fundamental; for 70–150 MHz 3rd OT, evaluate NDK (NM7050SA/SE), KDS (DSF), or Golledge.';
+    } else {
+      rec = 'SAW IF Filter (or LC if >5% FBW)';
+      badge = 'Moderate/Wide VHF IF';
+      why = 'Once fractional bandwidth exceeds ~0.2%–0.5% at 60–150 MHz, IF SAW filters become smaller and more economical than quartz MCFs.';
+      mercuryNote = 'MCF is overkill unless strict <±25 kHz channel masks are required.';
+    }
+  } else {
+    // if_core: 10 - 55 MHz
+    if (bw === 'ultra') {
+      rec = 'Monolithic Crystal Filter (MCF) — Fundamental Mode';
+      badge = '★ PRIME MCF & MERCURY CRYSTAL SWEET SPOT';
+      why = 'This is MCF’s undisputed monopoly zone! Between 10 and 55 MHz with <0.15% fractional bandwidth (7.5–30 kHz channels), quartz’s Q = 10,000–100,000+ gives brick-wall selectivity, low insertion loss (1.5–4 dB), and rock-solid thermal stability that SAW, ceramic, cavity, and LC filters cannot touch.';
+      if (prio === 'size') {
+        mercuryNote = 'Recommended Mercury Match: MQ Series (7.0×5.0×1.3 mm SMD, 4 poles in one package) — e.g., 45MQ7.5B (12.5 kHz ch.) or 45MQ15B / 21MQ15B (25 kHz ch.) with 70–80 dB @ −910 kHz image rejection.';
+      } else if (prio === 'selectivity') {
+        mercuryNote = 'Recommended Mercury Match: 49T (10M7.5D / 10M15D) or U1/U5 (21M7.5D / 21M15D) 6-to-8 pole tandem/single-case filters for up to 90 dB adjacent-channel rejection, or 45MQ7.5B for compact 4-pole SMD.';
+      } else {
+        mercuryNote = 'Recommended Mercury Match: 2-pole fundamental MCF (10M15A, 21MQ15A, 45MQ15A) balances ultra-low 1.5–2.0 dB loss and lowest MCF BOM cost.';
+      }
+    } else if (bw === 'narrow') {
+      rec = prio === 'cost' ? 'Piezo-Ceramic Filter (10.7 MHz) or IF SAW' : 'Wideband MCF (e.g., ±15 kHz) or IF SAW Filter';
+      badge = 'Borderline Zone (MCF vs. Ceramic / SAW)';
+      why = 'For 0.2%–5% FBW at 10.7–50 MHz (e.g., 180 kHz FM broadcast), Piezo-Ceramic (10.7 MHz) or IF SAW filters are far cheaper. Only use MCF if bandwidth is near the bottom of this range (±15 kHz / 50 kHz channel spacing) with tight skirt needs.';
+      mercuryNote = 'Mercury ±15 kHz options: 10M30A–D, 21MQ30A, 45M30B cover the 50 kHz channel spacing edge.';
+    } else {
+      rec = 'LC Lumped-Element Filter';
+      badge = 'Wideband IF — Use LC';
+      why = 'Quartz resonators cannot physically couple wide enough to achieve >5% fractional bandwidth without severe passband distortion. A simple LC bandpass filter is ideal here.';
+      mercuryNote = 'MCF is not suitable for wideband (>5% FBW) filtering.';
+    }
+  }
+
+  document.getElementById('advisorOutput').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
+      <div style="font-size:1.15rem;font-weight:800;color:var(--text);">Recommended: ${rec}</div>
+      <span class="pill ${badge.includes('★')?'pill-emerald':'pill-amber'}">${badge}</span>
+    </div>
+    <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:0.55rem;">${why}</p>
+    <p style="font-size:0.86rem;font-weight:600;color:var(--primary);margin:0;">📌 ${mercuryNote}</p>
+  `;
+}
+
+['advFreq','advBw','advPower','advPriority'].forEach(id => document.getElementById(id).addEventListener('change', updateAdvisor));
+updateAdvisor();
+</script>
+</body>
+</html>

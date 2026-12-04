@@ -12,13 +12,14 @@
  * ============================================================================ */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    let compCross = null;
+    let compCross = null, pnDecoder = null;
     try { compCross = require('./mercury_competitor_cross.js'); } catch (e) { compCross = null; }
-    module.exports = factory(require('./mercury_catalog.js'), compCross);
+    try { pnDecoder = require('./mercury_pn_decoder.js'); } catch (e) { pnDecoder = null; }
+    module.exports = factory(require('./mercury_catalog.js'), compCross, pnDecoder);
   } else {
-    root.MercuryFAEEngine = factory(root.MercuryCatalog || [], root.MercuryCompetitorCross || null);
+    root.MercuryFAEEngine = factory(root.MercuryCatalog || [], root.MercuryCompetitorCross || null, root.MercuryPNDecoder || null);
   }
-}(typeof self !== 'undefined' ? self : this, function (CATALOG_RAW, COMP_DB) {
+}(typeof self !== 'undefined' ? self : this, function (CATALOG_RAW, COMP_DB, PN_DECODER) {
 
   // Normalize PowerShell single-item vs array serialization cleanly
   function asArray(v) {
@@ -47,7 +48,10 @@
 
   const I18N = {
     en: {
-      welcome: "Hello! I'm the **Mercury Crystal AI FAE Assistant**.\n\nTell me what you're designing in plain language—for example: *\"I need a 48MHz XO, 5.0×3.2mm, low cost\"*, *\"156.25MHz LVDS <100fs jitter 3225\"*, or *\"automotive 25MHz -40 to +125°C\"*.\n\nI will clarify any missing specs, rank the best-fit Mercury series across all **286 official lines**, build your exact orderable **Part Number**, and link the official **PDF datasheet**.",
+      welcome: "Hello! I'm the **Mercury Crystal AI FAE Assistant**.\n\nTell me what you're designing in plain language—for example: *\"I need a 48MHz XO, 5.0×3.2mm, low cost\"*, cross a competitor P/N (*\"Cross TXC 7C-48.000MBE-T\"*), **or paste any Mercury (MEC) P/N** (*\"FH3HM572-ET-16.000R-C1.5\"* or *\"HPK56710D-156.250\"*) to decode its full specification.\n\nI search all **286 official Mercury series** & **51 competitor series**, construct exact orderable **Part Numbers**, and link official **PDF datasheets**.",
+      mecDecodeExact: (pn, series) => `Decoded Mercury P/N **\`${pn}\`** → Official Series **\`${series}\`**. Below is the complete field-by-field breakdown, detailed catalog specification, BD/FAE learning notes, and official PDF datasheet:`,
+      mecDecodeFuzzy: (pn, series, conf) => `Smart Typo Recovery (**${conf}% confidence**) for **\`${pn}\`** → Official Mercury Series **\`${series}\`**. See the corrections applied, reconstructed valid orderable MPN(s), full specifications, and PDF datasheet below:`,
+      mecDecodeSeries: (series) => `Here is the detailed specification overview and BD/FAE learning guide for Mercury Series **\`${series}\`** (paste a full orderable P/N like \`3${series}-ET-25.000\` to decode every field):`,
       clarifyIntro: (count, summary) => `Got it! Based on **${summary}**, I found **${count} matching Mercury series**. To narrow this down to the #1 best fit and construct your exact orderable Part Number, please clarify:`,
       recIntro: (count, summary) => `Here are the top Mercury Crystal solutions for **${summary}** (ranked from **${count}** compatible series in our 286-line catalog):`,
       noMatch: (summary) => `I didn't find an exact catalog match for **${summary}**. Below are the **closest Mercury alternatives** (relaxing package or frequency slightly), or you can adjust one constraint / request custom factory engineering from Mercury Taiwan:`,
@@ -72,7 +76,10 @@
       invalidPrompt: 'Please share a timing requirement (e.g., frequency, oscillator/crystal type, package size) or a competitor P/N (e.g., `TXC 7C-48.000MBE-T`, `SiT8008BI-73-33E-48.000000`) so I can recommend the right Mercury part.'
     },
     'zh-TW': {
-      welcome: "您好！我是 **瑪居禮 (Mercury Crystal) AI FAE 選型助手**。\n\n請直接用自然語言描述您的需求，例如：*「找 48MHz 振盪器，5.0×3.2mm，低成本」*、*「156.25MHz LVDS 超低抖動 3225」* 或 *「車用 AEC-Q 25MHz -40~+125°C」*。\n\n我會互動釐清關鍵規格，從 **286 個官方產品系列** 中篩選最佳方案，自動組合正確的 **正式料號 (P/N)**，並提供 **官方 PDF 規格書下載**。",
+      welcome: "您好！我是 **瑪居禮 (Mercury Crystal) AI FAE 選型與料號解析助手**。\n\n您可以直接用自然語言描述需求（如 *「找 48MHz 振盪器，5.0×3.2mm，低成本」*）、輸入競品料號做交叉替換（如 *「TXC 7C-48.000MBE-T」*），**或直接輸入任何 Mercury (MEC) 料號**（如 *「FH3HM572-ET-16.000R-C1.5」*、*「HPK56710D-156.250」*）來解碼詳細規格與學習產品定位。\n\n完整涵蓋 **286 個官方產品系列** 與 **51 個競品系列**，提供精確料號與 **官方 PDF 規格書下載**。",
+      mecDecodeExact: (pn, series) => `已完整解析 Mercury (MEC) 料號 **\`${pn}\`** → 官方系列 **\`${series}\`**。以下為逐碼解說、詳細規格表、FAE/BD 產品定位建議與官方 PDF 規格書：`,
+      mecDecodeFuzzy: (pn, series, conf) => `已透過智慧容錯修正（信心度 **${conf}%**）解析 **\`${pn}\`** → 對應官方系列 **\`${series}\`**。請參考下方的修正說明、正確可下單料號、詳細規格與規格書：`,
+      mecDecodeSeries: (series) => `以下為 Mercury 官方系列 **\`${series}\`** 的詳細規格與產品定位說明（輸入完整料號即可逐碼解碼電壓、穩定度與頻率）：`,
       clarifyIntro: (count, summary) => `收到！根據 **${summary}**，目前在資料庫中符合的有 **${count} 個系列**。為了幫您鎖定最佳型號並產生精確可下單料號，請協助確認以下項目：`,
       recIntro: (count, summary) => `為您整理最適合 **${summary}** 的 Mercury 方案（從 286 個官方系列中篩選出 **${count}** 個相容系列，依適配度排序）：`,
       noMatch: (summary) => `目前資料庫中沒有完全符合 **${summary}** 的標準品。以下為最接近的替代方案（稍微放寬尺寸或頻率），您也可調整條件或直接向台灣原廠申請客製規格：`,
@@ -97,7 +104,10 @@
       invalidPrompt: '請輸入時脈元件需求（例如頻率、振盪器/晶體類型、封裝尺寸）或競品料號（如 `TXC 7C-48.000MBE-T`、`NDK NX3225GA-25.000M`），我將立即為您選型。'
     },
     'zh-CN': {
-      welcome: "您好！我是 **玛居礼 (Mercury Crystal) AI FAE 选型助手**。\n\n请直接用自然语言描述您的需求，例如：*“找 48MHz 振荡器，5.0×3.2mm，低成本”*、*“156.25MHz LVDS 超低抖动 3225”* 或 *“车规 AEC-Q 25MHz -40~+125°C”*。\n\n我会交互澄清关键规格，从 **286 个官方产品系列** 中筛选最佳方案，自动组合正确的 **正式料号 (P/N)**，并提供 **官方 PDF 规格书下载**。",
+      welcome: "您好！我是 **玛居礼 (Mercury Crystal) AI FAE 选型与料号解析助手**。\n\n您可以直接用自然语言描述需求（如 *“找 48MHz 振荡器，5.0×3.2mm，低成本”*）、输入竞品料号做交叉替换（如 *“TXC 7C-48.000MBE-T”*），**或直接输入任何 Mercury (MEC) 料号**（如 *“FH3HM572-ET-16.000R-C1.5”*、*“HPK56710D-156.250”*）来解码详细规格与产品定位。\n\n完整涵盖 **286 个官方产品系列** 与 **51 个竞品系列**，提供精确料号与 **官方 PDF 规格书下载**。",
+      mecDecodeExact: (pn, series) => `已完整解析 Mercury (MEC) 料号 **\`${pn}\`** → 官方系列 **\`${series}\`**。以下为逐码解说、详细规格表、FAE/BD 产品定位建议与官方 PDF 规格书：`,
+      mecDecodeFuzzy: (pn, series, conf) => `已通过智能容错修正（置信度 **${conf}%**）解析 **\`${pn}\`** → 对应官方系列 **\`${series}\`**。请参考下方的修正说明、正确可下单料号、详细规格与规格书：`,
+      mecDecodeSeries: (series) => `以下为 Mercury 官方系列 **\`${series}\`** 的详细规格与产品定位说明（输入完整料号即可逐码解码电压、稳定度与频率）：`,
       clarifyIntro: (count, summary) => `收到！根据 **${summary}**，目前数据库中有 **${count} 个系列** 符合条件。为了帮您锁定最佳型号并生成精确可下单料号，请协助确认：`,
       recIntro: (count, summary) => `为您整理最适合 **${summary}** 的 Mercury 方案（从 286 个官方系列中筛选出 **${count}** 个兼容系列，按适配度排序）：`,
       noMatch: (summary) => `目前数据库中没有完全符合 **${summary}** 的标准品。以下为最接近的替代方案（适当放宽尺寸或频率），您也可调整条件或联系原厂定制：`,
@@ -1014,6 +1024,74 @@
       };
     }
 
+    // 0. Mercury (MEC) Part-Number Decoder & Spec Advisor (Official & Internal ERP P/Ns)
+    if (!forceRecommend && PN_DECODER && typeof PN_DECODER.decodeFromText === 'function') {
+      const isComp = COMP_DB && typeof COMP_DB.decodeCompetitorPN === 'function' && COMP_DB.decodeCompetitorPN(userText);
+      if (!isComp) {
+        const mec = PN_DECODER.decodeFromText(userText);
+        if (mec) {
+          // Populate session slots from decoded MEC part so follow-up tweaks & RFQ work seamlessly
+          const newSlots = createEmptySlots();
+          newSlots._lang = lang;
+          if (mec.item) {
+            newSlots.category = mec.item.category;
+            if (mec.item.dimCode) {
+              newSlots.dimCode = mec.item.dimCode;
+              newSlots.dimDisplay = mec.item.dimensions;
+              newSlots.mountType = mec.item.mountType;
+            }
+            if (mec.item.output) newSlots.output = mec.item.output;
+          }
+          if (mec.fields && mec.fields.freqMHz != null) {
+            newSlots.freqMHz = mec.fields.freqMHz;
+            newSlots.freqDisplay = formatFreqDisplay(mec.fields.freqMHz);
+          }
+          const vMatch = String((mec.fields && mec.fields.voltage) || '').match(/(\d\.\d(?:~\d\.\d)?)/);
+          if (vMatch) newSlots.voltage = vMatch[1];
+          session.slots = newSlots;
+          session.turnCount += 1;
+
+          const msg = mec.mode === 'fuzzy'
+            ? T.mecDecodeFuzzy(mec.rawToken, mec.fields.series, mec.confidence)
+            : (mec.mode === 'series' ? T.mecDecodeSeries(mec.fields.series) : T.mecDecodeExact(mec.rawToken, mec.fields.series));
+
+          const recs = mec.item ? [{
+            rank: 1,
+            score: mec.confidence,
+            item: mec.item,
+            mpn: mec.officialMPN,
+            chosenVoltage: newSlots.voltage || (mec.item.voltages[0] || 'Passive'),
+            stabLabel: mec.fields.stability,
+            reasons: mec.learningNotes
+          }] : [];
+
+          const isZh = lang !== 'en';
+          const qrs = [];
+          if (mec.related && mec.related.upgrades && mec.related.upgrades.length) {
+            mec.related.upgrades.slice(0, 2).forEach(u => {
+              qrs.push({ label: (isZh ? '比較同封裝升級：' : 'Compare Upgrade: ') + u.series, text: 'Explain ' + u.series });
+            });
+          }
+          if (mec.item && mec.item.category === 'Clock Oscillator' && !mec.item.series.startsWith('HY')) {
+            qrs.push({ label: isZh ? '升級車規 -40~+125°C' : 'Upgrade to Automotive -40~+125°C', text: 'automotive -40 to +125C' });
+          }
+          qrs.push({ label: isZh ? '開始新選型' : 'Start New Search', text: 'reset' });
+
+          return {
+            type: 'decode_mec',
+            lang,
+            message: msg,
+            extractedNow: [`MEC P/N: ${mec.rawToken}`],
+            candidateCount: recs.length,
+            slots: session.slots,
+            mecDecode: mec,
+            recommendations: recs,
+            quickReplies: qrs
+          };
+        }
+      }
+    }
+
     // Extract & merge slots
     const { slots, extractedNow } = extractSlotsFromText(userText, session.slots);
     slots._lang = lang;
@@ -1217,6 +1295,7 @@
   return {
     CATALOG,
     COMP_DB,
+    PN_DECODER,
     I18N,
     createSession,
     createEmptySlots,
