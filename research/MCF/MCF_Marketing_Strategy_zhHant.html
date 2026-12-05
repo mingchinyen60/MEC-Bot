@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瑪居禮 (Mercury) MCF 產品升級與全球行銷策略報告｜三次泛音 × 寬溫藍海攻防戰</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --bg-alt: #f1f5f9;
+    --surface: #ffffff;
+    --surface-hover: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #334155;
+    --text-subtle: #64748b;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --cyan: #0284c7;
+    --cyan-soft: #e0f2fe;
+    --emerald: #059669;
+    --emerald-soft: #d1fae5;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --rose: #e11d48;
+    --rose-soft: #ffe4e6;
+    --violet: #7c3aed;
+    --violet-soft: #ede9fe;
+    --shadow-sm: 0 1px 3px rgba(15,23,42,0.06);
+    --shadow: 0 6px 20px rgba(15,23,42,0.07);
+    --shadow-lg: 0 14px 36px rgba(15,23,42,0.12);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --bg-alt: #111827;
+    --surface: #1e293b;
+    --surface-hover: #263449;
+    --border: #334155;
+    --border-strong: #475569;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --text-subtle: #94a3b8;
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+    --primary-soft: rgba(59,130,246,0.16);
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56,189,248,0.15);
+    --emerald: #34d399;
+    --emerald-soft: rgba(52,211,153,0.15);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251,191,36,0.15);
+    --rose: #fb7185;
+    --rose-soft: rgba(251,113,133,0.15);
+    --violet: #a78bfa;
+    --violet-soft: rgba(167,139,250,0.15);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.28);
+    --shadow: 0 6px 20px rgba(0,0,0,0.38);
+    --shadow-lg: 0 14px 36px rgba(0,0,0,0.5);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Sticky Nav */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0.7rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; font-size: 0.98rem; color: var(--text); }
+  .brand-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 0.55rem; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, #1d4ed8, #0284c7);
+    color: #fff; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800;
+  }
+  .nav-links { display: flex; gap: 0.28rem; flex-wrap: wrap; align-items: center; }
+  .nav-links a {
+    padding: 0.38rem 0.72rem; border-radius: 7px; font-size: 0.85rem; font-weight: 600;
+    color: var(--text-muted); transition: all 0.15s ease;
+  }
+  .nav-links a:hover, .nav-links a.active { background: var(--primary-soft); color: var(--primary); text-decoration: none; }
+  .nav-actions { display: flex; gap: 0.5rem; }
+  .btn-icon {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.4rem 0.75rem; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text-muted); font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn-icon:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+  /* Layout */
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 3.3rem 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0b1224 0%, #172554 52%, #0c4a6e 100%);
+    color: #f8fafc; padding: 3.4rem 0 3.2rem; border-bottom: none; position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 2rem; align-items: center;
+  }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.3rem 0.85rem; border-radius: 999px;
+    background: rgba(56,189,248,0.16); border: 1px solid rgba(125,211,252,0.35);
+    font-size: 0.8rem; font-weight: 700; color: #bae6fd; margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.85rem, 3.2vw, 2.65rem); font-weight: 900; line-height: 1.24;
+    letter-spacing: -0.015em; margin-bottom: 1rem;
+  }
+  .hero h1 span { color: #38bdf8; }
+  .hero-sub { font-size: 1.02rem; color: #cbd5e1; margin-bottom: 1.6rem; line-height: 1.75; }
+
+  /* Hero visual frame with clean quadrant badges */
+  .hero-visual {
+    position: relative; border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(148,163,184,0.28); box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    background: #0f172a;
+  }
+  .hero-visual img { width: 100%; height: auto; display: block; }
+  .q-tag {
+    position: absolute; padding: 0.25rem 0.62rem; border-radius: 999px;
+    font-size: 0.74rem; font-weight: 700; backdrop-filter: blur(8px);
+    background: rgba(15,23,42,0.78); color: #f8fafc; border: 1px solid rgba(148,163,184,0.38);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  }
+  .q-tl { top: 10px; left: 10px; border-color: #38bdf8; color: #bae6fd; }
+  .q-tr { top: 10px; right: 10px; border-color: #34d399; color: #a7f3d0; }
+  .q-bl { bottom: 10px; left: 10px; border-color: #60a5fa; color: #bfdbfe; }
+  .q-br { bottom: 10px; right: 10px; border-color: #fbbf24; color: #fde68a; }
+  .q-center {
+    top: 50%; left: 50%; transform: translate(-50%, 42px);
+    background: rgba(29,78,216,0.92); border-color: #93c5fd; color: #fff; font-size: 0.72rem;
+  }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem; margin-top: 2rem;
+  }
+  .kpi-card {
+    background: rgba(15,23,42,0.48); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+  }
+  .kpi-label { font-size: 0.76rem; color: #93c5fd; font-weight: 700; letter-spacing: 0.03em; }
+  .kpi-value { font-size: 1.38rem; font-weight: 900; color: #fff; margin: 0.22rem 0; }
+  .kpi-desc { font-size: 0.82rem; color: #cbd5e1; line-height: 1.5; }
+
+  /* Headings */
+  .section-tag {
+    display: inline-block; font-size: 0.76rem; font-weight: 700;
+    color: var(--primary); background: var(--primary-soft);
+    padding: 0.25rem 0.7rem; border-radius: 6px; margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-size: clamp(1.48rem, 2.4vw, 2.02rem); font-weight: 900; line-height: 1.3;
+    margin-bottom: 0.55rem; color: var(--text);
+  }
+  .section-lead { font-size: 1rem; color: var(--text-muted); max-width: 880px; margin-bottom: 1.8rem; }
+
+  /* Grids & Cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.35rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 1.1rem; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.35rem; box-shadow: var(--shadow-sm); transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+  .card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--text); }
+  .card h4 { font-size: 0.96rem; font-weight: 800; margin-bottom: 0.35rem; color: var(--text); }
+  .card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.65rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .viz-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.4rem; box-shadow: var(--shadow-sm);
+  }
+  .viz-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    flex-wrap: wrap; margin-bottom: 1rem;
+  }
+  .viz-title { font-size: 1.08rem; font-weight: 800; color: var(--text); }
+  .viz-sub { font-size: 0.85rem; color: var(--text-subtle); }
+  svg { max-width: 100%; height: auto; display: block; }
+
+  /* Callouts */
+  .callout {
+    border-radius: var(--radius); padding: 1.15rem 1.35rem; margin: 1.35rem 0;
+    border-left: 4px solid var(--primary); background: var(--primary-soft);
+  }
+  .callout.emerald { border-left-color: var(--emerald); background: var(--emerald-soft); }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout.rose { border-left-color: var(--rose); background: var(--rose-soft); }
+  .callout-title { font-weight: 800; font-size: 0.96rem; margin-bottom: 0.35rem; color: var(--text); }
+  .callout p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+
+  /* Pills & Chips */
+  .pill {
+    display: inline-flex; align-items: center; padding: 0.2rem 0.58rem; border-radius: 999px;
+    font-size: 0.74rem; font-weight: 700; white-space: nowrap;
+  }
+  .pill-blue { background: var(--primary-soft); color: var(--primary); }
+  .pill-cyan { background: var(--cyan-soft); color: var(--cyan); }
+  .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber); }
+  .pill-rose { background: var(--rose-soft); color: var(--rose); }
+  .pill-violet { background: var(--violet-soft); color: var(--violet); }
+  .mono { font-family: var(--font-mono); font-size: 0.88em; }
+
+  .oem-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.55rem 0 0.75rem; }
+  .oem-chip {
+    display: inline-flex; align-items: center; padding: 0.22rem 0.62rem; border-radius: 6px;
+    background: var(--bg-alt); border: 1px solid var(--border-strong);
+    font-size: 0.8rem; font-weight: 700; color: var(--text);
+  }
+
+  /* Controls & Tabs */
+  .controls-bar {
+    display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center;
+    padding: 0.85rem 1.05rem; background: var(--bg-alt); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); margin-bottom: 1.15rem;
+  }
+  .tab-btn {
+    padding: 0.45rem 0.92rem; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--text-muted); font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+  }
+  .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow-sm);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+  thead th {
+    background: var(--bg-alt); color: var(--text); font-weight: 800; text-align: left;
+    padding: 0.78rem 0.9rem; border-bottom: 2px solid var(--border); white-space: nowrap;
+  }
+  tbody td {
+    padding: 0.72rem 0.9rem; border-bottom: 1px solid var(--border); color: var(--text-muted); vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--surface-hover); }
+
+  /* Photo banner card */
+  .media-banner {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 1.5rem;
+    background: #0f172a;
+  }
+  .media-banner img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+  .media-caption-bar {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center;
+    padding: 0.95rem 1.35rem; background: var(--surface); border-top: 1px solid var(--border);
+  }
+  @media (max-width: 760px) { .media-caption-bar { grid-template-columns: 1fr; text-align: center; } }
+
+  /* Battlecard Comparison */
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 820px) { .vs-grid { grid-template-columns: 1fr; } }
+  .vs-pain {
+    background: color-mix(in srgb, var(--rose-soft) 50%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--rose) 40%, var(--border));
+    border-radius: var(--radius); padding: 1.3rem;
+  }
+  .vs-win {
+    background: color-mix(in srgb, var(--emerald-soft) 50%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--emerald) 45%, var(--border));
+    border-radius: var(--radius); padding: 1.3rem;
+  }
+
+  ul.clean { padding-left: 1.2rem; margin: 0.45rem 0; }
+  ul.clean li { font-size: 0.91rem; color: var(--text-muted); margin-bottom: 0.42rem; }
+  ul.clean li strong { color: var(--text); }
+
+  /* Phase cards */
+  .phase-card { border-top: 4px solid var(--primary); position: relative; }
+  .phase-card.p2 { border-top-color: var(--cyan); }
+  .phase-card.p3 { border-top-color: var(--emerald); }
+
+  footer {
+    background: var(--bg-alt); border-top: 1px solid var(--border);
+    padding: 2rem 0; font-size: 0.84rem; color: var(--text-subtle);
+  }
+
+  @media print {
+    .topbar, .controls-bar, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    .hero { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section { page-break-inside: avoid; padding: 1.5rem 0; }
+    .card, .viz-box, .table-wrap, .media-banner { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY NAVIGATION -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge">MEC 策略</span>
+      <span>瑪居禮 MCF 產品升級與行銷攻防報告</span>
+    </div>
+    <nav class="nav-links" aria-label="章節導覽">
+      <a href="#thesis">1. 供給萎縮商機</a>
+      <a href="#upgrade">2. 三次泛音×寬溫</a>
+      <a href="#where-to-fight">3. 戰場選擇</a>
+      <a href="#targets">4. 標竿客戶攻防</a>
+      <a href="#battlecard">5. 替代說服話術</a>
+      <a href="#roadmap">6. 18個月藍圖</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-icon" id="themeToggle">🌙 深色模式</button>
+      <button class="btn-icon" onclick="window.print()">🖨️ 列印 / PDF</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-kicker">商業與產品行銷策略報告｜繁體中文版</div>
+        <h1>「剩者為王」的藍海攻防：<br>瑪居禮 <span>三次泛音 × 寬溫 MCF</span> 全球行銷與客戶開發戰略</h1>
+        <p class="hero-sub">
+          全球單片晶體濾波器（MCF）製造商確實正在減少——但這並非單純的需求消失，而是<strong>「低階消費品退出」與「日系大廠策略移轉」所造成的結構性供給缺口</strong>。若瑪居禮（Mercury）將現有 10.7–50.85 MHz 基頻產品線，升級至 <strong>60–150 MHz 三次泛音（3rd Overtone）</strong> 並全面支援 <strong>−40°C ~ +85°C（進階 +105°C）寬溫規格</strong>，將直接打通公共安全、航管海事、鐵路列控、工控 SCADA 與國防量測五大高毛利、長週期市場。
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <img src="assets/mcf_strategy_hero.jpg" alt="瑪居禮 MCF 四大關鍵任務通訊應用生態系視覺圖">
+        <span class="q-tag q-tl">✈️ 航空 ATC 8.33 kHz</span>
+        <span class="q-tag q-tr">🚓 公安 LMR / P25 / TETRA</span>
+        <span class="q-tag q-bl">⚓ 海事 VHF / AIS 安全通訊</span>
+        <span class="q-tag q-br">🚆 鐵路 PTC / 寬溫 SCADA</span>
+        <span class="q-tag q-center">★ MEC 三次泛音 × 寬溫 MCF</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">核心競爭定位</div>
+        <div class="kpi-value">剩者為王 (Last Man Standing)</div>
+        <div class="kpi-desc">承接 Murata / Toyocom EOL 缺口，以台灣製造（非紅供應鏈）成為歐美大廠首選 2nd Source。</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">產品升級關鍵頻點</div>
+        <div class="kpi-value">70.45 / 73.35 / 90 / 109.65 MHz</div>
+        <div class="kpi-desc">突破目前 50.85 MHz 基頻天花板，切入專業 UHF/VHF 高第一中頻（High 1st-IF）主流規格。</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">環境耐受度躍升</div>
+        <div class="kpi-value">−40°C ~ +85°C（＋105°C 選配）</div>
+        <div class="kpi-desc">從室內商規（−20~+70°C）跨越至戶外基地台、鐵道旁、極地/沙漠油氣田與航電門檻。</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">價值主張核心</div>
+        <div class="kpi-value">比 SAW 穩・比 SDR 抗阻・比離散省</div>
+        <div class="kpi-desc">寬溫零跑頻、極致鄰道阻塞抑制，並較歐美手調離散晶體模組節省 50–70% 成本與面積。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: MARKET REALITY -->
+<section id="thesis">
+  <div class="container">
+    <span class="section-tag">第一章 · 市場結構真相</span>
+    <h2 class="section-title">為什麼「全球製造商變少」反而是瑪居禮最佳的進攻時機？</h2>
+    <p class="section-lead">
+      表面上，MCF 市場似乎因對講機與消費性無線電轉向單晶片直接降頻（Zero-IF / SDR）而萎縮；但深入檢視供應鏈會發現：<strong>退出的是追求億顆級標準品的日系巨頭，留下的是高技術門檻、10–15 年長生命週期、毛利極佳的「關鍵任務剛性長尾市場」</strong>。
+    </p>
+
+    <div class="viz-box" style="margin-bottom: 1.5rem;">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">資訊圖表一：MCF 產業「結構性剪刀差」— 供給端快速收斂 × 關鍵任務剛性需求</div>
+          <div class="viz-sub">日系老牌退出與產能轉移，在高頻寬溫 MCF 領域創造出明顯的「賣方議價窗口」。</div>
+        </div>
+        <span class="pill pill-emerald">高毛利・長尾鎖定商機</span>
+      </div>
+
+      <svg viewBox="0 0 980 330" role="img" aria-label="MCF 市場供給萎縮與剛性需求剪刀差資訊圖表">
+        <!-- Left Panel: Market Split -->
+        <rect x="14" y="16" width="468" height="296" rx="12" fill="var(--bg-alt)" stroke="var(--border)"/>
+        <text x="34" y="44" font-size="13.5" font-weight="800" fill="currentColor">需求端分化：並非全面衰退，而是「兩極分化」</text>
+
+        <!-- Axes -->
+        <line x1="60" y1="264" x2="452" y2="264" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <line x1="60" y1="74" x2="60" y2="264" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <text x="52" y="84" text-anchor="end" font-size="10" fill="var(--text-subtle)">高</text>
+        <text x="52" y="264" text-anchor="end" font-size="10" fill="var(--text-subtle)">低</text>
+        <text x="84" y="282" font-size="10" fill="var(--text-subtle)">2012</text>
+        <text x="200" y="282" font-size="10" fill="var(--text-subtle)">2018</text>
+        <text x="315" y="282" font-size="10" fill="var(--text-subtle)">2024</text>
+        <text x="415" y="282" font-size="10" font-weight="700" fill="var(--primary)">2026–2030</text>
+
+        <!-- Declining Consumer Curve -->
+        <path d="M 65 95 C 145 102, 220 155, 305 212 C 360 242, 405 250, 444 254" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4"/>
+        <text x="312" y="246" font-size="10.5" font-weight="700" fill="#e11d48">消費級對講機/低階通訊（轉向 Zero-IF）</text>
+
+        <!-- Steady/Sticky Mission Critical Demand -->
+        <path d="M 65 168 C 165 162, 275 156, 444 148" fill="none" stroke="#059669" stroke-width="3.6"/>
+        <text x="225" y="138" font-size="11" font-weight="800" fill="#059669">關鍵任務剛性需求（公安/航管/鐵路/SCADA/國防）</text>
+
+        <!-- Shrinking Qualified Suppliers Curve -->
+        <path d="M 65 110 C 160 122, 250 175, 330 205 C 380 220, 415 224, 444 226" fill="none" stroke="#1d4ed8" stroke-width="3.2"/>
+        <text x="92" y="114" font-size="10.5" font-weight="800" fill="#1d4ed8">全球合格高頻寬溫 MCF 供應商數量</text>
+
+        <!-- Shaded Opportunity Gap -->
+        <path d="M 272 156 L 444 148 L 444 226 L 272 184 Z" fill="rgba(16,185,129,0.18)"/>
+        <rect x="304" y="168" width="132" height="44" rx="7" fill="var(--emerald)" opacity="0.95"/>
+        <text x="370" y="187" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">★ 瑪居禮藍海缺口</text>
+        <text x="370" y="203" text-anchor="middle" font-size="9.5" fill="#ecfdf5">議價力提升・長約鎖定</text>
+
+        <!-- Right Panel: Supply Side Consolidation -->
+        <rect x="500" y="16" width="466" height="296" rx="12" fill="var(--bg-alt)" stroke="var(--border)"/>
+        <text x="520" y="44" font-size="13.5" font-weight="800" fill="currentColor">供給端洗牌現況：誰退場？誰留下？誰是突破口？</text>
+
+        <!-- Tier Row 1 -->
+        <rect x="520" y="64" width="426" height="54" rx="8" fill="var(--surface)" stroke="#e11d48" stroke-width="1.5"/>
+        <rect x="520" y="64" width="8" height="54" rx="3" fill="#e11d48"/>
+        <text x="540" y="84" font-size="11.5" font-weight="800" fill="#e11d48">退場 / 淡出者：Murata、Toyocom (Epson)、Kyocera</text>
+        <text x="540" y="104" font-size="10.2" fill="var(--text-muted)">停產傳統中頻晶體濾波器，產能轉往 MLCC、車用 TCXO 與 5G SAW/BAW。</text>
+
+        <!-- Tier Row 2 -->
+        <rect x="520" y="128" width="426" height="54" rx="8" fill="var(--surface)" stroke="#d97706" stroke-width="1.5"/>
+        <rect x="520" y="128" width="8" height="54" rx="3" fill="#d97706"/>
+        <text x="540" y="148" font-size="11.5" font-weight="800" fill="#d97706">高價 / 長交期守成者：NDK、KDS、MtronPTI、KVG</text>
+        <text x="540" y="168" font-size="10.2" fill="var(--text-muted)">交期常達 16–26 週、對中小量客製化反應慢；歐美客戶急需可靠的第二供應源。</text>
+
+        <!-- Tier Row 3 -->
+        <rect x="520" y="192" width="426" height="54" rx="8" fill="var(--surface)" stroke="#0284c7" stroke-width="1.5"/>
+        <rect x="520" y="192" width="8" height="54" rx="3" fill="#0284c7"/>
+        <text x="540" y="212" font-size="11.5" font-weight="800" fill="#0284c7">市場驗證先例：台灣嘉碩 (TST) 承接 73.35 / 109.65 MHz 轉單</text>
+        <text x="540" y="232" font-size="10.2" fill="var(--text-muted)">已證實 Murata/日系 EOL 後，歐美 LMR 與工控客戶願轉向台灣合格廠採購。</text>
+
+        <!-- Tier Row 4 -->
+        <rect x="520" y="254" width="426" height="46" rx="8" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/>
+        <text x="536" y="274" font-size="11.5" font-weight="800" fill="var(--primary)">★ 瑪居禮 (MEC) 切入點：台灣製造「非紅供應鏈」＋ 三次泛音寬溫升級</text>
+        <text x="536" y="291" font-size="10" fill="var(--text-muted)">避開中國 SJK 低價紅海，憑藉 40+ 年石英底蘊與敏捷交期，搶佔歐美日高毛利轉單。</text>
+      </svg>
+    </div>
+
+    <div class="callout emerald">
+      <div class="callout-title">給經營層的核心戰略洞察：少數玩家的市場，才是高毛利的起點</div>
+      <p>
+        在 RF 元件產業中，<strong>「供給減少速度 ＞ 需求減少速度」</strong>是最經典的「剩者為王（Last Man Standing）」紅利模型。關鍵任務設備商（如警消無線電、航管塔台、鐵路號誌、電網 SCADA）的整機認證（FCC / ETSI / DO-160 / MIL-STD）動輒耗時 2–3 年，一旦某顆關鍵中頻濾波器停產，重新改板為純 SDR 的 NRE 與重認證成本高達數百萬美元。因此，客戶對<strong>「能持續供貨 10 年、Pin-to-Pin 相容、且位於台灣非紅供應鏈」</strong>的升級版 MCF 擁有極高付費意願與極低價格敏感度。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: THE TWO UPGRADES (3RD OVERTONE + WIDE TEMP) -->
+<section id="upgrade">
+  <div class="container">
+    <span class="section-tag">第二章 · 產品升級的商業槓桿</span>
+    <h2 class="section-title">「三次泛音 (60–150 MHz)」＋「寬溫 (−40°C ~ +85°C)」究竟解鎖了什麼？</h2>
+    <p class="section-lead">
+      瑪居禮現行 MCF 產品線（MQ / 49T / U1 / U5）集中於 <strong>10.7–50.85 MHz 基頻</strong>與 <strong>−20°C ~ +70°C 商規標準溫域</strong>。當產品線向上跨出這兩道門檻後，瑪居禮將不再只是傳統對講機元件廠，而是直接取得進軍高階工業、公共安全與航太國防供應鏈的入場券。
+    </p>
+
+    <!-- BESPOKE EXTREME TEMP VISUAL -->
+    <div class="media-banner">
+      <img src="assets/mcf_extreme_temp.jpg" alt="極端寬溫環境下石英單片晶體濾波器維持穩定訊號傳輸視覺圖">
+      <div class="media-caption-bar">
+        <div>
+          <span class="pill pill-cyan">❄️ 極寒 −40°C</span>
+          <strong style="margin-left:0.4rem;">高緯度鐵道旁、高山中繼台、極地油氣管線</strong>
+        </div>
+        <div style="text-align:center;">
+          <span class="pill pill-blue">★ AT-Cut 石英寬溫穩定度 ±10~20 ppm</span>
+        </div>
+        <div style="text-align:right;">
+          <strong style="margin-right:0.4rem;">沙漠油田 RTU、高溫引擎艙、戶外無冷氣機櫃</strong>
+          <span class="pill pill-amber">🔥 酷熱 +85°C / +105°C</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- SVG INFOGRAPHIC 2: 3RD OVERTONE HIGH-IF IMAGE REJECTION -->
+      <div class="viz-box">
+        <div class="viz-header">
+          <div>
+            <div class="viz-title">資訊圖表二：為何高階 UHF/VHF 無線電非用「三次泛音 73.35 / 109.65 MHz」不可？</div>
+            <div class="viz-sub">第一中頻拉高 → 鏡像頻率（2×IF）被推遠至 147–219 MHz 之外，徹底解放 RF 前端！</div>
+          </div>
+        </div>
+        <svg viewBox="0 0 540 275" role="img" aria-label="45 MHz 基頻與 109.65 MHz 三次泛音鏡像頻率抑制對比圖">
+          <!-- Upper: 45 MHz Fundamental -->
+          <text x="14" y="22" font-size="11.5" font-weight="800" fill="var(--text-muted)">舊架構：45 MHz 基頻第一中頻（鏡像距離僅 90 MHz）</text>
+          <rect x="14" y="34" width="512" height="84" rx="8" fill="var(--bg-alt)" stroke="var(--border)"/>
+          <line x1="34" y1="100" x2="506" y2="100" stroke="var(--border-strong)" stroke-width="1.5"/>
+          <!-- UHF Band -->
+          <rect x="190" y="54" width="160" height="46" rx="4" fill="rgba(225,29,72,0.12)" stroke="#e11d48" stroke-dasharray="4 3"/>
+          <text x="270" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e11d48">UHF 工作頻段 (400–520 MHz)</text>
+          <!-- Desired Signal -->
+          <line x1="220" y1="100" x2="220" y2="62" stroke="#059669" stroke-width="4"/>
+          <text x="220" y="113" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">目標訊號 420M</text>
+          <!-- Image inside same UHF band! -->
+          <line x1="330" y1="100" x2="330" y2="66" stroke="#e11d48" stroke-width="4"/>
+          <text x="330" y="113" text-anchor="middle" font-size="9.5" font-weight="800" fill="#e11d48">鏡像干擾 510M（落入同頻段！）</text>
+          <line x1="224" y1="84" x2="326" y2="84" stroke="#e11d48" stroke-width="1.5"/>
+          <text x="275" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#e11d48">2×IF = 90 MHz</text>
+
+          <!-- Lower: 109.65 MHz 3rd Overtone -->
+          <text x="14" y="148" font-size="11.5" font-weight="800" fill="var(--primary)">★ 升級架構：73.35 / 109.65 MHz 三次泛音（鏡像推出 147–219 MHz 之外！）</text>
+          <rect x="14" y="160" width="512" height="98" rx="8" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.5"/>
+          <line x1="34" y1="234" x2="506" y2="234" stroke="var(--border-strong)" stroke-width="1.5"/>
+          <!-- UHF Band -->
+          <rect x="130" y="182" width="140" height="52" rx="4" fill="rgba(5,150,105,0.16)" stroke="#059669"/>
+          <text x="200" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">UHF 頻段 (400–520M)</text>
+          <!-- Desired -->
+          <line x1="168" y1="234" x2="168" y2="192" stroke="#059669" stroke-width="4"/>
+          <text x="168" y="248" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">目標 420M</text>
+          <!-- Image FAR outside -->
+          <line x1="455" y1="234" x2="455" y2="206" stroke="#64748b" stroke-width="3" stroke-dasharray="3 2"/>
+          <text x="455" y="248" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-subtle)">鏡像 639.3M（頻段外！）</text>
+          <line x1="172" y1="216" x2="450" y2="216" stroke="var(--primary)" stroke-width="2"/>
+          <text x="312" y="211" text-anchor="middle" font-size="10" font-weight="800" fill="var(--primary)">2×IF = 219.3 MHz（前端 LC/SAW 輕鬆濾除）</text>
+        </svg>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0.65rem;">
+          <strong>工程意義：</strong>在 400–520 MHz 寬頻 UHF 或 700/800 MHz 公安無線電中，拉高第一中頻至 <strong>73.35 / 90 / 109.65 MHz</strong>，可讓昂貴的 RF 可調變容預選電路大幅簡化，並保留 3 倍晶片厚度強度（相較基頻薄片不易碎裂、良率可控）。
+        </p>
+      </div>
+
+      <!-- SVG INFOGRAPHIC 3: THERMAL DRIFT COMPARISON -->
+      <div class="viz-box">
+        <div class="viz-header">
+          <div>
+            <div class="viz-title">資訊圖表三：−40°C ~ +85°C 寬溫頻漂實戰（以 90 MHz / 12.5 kHz 窄道為例）</div>
+            <div class="viz-sub">對比 AT-Cut MCF、標準窄頻 IF SAW 與壓電陶瓷在極端溫差下的通帶偏移量。</div>
+          </div>
+        </div>
+        <svg viewBox="0 0 540 275" role="img" aria-label="寬溫範圍下 MCF 與 SAW 濾波器頻率漂移比較曲線圖">
+          <!-- Grid -->
+          <line x1="62" y1="36" x2="508" y2="36" stroke="var(--border)" stroke-dasharray="3 3"/>
+          <line x1="62" y1="88" x2="508" y2="88" stroke="var(--border)" stroke-dasharray="3 3"/>
+          <line x1="62" y1="140" x2="508" y2="140" stroke="var(--border-strong)" stroke-width="1.4"/>
+          <line x1="62" y1="192" x2="508" y2="192" stroke="var(--border)" stroke-dasharray="3 3"/>
+          <line x1="62" y1="238" x2="508" y2="238" stroke="var(--border-strong)"/>
+          <line x1="62" y1="28" x2="62" y2="238" stroke="var(--border-strong)"/>
+
+          <!-- Safe Passband Zone (±3.75 kHz for 12.5 kHz channel) -->
+          <rect x="62" y="122" width="446" height="36" fill="rgba(5,150,105,0.14)"/>
+          <text x="504" y="135" text-anchor="end" font-size="9.5" font-weight="700" fill="#059669">安全通帶容忍區 (±3.75 kHz)</text>
+
+          <!-- Y labels (kHz drift at 90 MHz) -->
+          <text x="55" y="40" text-anchor="end" font-size="9.5" fill="var(--text-subtle)">+20 kHz</text>
+          <text x="55" y="92" text-anchor="end" font-size="9.5" fill="var(--text-subtle)">+10 kHz</text>
+          <text x="55" y="143" text-anchor="end" font-size="9.5" font-weight="700" fill="currentColor">0 kHz</text>
+          <text x="55" y="195" text-anchor="end" font-size="9.5" fill="var(--text-subtle)">−10 kHz</text>
+          <text x="55" y="238" text-anchor="end" font-size="9.5" fill="var(--text-subtle)">−20 kHz</text>
+
+          <!-- X labels (-40 to +85 C) -->
+          <text x="72" y="254" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7">−40°C</text>
+          <text x="172" y="254" text-anchor="middle" font-size="10" fill="var(--text-subtle)">−10°C</text>
+          <text x="285" y="254" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">+25°C</text>
+          <text x="398" y="254" text-anchor="middle" font-size="10" fill="var(--text-subtle)">+55°C</text>
+          <text x="498" y="254" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">+85°C</text>
+
+          <!-- Standard SAW (LiTaO3 / ST-Cut parabolic or linear steep drift -> goes off channel!) -->
+          <path d="M 72 52 Q 285 140, 498 226" fill="none" stroke="#e11d48" stroke-width="2.8" stroke-dasharray="6 4"/>
+          <text x="128" y="54" font-size="10" font-weight="700" fill="#e11d48">一般 LiTaO₃ SAW (線性溫漂 ±15~25 kHz → 嚴重失鎖！)</text>
+
+          <!-- ST-Cut Quartz SAW (Parabolic) -->
+          <path d="M 72 198 Q 285 130, 498 192" fill="none" stroke="#d97706" stroke-width="2.6" stroke-dasharray="4 3"/>
+          <text x="330" y="210" font-size="10" font-weight="700" fill="#d97706">ST-Cut SAW (拋物線漂移 ~−10 kHz)</text>
+
+          <!-- AT-Cut Quartz MCF (Cubic S-curve rock solid inside safe band!) -->
+          <path d="M 72 149 C 160 130, 225 134, 285 140 C 345 146, 415 150, 498 131" fill="none" stroke="#059669" stroke-width="3.6"/>
+          <text x="115" y="114" font-size="10.5" font-weight="800" fill="#059669">★ 瑪居禮寬溫 AT-Cut MCF (±1.3 kHz / ±15 ppm 全程鎖定！)</text>
+        </svg>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0.65rem;">
+          <strong>銷售殺手鐧：</strong>在 90 MHz 載波下，12.5 kHz 窄道通訊的半通帶僅 <strong>±3.75 kHz</strong>。一般 SAW 濾波器在 −40°C 或 +85°C 時光是溫漂就會超過 10–25 kHz，訊號直接掉出濾波器外；唯有 <strong>AT-Cut 寬溫 MCF</strong> 能在不裝恆溫槽（無需額外耗電）的前提下穩鎖頻道。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: WHERE TO FIGHT (2x2 MATRIX) -->
+<section id="where-to-fight">
+  <div class="container">
+    <span class="section-tag">第三章 · 戰場選擇（Where to Play）</span>
+    <h2 class="section-title">資源有限，戰場要精準：2×2 攻防優先級矩陣</h2>
+    <p class="section-lead">
+      行銷策略的本質是<strong>決定「哪裡打」以及「哪裡絕不打」</strong>。點擊下方矩陣中的各個應用氣泡，立即檢視各細分市場的毛利潛力、競爭格局與瑪居禮行動建議。
+    </p>
+
+    <div class="viz-box">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">資訊圖表四：瑪居禮升級版 MCF 戰場優先級矩陣（可點擊氣泡檢視策略）</div>
+          <div class="viz-sub">X 軸：瑪居禮競爭勝算與切入速度 ｜ Y 軸：市場毛利率、客戶黏著度與技術護城河</div>
+        </div>
+        <span class="pill pill-blue">互動矩陣 · 點擊氣泡切換分析</span>
+      </div>
+
+      <svg id="battleMatrixSvg" viewBox="0 0 980 430" role="img" aria-label="2x2 戰場優先級矩陣"></svg>
+
+      <div id="matrixDetail" class="callout" style="margin-top:1rem;margin-bottom:0;">
+        <div class="callout-title" id="mdTitle">★ 第一主戰場：公共安全與專業集群通訊（P25 / TETRA / DMR Tier III）</div>
+        <p id="mdBody">最高優先級！Motorola、L3Harris、JVCKENWOOD、Tait、Sepura 等大廠對 73.35 / 109.65 MHz 4-pole 7050 SMD 與 −40°C~+85°C 寬溫需求最明確，且急需擺脫 Murata EOL 與日系單一供應源風險。切入後單一平台可穩定出貨 7–10 年。</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 1.4rem;">
+      <div class="card" style="border-top:4px solid var(--emerald);">
+        <h3>🎯 必須重兵出擊的「黃金戰區」</h3>
+        <ul class="clean">
+          <li><strong>高第一中頻（70–110 MHz）＋ 窄道（≤25 kHz）：</strong>SAW 做不到低損與穩溫，Zero-IF 扛不住共址干擾，是 MCF 的物理獨佔區。</li>
+          <li><strong>嚴苛戶外寬溫（−40°C ~ +85°C）：</strong>鐵路沿線、沙漠油氣、高山中繼台、海上船舶與機載航電，強制淘汰低階商規與中國白牌廠。</li>
+          <li><strong>歐美「非紅供應鏈（China+1 / NDAA）」專案：</strong>歐美公安全系統、電網、鐵路與國防標案嚴格排除中國製關鍵通訊元件，台灣原廠（MEC）具備天然地緣優勢。</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--rose);">
+        <h3>🚫 必須果斷放棄的「紅海陷阱」</h3>
+        <ul class="clean">
+          <li><strong>低價消費級對講機（FRS / 戶外玩具機）：</strong>已全面被單晶片 Zero-IF RFIC 與中國 SJK 極限低價佔領，切入只會消耗研發與毛利。</li>
+          <li><strong>寬頻消費電子（5G 手機 / Wi-Fi / 藍牙 / GPS）：</strong>頻率在 1–7 GHz、頻寬達數十 MHz，完全屬於 SAW/BAW 領域，不應浪費資源。</li>
+          <li><strong>極低頻 455 kHz 商規濾波器：</strong>壓電陶瓷單價僅 $0.10 美元，石英在 455 kHz 體積與成本完全沒有競爭力。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: TARGET APPLICATIONS & NAMED KEY PLAYERS -->
+<section id="targets">
+  <div class="container">
+    <span class="section-tag">第四章 · 目標應用與標竿客戶點名</span>
+    <h2 class="section-title">五大高價值應用、鎖定標竿客戶名單與「現有方案痛點拆解」</h2>
+    <p class="section-lead">
+      精準行銷必須落實到<strong>具體公司名單、現行技術痛點、以及瑪居禮對應的推薦規格</strong>。以下點名全球五大領域的 30+ 家標竿 OEM 客戶，並深度剖析他們「現在用什麼」以及「為何會考慮換用瑪居禮升級版 MCF」。
+    </p>
+
+    <div class="controls-bar" id="verticalTabs">
+      <button class="tab-btn active" data-v="lmr">1. 公安集群 LMR (優先#1)</button>
+      <button class="tab-btn" data-v="scada">2. 工控 SCADA 與鐵路 PTC (優先#1)</button>
+      <button class="tab-btn" data-v="aero">3. 航空 ATC 與海事安全 (優先#2)</button>
+      <button class="tab-btn" data-v="defense">4. 國防戰術與 RF 量測儀器 (優先#2)</button>
+      <button class="tab-btn" data-v="ham">5. 高階業餘無線電 / 混合 SDR (現金牛)</button>
+    </div>
+
+    <div id="verticalDetailBox" class="viz-box" style="margin-bottom: 1.6rem;"></div>
+
+    <!-- MASTER SUMMARY TABLE -->
+    <div class="viz-box">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">五大目標市場總覽表：標竿客戶 × 關鍵頻點 × 切入切口</div>
+          <div class="viz-sub">提供業務開發（BD）與產品經理（PM）一頁式總覽對照。</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>目標應用領域</th>
+              <th>優先級</th>
+              <th>鎖定標竿 OEM 客戶</th>
+              <th>關鍵目標頻率 / 規格</th>
+              <th>客戶目前採用的方案</th>
+              <th>瑪居禮切入破口（為何買單）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>公安與專業 LMR</strong><br><span class="pill pill-emerald">P25 / TETRA / DMR</span></td>
+              <td><span class="pill pill-emerald">P0 必搶</span></td>
+              <td>Motorola Solutions、L3Harris、JVCKENWOOD、Tait、Sepura、Airbus、Icom、Codan</td>
+              <td class="mono">73.35 / 109.65 / 45.05 MHz<br>7050 4P SMD・−40/+85°C</td>
+              <td>NDK/KDS MCF、Murata 停產舊料、或苦於窄頻 SAW 溫漂</td>
+              <td>日系 EOL/長交期之 Pin-to-Pin 2nd Source；12.5 kHz 寬溫鎖頻與共址抗阻塞</td>
+            </tr>
+            <tr>
+              <td><strong>工控 SCADA &amp; 鐵路 PTC</strong><br><span class="pill pill-blue">電網 / 油氣 / 220MHz</span></td>
+              <td><span class="pill pill-emerald">P0 必搶</span></td>
+              <td>GE Vernova (MDS)、Schneider Electric (Trio)、Racom、Wabtec/Meteorcomm、ABB、Siemens Mobility</td>
+              <td class="mono">70 / 73.35 / 90 / 45 MHz<br>4–8P・−40/+85°C</td>
+              <td>歐美高價客製晶體（MtronPTI/Euroquartz）、傳統插件或外掛大腔體</td>
+              <td>嚴苛極地/沙漠寬溫不跑頻、高靈敏度（−118 dBm）抗工控干擾、SMD 省空間降本</td>
+            </tr>
+            <tr>
+              <td><strong>航空 ATC &amp; 海事通訊</strong><br><span class="pill pill-cyan">8.33 kHz / VHF / AIS</span></td>
+              <td><span class="pill pill-blue">P1 強攻</span></td>
+              <td>Rohde &amp; Schwarz、Jotron、Park Air、Garmin、Collins Aerospace、Furuno、Navico、Becker</td>
+              <td class="mono">70.45 / 73.35 / 90 / 21.4 MHz<br>屋頂濾波器・−40/+85°C</td>
+              <td>歐美高價離散晶體模組（KVG/MtronPTI）搭配混合 DSP 架構</td>
+              <td>作為 ADC 前方高線性「屋頂濾波器」，較離散模組降本 50–70% 且符合歐美非紅供應鏈</td>
+            </tr>
+            <tr>
+              <td><strong>國防戰術 &amp; RF 儀器</strong><br><span class="pill pill-violet">抗干擾 / RBW / C-UAS</span></td>
+              <td><span class="pill pill-amber">P2 佈局</span></td>
+              <td>Thales、L3Harris Tactical、Leonardo、Elbit、Rohde &amp; Schwarz、Keysight、Anritsu、Viavi</td>
+              <td class="mono">70 / 90 / 109.65 / 140 MHz<br>4–8P・−40/+105°C</td>
+              <td>MtronPTI / KVG / Golledge 長交期軍規模組；或寬頻 SDR 易受干擾</td>
+              <td>NDAA 合規台灣原廠、零時脈雜散干擾、抗強敵意阻塞、10 年長供承諾</td>
+            </tr>
+            <tr>
+              <td><strong>高階 Ham &amp; 混合 SDR</strong><br><span class="pill pill-amber">屋頂濾波器</span></td>
+              <td><span class="pill pill-cyan">現金牛</span></td>
+              <td>Yaesu、Icom、JVCKENWOOD、Elecraft、FlexRadio</td>
+              <td class="mono">64.455 / 69.45 / 70.45 / 73.095 MHz<br>2–4P Roofing</td>
+              <td>單一日系石英廠客製晶體濾波器</td>
+              <td>高動態範圍（RMDR）屋頂濾波器之高性價比第二供應源與快速客製打樣</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: SALES BATTLECARD (WHAT THEY USE TODAY VS MCF) -->
+<section id="battlecard">
+  <div class="container">
+    <span class="section-tag">第五章 · 業務說服武器庫（Sales Battlecard）</span>
+    <h2 class="section-title">面對客戶「現有技術方案」，瑪居禮該怎麼說服他們改用升級版 MCF？</h2>
+    <p class="section-lead">
+      不同客戶目前的痛點完全不同。點擊下方四種最常見的客戶現況，即可取得對應的<strong>痛點診斷、量化工程證據與業務一針見血說服話術</strong>。
+    </p>
+
+    <div class="controls-bar" id="bcTabs">
+      <button class="tab-btn active" data-bc="japan">情境 A：客戶現用日系 MCF（NDK/KDS/Murata）</button>
+      <button class="tab-btn" data-bc="saw">情境 B：客戶現用 70–110 MHz 窄頻 IF SAW</button>
+      <button class="tab-btn" data-bc="sdr">情境 C：客戶現用純 Zero-IF / 直接降頻 SDR</button>
+      <button class="tab-btn" data-bc="discrete">情境 D：客戶現用歐美離散晶體模組（MtronPTI/KVG）</button>
+    </div>
+
+    <div id="bcContent"></div>
+  </div>
+</section>
+
+<!-- SECTION 6: 18-MONTH GTM ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <span class="section-tag">第六章 · 18 個月落地執行藍圖（GTM Roadmap）</span>
+    <h2 class="section-title">從規格補齊、EOL 截胡到高毛利護城河建立的三階段作戰計畫</h2>
+    <p class="section-lead">
+      有了三次泛音與寬溫產品能力後，成敗關鍵在於<strong>「先用標準料號與對照表搶進歐美客戶門票，再用 FAE 阻抗匹配服務與長生命週期承諾鎖死 10 年訂單」</strong>。
+    </p>
+
+    <!-- SVG ROADMAP INFOGRAPHIC -->
+    <div class="viz-box" style="margin-bottom: 1.5rem;">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">資訊圖表五：瑪居禮（MEC）升級版 MCF 18 個月產品與行銷推進路徑</div>
+          <div class="viz-sub">結合研發規格優先順序、通路佈局與關鍵業務工具（Cross-Reference / EVB / 長供計畫）。</div>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 980 230" role="img" aria-label="18個月行銷與產品推進路徑圖">
+        <!-- Main timeline bar -->
+        <line x1="60" y1="54" x2="920" y2="54" stroke="var(--border-strong)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="60" y1="54" x2="345" y2="54" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+        <line x1="345" y1="54" x2="635" y2="54" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+        <line x1="635" y1="54" x2="920" y2="54" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- Nodes -->
+        <circle cx="170" cy="54" r="16" fill="#1d4ed8"/>
+        <text x="170" y="59" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">P1</text>
+        <text x="170" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">0 – 6 個月｜快速截胡期</text>
+
+        <circle cx="490" cy="54" r="16" fill="#0284c7"/>
+        <text x="490" y="59" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">P2</text>
+        <text x="490" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="#0284c7">6 – 12 個月｜歐美 Design-in 擴張期</text>
+
+        <circle cx="810" cy="54" r="16" fill="#059669"/>
+        <text x="810" y="59" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">P3</text>
+        <text x="810" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">12 – 18 個月｜護城河深化期</text>
+
+        <!-- Boxes -->
+        <rect x="24" y="84" width="292" height="132" rx="10" fill="var(--primary-soft)" stroke="#1d4ed8" stroke-width="1.5"/>
+        <text x="40" y="108" font-size="12" font-weight="800" fill="#1d4ed8">聚焦「黃金雙頻＋寬溫標準化」</text>
+        <text x="40" y="130" font-size="10.5" fill="var(--text-muted)">• 量產 73.35 / 109.65 MHz 7050 4P (3rd OT)</text>
+        <text x="40" y="150" font-size="10.5" fill="var(--text-muted)">• 全線預設規格升級 −40°C ~ +85°C</text>
+        <text x="40" y="170" font-size="10.5" fill="var(--text-muted)">• 發布 Murata/NDK/KDS/TST 料號對照表</text>
+        <text x="40" y="190" font-size="10.5" fill="var(--text-muted)">• 官網翻新：公開全規格參數與免費索樣</text>
+
+        <rect x="344" y="84" width="292" height="132" rx="10" fill="var(--cyan-soft)" stroke="#0284c7" stroke-width="1.5"/>
+        <text x="360" y="108" font-size="12" font-weight="800" fill="#0284c7">直攻 Tier-1/2 LMR 與 SCADA 標竿</text>
+        <text x="360" y="130" font-size="10.5" fill="var(--text-muted)">• 推出「3rd OT 阻抗匹配 EVB + FAE 服務」</text>
+        <text x="360" y="150" font-size="10.5" fill="var(--text-muted)">• 鎖定 Tait / Sepura / Racom / GE MDS 送樣</text>
+        <text x="360" y="170" font-size="10.5" fill="var(--text-muted)">• 參展 IWCE (美國) / PMRExpo (德國)</text>
+        <text x="360" y="190" font-size="10.5" fill="var(--text-muted)">• 上架 DigiKey / Mouser 擴大歐美工程師曝光</text>
+
+        <rect x="664" y="84" width="292" height="132" rx="10" fill="var(--emerald-soft)" stroke="#059669" stroke-width="1.5"/>
+        <text x="680" y="108" font-size="12" font-weight="800" fill="#059669">小型化 ＋ 軍工航太認證 ＋ 長供承諾</text>
+        <text x="680" y="130" font-size="10.5" fill="var(--text-muted)">• 推出 5032 (5.0×3.2 mm) 4P 迎戰 KDS</text>
+        <text x="680" y="150" font-size="10.5" fill="var(--text-muted)">• 延伸 −40/+105°C 及 DO-160 / MIL-STD 篩選</text>
+        <text x="680" y="170" font-size="10.5" fill="var(--text-muted)">• 推出「10 年不斷供保證 (Longevity)」</text>
+        <text x="680" y="190" font-size="10.5" fill="var(--text-muted)">• 切入航管 (Jotron/R&amp;S) 與國防長約</text>
+      </svg>
+    </div>
+
+    <!-- 3 ACTIONABLE MARKETING PILLARS -->
+    <div class="grid-3">
+      <div class="card phase-card">
+        <span class="pill pill-blue" style="margin-bottom:0.5rem;">行銷武器 1</span>
+        <h3>推出「EOL 救火與對照表」數位引擎</h3>
+        <p>在瑪居禮官網建立專屬 <strong>MCF 替代料號查詢頁（Cross-Reference Tool）</strong>，直接對標 Murata <span class="mono">XDCAH</span>、NDK <span class="mono">NM7050SA/SE</span>、KDS <span class="mono">DSF753</span> 與 TST <span class="mono">TY0128/TY0184A</span>。當歐美採購或工程師在 Google 搜尋停產料號時，瑪居禮直接出現在第一頁並提供 48 小時免費寄樣。</p>
+      </div>
+      <div class="card phase-card p2">
+        <span class="pill pill-cyan" style="margin-bottom:0.5rem;">行銷武器 2</span>
+        <h3>以「FAE 匹配網路支援」擊敗純賣料對手</h3>
+        <p>三次泛音 MCF 最大的導入門檻是 <strong>動態電阻 <span class="mono">R<sub>1</sub></span> 較高、非 50 Ω 終端阻抗匹配與外接耦合電容 <span class="mono">C<sub>c</sub></span> 調校</strong>。瑪居禮應主動為每一款新型號提供 <strong>S2P 網路分析檔、免費 50 Ω 匹配評估板（EVB）與一對一 FAE 模擬服務</strong>，幫客戶把研發導入時間從 2 個月縮短到 1 週。</p>
+      </div>
+      <div class="card phase-card p3">
+        <span class="pill pill-emerald" style="margin-bottom:0.5rem;">行銷武器 3</span>
+        <h3>主打「台灣非紅供應鏈 ＋ 10 年長生命週期保證」</h3>
+        <p>針對公安、電網、鐵路、航管與國防客戶最害怕的兩大風險——<strong>「地緣政治斷鏈」與「突然停產」</strong>，正式包裝 <strong>Mercury Mission-Critical Longevity Program</strong>（承諾 10 年供貨與提前 24 個月預告），並主動在 IWCE、PMRExpo、European Microwave Week (EuMW) 與專業 RF 媒體（Microwave Journal / everythingRF）發聲。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <strong>瑪居禮電波工業 (Mercury Electronic) MCF 產品升級與全球行銷策略報告</strong><br>
+      策略假設基礎：擴展至三次泛音（60–150 MHz）＋ 寬溫（−40°C ~ +85°C / +105°C）｜繁體中文互動簡報版
+    </div>
+    <div style="text-align:right;">
+      搭配報告：<a href="MCF_Technology_and_Market_Report.html">MCF 技術原理與競爭分析報告（英文版）↗</a><br>
+      內含 2 張客製策略插圖、5 組互動式 SVG 資訊圖表與業務攻防話術庫
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// 1. THEME TOGGLE & SCROLL SPY
+// ============================================================
+const themeBtn = document.getElementById('themeToggle');
+themeBtn.addEventListener('click', () => {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  themeBtn.textContent = isDark ? '🌙 深色模式' : '☀️ 淺色模式';
+});
+
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll', () => {
+  const y = window.scrollY + 110;
+  let current = sections[0]?.id;
+  for (const s of sections) if (s.offsetTop <= y) current = s.id;
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+}, { passive: true });
+
+// ============================================================
+// 2. INTERACTIVE 2x2 BATTLEFIELD MATRIX (SVG)
+// ============================================================
+const matrixNodes = [
+  {
+    id:'lmr', x:795, y:88, r:44, color:'#059669', label:'公安 LMR', sub:'P25/TETRA/DMR',
+    title:'★ 第一主戰場（重兵出擊）：公共安全與專業集群通訊（P25 / TETRA / DMR Tier III）',
+    body:'最高優先級！Motorola、L3Harris、JVCKENWOOD、Tait、Sepura 等大廠對 73.35 / 109.65 MHz 4-pole 7050 SMD 與 −40°C~+85°C 寬溫需求最明確，且急需擺脫 Murata EOL 與日系單一供應源風險。一旦導入，單一無線電平台可穩定出貨 7–10 年。'
+  },
+  {
+    id:'scada', x:685, y:155, r:38, color:'#1d4ed8', label:'工控 SCADA', sub:'電網/鐵路PTC',
+    title:'★ 第一主戰場（重兵出擊）：工控遙測、智慧電網 SCADA 與鐵路 PTC 220 MHz',
+    body:'GE Vernova (MDS)、Schneider Electric (Trio)、Racom 與北美鐵路 PTC (Wabtec/Meteorcomm) 皆在極端戶外 −40°C~+85°C 運作窄頻 VHF/UHF/220MHz 數據鏈路。寬溫 AT-Cut MCF 是唯一能免恆溫槽、抗強烈工控 EMI 並拉遠通訊距離的方案。'
+  },
+  {
+    id:'aero', x:590, y:92, r:35, color:'#0284c7', label:'航空 & 海事', sub:'ATC 8.33k / AIS',
+    title:'★ 核心攻堅戰場：航空航管 (ATC 8.33 kHz) 與海事安全通訊 (VHF / AIS / GMDSS)',
+    body:'Rohde & Schwarz、Jotron、Park Air、Garmin、Furuno 等高階設備商對可靠度與非紅供應鏈要求極高。在混合超外差-DSP 架構中，瑪居禮 SMD 寬溫 MCF 可作為 ADC 前方「屋頂濾波器」，比歐美手調離散晶體模組省下 50–70% 成本與面積。'
+  },
+  {
+    id:'defense', x:305, y:84, r:36, color:'#7c3aed', label:'國防 / 儀器', sub:'戰術/反無人機',
+    title:'策略佈局區（中長期認證卡位）：國防戰術通訊、反無人機 (C-UAS) 與 RF 量測儀器',
+    body:'毛利最高但認證週期長（18–36 個月）。建議於第 2 階段延伸 −40°C~+105°C 及 MIL-STD/DO-160 篩選能力，主打台灣製造「NDAA 非紅供應鏈」，切入 Thales、L3Harris Tactical、Keysight、Anritsu 等高毛利長約。'
+  },
+  {
+    id:'ham', x:735, y:292, r:32, color:'#d97706', label:'高階 Ham', sub:'屋頂/日系替換',
+    title:'現金牛防守區（穩收獲利）：傳統 10.7–45 MHz 基頻延續與高階業餘無線電屋頂濾波器',
+    body:'維持 49T / U1 / U5 插件與 MQ 基頻產品線，穩定承接日系廠逐漸放手的傳統基地台維修與 Yaesu / Icom / Elecraft 64–73 MHz 屋頂濾波器需求，作為支撐三次泛音研發的穩定現金流。'
+  },
+  {
+    id:'consumer', x:260, y:328, r:34, color:'#e11d48', label:'低價對講機', sub:'消費型 FRS',
+    title:'🚫 堅決避開區：消費型 FRS/PMR 對講機（毛利紅海）',
+    body:'已被高度整合的 Zero-IF 單晶片 RFIC 與中國大陸低價供應商（如 SJK）殺成價格紅海，客戶只看單價不看寬溫或高階阻帶，瑪居禮絕不應投入資源打價格戰。'
+  },
+  {
+    id:'ghz', x:155, y:272, r:30, color:'#64748b', label:'5G / Wi-Fi', sub:'GHz 前端',
+    title:'🚫 堅決避開區：手機 5G / Wi-Fi / GPS 等 GHz 射頻前端',
+    body:'物理頻率位於 1.5–7 GHz、頻寬達數十至數百 MHz，完全屬於 SAW / TC-SAW / BAW / FBAR 的領域，非石英 MCF 的物理戰場。'
+  }
+];
+
+function renderBattleMatrix() {
+  const svg = document.getElementById('battleMatrixSvg');
+  svg.innerHTML = `
+    <!-- Quadrant Backgrounds -->
+    <rect x="64" y="24" width="430" height="186" fill="rgba(124,58,237,0.06)"/>
+    <rect x="494" y="24" width="462" height="186" fill="rgba(5,150,105,0.10)"/>
+    <rect x="64" y="210" width="430" height="176" fill="rgba(225,29,72,0.06)"/>
+    <rect x="494" y="210" width="462" height="176" fill="rgba(217,119,6,0.07)"/>
+
+    <!-- Quadrant Labels -->
+    <text x="80" y="46" font-size="11.5" font-weight="800" fill="#7c3aed">Q2｜策略卡位區（高毛利・需長期認證）</text>
+    <text x="940" y="46" text-anchor="end" font-size="12" font-weight="900" fill="#059669">★ Q1｜絕對主戰場（高毛利 × 高勝算・重兵出擊）</text>
+    <text x="80" y="374" font-size="11.5" font-weight="800" fill="#e11d48">🚫 Q4｜堅決避開區（紅海殺價或物理不適用）</text>
+    <text x="940" y="374" text-anchor="end" font-size="11.5" font-weight="800" fill="#d97706">Q3｜現金牛防守區（承接 EOL・穩收獲利）</text>
+
+    <!-- Axes -->
+    <line x1="64" y1="210" x2="956" y2="210" stroke="var(--border-strong)" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <line x1="494" y1="24" x2="494" y2="386" stroke="var(--border-strong)" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <rect x="64" y="24" width="892" height="362" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/>
+
+    <text x="510" y="416" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-muted)">瑪居禮升級後之競爭勝算與切入速度（低 → 高）</text>
+    <text x="22" y="205" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-muted)" transform="rotate(-90,22,205)">市場毛利・客戶黏著度・技術門檻（低 → 高）</text>
+
+    <!-- Bubbles -->
+    ${matrixNodes.map(n => `
+      <g class="m-node" data-id="${n.id}" style="cursor:pointer;">
+        <circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.color}" fill-opacity="0.22" stroke="${n.color}" stroke-width="2.6"/>
+        <text x="${n.x}" y="${n.y-3}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${n.color}">${n.label}</text>
+        <text x="${n.x}" y="${n.y+12}" text-anchor="middle" font-size="9.2" font-weight="600" fill="var(--text-muted)">${n.sub}</text>
+      </g>
+    `).join('')}
+  `;
+
+  svg.querySelectorAll('.m-node').forEach(el => {
+    const show = () => {
+      const n = matrixNodes.find(x => x.id === el.dataset.id);
+      document.getElementById('mdTitle').textContent = n.title;
+      document.getElementById('mdBody').textContent = n.body;
+    };
+    el.addEventListener('click', show);
+    el.addEventListener('mouseenter', show);
+  });
+}
+renderBattleMatrix();
+
+// ============================================================
+// 3. INTERACTIVE TARGET VERTICALS & KEY ACCOUNTS
+// ============================================================
+const verticals = {
+  lmr: {
+    tag: '第一主戰場（P0 最高優先）',
+    title: '公共安全與專業集群無線電（LMR / APCO P25 / TETRA / DMR Tier III）',
+    oems: ['Motorola Solutions (APX / MOTOTRBO)', 'L3Harris (XL 系列)', 'JVCKENWOOD (Viking / NXDN)', 'Tait Communications (紐西蘭)', 'Sepura (英國 TETRA)', 'Airbus SLC (Tactilon)', 'Icom (日本)', 'Codan Communications (加拿大)'],
+    specs: '第一中頻 73.35 MHz、109.65 MHz、45.05 MHz｜通道間距 12.5 / 25 kHz（±3.75 / ±7.5 kHz）｜4-Pole 7050 SMD（手持機）與 6–8 Pole（中繼台/基地台）｜寬溫 −40°C ~ +85°C',
+    today: '高階手持機與基地台普遍使用 <strong>NDK（NM7050SA/SE）</strong>、<strong>KDS（DSF753）</strong> 或已停產的 <strong>Murata（XDCAH73M350）</strong> 73.35/109.65 MHz MCF；部分廠商曾嘗試用 73.35 MHz 窄頻 IF SAW 或純 Zero-IF 取代，卻在嚴苛火場/共址環境下遭遇鄰道阻塞或溫漂掉訊。',
+    why: '<strong>1) 解決斷鏈危機：</strong>成為 Murata EOL 與日系單一供應源的 Pin-to-Pin 台灣第二供應商（同業 TST 已靠 TY0128/TY0184A 證實市場強烈需求）。<br><strong>2) 守住數位調變眼圖：</strong>P25 (C4FM/CQPSK) 與 TETRA (π/4-DQPSK) 對通帶漣波（≤1 dB）與群延遲極敏感，寬溫 AT-Cut MCF 在 −40°C 雪地到 +85°C 火場皆能精準鎖定 12.5 kHz 頻道。<br><strong>3) 共址抗阻塞（Co-site Immunity）：</strong>警消人員並肩通話時鄰近發射機功率極強，只有石英 MCF 的磚牆選擇性（80+ dB）能保護後端混頻器與 ADC 不飽和。'
+  },
+  scada: {
+    tag: '第一主戰場（P0 最高優先）',
+    title: '工控遙測 SCADA、智慧電網、油氣管線與北美鐵路列控（PTC 220 MHz）',
+    oems: ['GE Vernova / MDS (Orbit & SD 系列)', 'Schneider Electric / Trio (Q & E 系列)', 'Racom (捷克 MORSE)', 'Wabtec / Meteorcomm (北美鐵路 PTC 220MHz)', 'ABB (TropOS/SCADA)', 'Siemens Mobility', 'CalAmp / FreeWave'],
+    specs: '頻段 VHF 150M / 鐵路 217–222 MHz / UHF 400–470 MHz｜第一中頻 45 / 70 / 73.35 / 90 MHz｜窄道 6.25 / 12.5 / 25 kHz｜4–8 Pole｜強制寬溫 −40°C ~ +85°C',
+    today: '戶外 RTU 與鐵路路側數據電台目前大量依賴<strong>歐美高價客製晶體濾波器（MtronPTI / Euroquartz）</strong>、老舊金屬罐插件（UM-1 / 49T），或在鐵路 220 MHz PTC 干擾區外掛體積龐大的腔體濾波器來彌補接收機選擇性不足。',
+    why: '<strong>1) 寬溫是剛性入場券：</strong>變電所、沙漠油管與高緯度鐵道完全沒有空調，−40°C~+85°C 寬溫 MCF 直接讓瑪居禮跨過供應商資格門檻。<br><strong>2) 壓低系統總成本：</strong>將老舊多顆插件或高價歐美模組替換為瑪居禮 7050 SMD 4-pole 三次泛音 MCF，可在維持 −118 dBm 超高接收靈敏度下大幅縮小 PCB 面積並支援自動化 SMT。<br><strong>3) 符合關鍵基礎設施去中化：</strong>歐美電網、油氣與鐵路皆屬國家關鍵基礎設施，台灣原廠製造具備高度採購信任度。'
+  },
+  aero: {
+    tag: '核心攻堅戰場（P1 優先）',
+    title: '航空航管（ATC 8.33 kHz）、機載 VHF 與海事安全通訊（AIS / GMDSS）',
+    oems: ['Rohde & Schwarz (R&S 4200 ATC)', 'Jotron (挪威航管/海事)', 'Park Air / Northrop Grumman', 'Garmin (航空 & 航海)', 'Collins Aerospace (RTX)', 'Furuno (古野電氣)', 'Navico / Simrad', 'Standard Horizon (Yaesu)', 'Becker / Trig Avionics'],
+    specs: '航空 VHF 118–137 MHz（8.33 / 25 kHz 通道）與海事 VHF 156–162 MHz｜第一中頻 21.4 / 70.45 / 73.35 / 90 MHz｜高線性度屋頂濾波器｜−40°C ~ +85°C（航電延伸 −55°C）',
+    today: '歐洲強制導入 8.33 kHz 窄道後，雖然最終語音濾波多已由 DSP 數位濾波完成，但高階機場塔台（R&S / Jotron / Park Air）與機載混合超外差-DSP 接收機，仍在 ADC 前端使用<strong>昂貴的歐美離散晶體濾波器（KVG / MtronPTI）</strong>或高階 MCF 阻擋機場鄰道強訊號。',
+    why: '<strong>1) 保護 ADC 的「黃金屋頂濾波器」：</strong>機場塔台與港口同時有多組高功率發射機運作，若沒有高線性、超陡裙邊的 MCF 擋在 ADC 前，數位濾波根本來不及救就會發生過載阻塞。<br><strong>2) 驚人的降本與微縮紅利：</strong>相比歐美手工調校的離散晶體濾波器（單價 $30–$120），瑪居禮寬溫 SMD MCF 可降低 50–70% 成本並大幅減重。<br><strong>3) 長生命週期吻合：</strong>航管與海事產品壽命動輒 15–20 年，瑪居禮可藉「長供承諾」贏得長期認證。'
+  },
+  defense: {
+    tag: '策略高毛利佈局區（P2 中長期）',
+    title: '國防戰術無線電、反無人機偵測（C-UAS）與高階 RF 量測儀器',
+    oems: ['Thales (法國)', 'L3Harris Tactical (美國)', 'Leonardo (義大利)', 'Elbit Systems (以色列)', 'Rohde & Schwarz (德國)', 'Keysight Technologies', 'Anritsu (安立知)', 'Viavi Solutions'],
+    specs: '高第一中頻 70 / 90 / 109.65 / 140 MHz（3rd OT）｜4–8 Pole 超高阻帶（85–90+ dB）｜寬溫 −40°C ~ +105°C / −55°C ~ +105°C｜MIL-STD-202 抗震衝擊篩選',
+    today: '目前高度集中於美德英少數軍規專精廠（<strong>MtronPTI、KVG、Golledge、Euroquartz</strong>），面臨 20–30 週超長交期與極高單價；另部分新型反無人機/電戰偵收機採純寬頻 SDR，極易遭敵方強雜訊干擾癱瘓。',
+    why: '<strong>1) NDAA 非紅供應鏈紅利：</strong>歐美與民主盟國國防供應鏈全面禁用中國製頻率元件，台灣瑪居禮（MEC）擁有絕佳切入正當性。<br><strong>2) 零數位時脈雜散（Zero Spurs）：</strong>純被動石英濾波器不會產生任何內部振盪洩漏，極適合頻譜分析儀（RBW 中頻）與低截獲率戰術接收機。<br><strong>3) 高毛利客製化空間：</strong>客戶願意為特殊頻點、超低三階交調失真（IIP3）與寬溫篩選支付高溢價。'
+  },
+  ham: {
+    tag: '穩定現金牛與口碑戰場',
+    title: '高階業餘無線電（HF/VHF Transceivers）與混合超外差-SDR 接收機',
+    oems: ['Yaesu (八重洲)', 'Icom (愛可慕)', 'JVCKENWOOD', 'Elecraft (美國競技級)', 'FlexRadio'],
+    specs: '經典上變頻第一中頻 64.455 / 69.45 / 70.45 / 73.095 MHz（3rd OT）與 9 / 10.7 MHz｜窄頻屋頂濾波器（±1.5 ~ ±7.5 kHz）｜2–4 Pole SMD 或金屬罐',
+    today: '日系三大廠與美系競技電台高度依賴單一日本晶體廠的客製屋頂濾波器，近年面臨舊產線縮編、MOQ 門檻提高與交期拉長的困擾。',
+    why: '<strong>1) 屋頂濾波器決定天梯排名：</strong>業餘無線電權威評測（Sherwood Engineering 排行榜）最看重近端阻塞動態範圍（RMDR），高 Q 值 64–73 MHz 三次泛音 MCF 仍是旗艦機種賣點。<br><strong>2) 靈活小量客製優勢：</strong>瑪居禮可用較低 MOQ 與快速打樣，成為日系品牌與美系精品 SDR 廠的最佳合作夥伴。'
+  }
+};
+
+function renderVertical(key) {
+  const v = verticals[key];
+  document.getElementById('verticalDetailBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.65rem;">
+      <div>
+        <span class="pill pill-blue" style="margin-bottom:0.4rem;">${v.tag}</span>
+        <h3 style="font-size:1.22rem;font-weight:900;margin:0;color:var(--text);">${v.title}</h3>
+      </div>
+    </div>
+    <div style="margin-bottom:0.85rem;">
+      <div style="font-size:0.78rem;font-weight:800;color:var(--text-subtle);text-transform:uppercase;margin-bottom:0.3rem;">🎯 鎖定目標標竿大廠（Key Accounts）</div>
+      <div class="oem-chips">${v.oems.map(o => `<span class="oem-chip">${o}</span>`).join('')}</div>
+    </div>
+    <div style="padding:0.75rem 1rem;border-radius:8px;background:var(--bg-alt);border:1px solid var(--border);margin-bottom:1rem;font-size:0.86rem;">
+      <strong>📌 目標規格需求：</strong><span class="mono" style="color:var(--primary);font-weight:600;">${v.specs}</span>
+    </div>
+    <div class="vs-grid">
+      <div class="vs-pain">
+        <h4 style="color:var(--rose);margin-bottom:0.45rem;">🔍 客戶目前使用方案與痛點</h4>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">${v.today}</p>
+      </div>
+      <div class="vs-win">
+        <h4 style="color:var(--emerald);margin-bottom:0.45rem;">🏆 瑪居禮升級版 MCF 勝出理由</h4>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">${v.why}</p>
+      </div>
+    </div>
+  `;
+}
+
+document.querySelectorAll('#verticalTabs .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#verticalTabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderVertical(btn.dataset.v);
+  });
+});
+renderVertical('lmr');
+
+// ============================================================
+// 4. INTERACTIVE SALES BATTLECARD (4 CURRENT-TECH SCENARIOS)
+// ============================================================
+const battlecards = {
+  japan: {
+    painTitle: '客戶現況：使用日系 MCF（NDK / KDS / 已停產 Murata・Toyocom）',
+    pains: [
+      '<strong>EOL 斷料與單一供應商風險：</strong>Murata、Toyocom 等大廠退出後，既有長壽命電台面臨被迫重新認證的巨大風險。',
+      '<strong>交期冗長與排產順位低：</strong>日系一線大廠將資源集中於車用 TCXO 與億顆級消費品，對數萬顆級的 LMR/工控 MCF 交期常拖延至 16–26 週。',
+      '<strong>客製化與價格僵硬：</strong>調整寬溫規格或特殊終端阻抗時，日系廠 MOQ 門檻高、報價年年調漲。'
+    ],
+    winTitle: '瑪居禮（MEC）破口策略與關鍵話術',
+    wins: [
+      '<strong>Pin-to-Pin 無痛替代：</strong>7050 SMD（MQ-OT）與 UM-1/UM-5/49T 腳位與終端阻抗完全對標 NDK <span class="mono">NM7050</span> / KDS <span class="mono">DSF753</span> / Murata 舊料，免改 PCB！',
+      '<strong>敏捷交期＋10 年供貨承諾：</strong>台灣工廠直接調度，標準交期壓縮至 6–10 週，並簽署長生命週期不斷供保證。',
+      '<strong>業務金句：</strong>「您不需要為了這顆濾波器重新做耗資百萬的 FCC/ETSI 認證——瑪居禮提供 Pin-to-Pin 寬溫第二供應源，2 週內送出對標實測報告與免費樣品。」'
+    ]
+  },
+  saw: {
+    painTitle: '客戶現況：使用 70–110 MHz 窄頻 IF SAW 濾波器',
+    pains: [
+      '<strong>寬溫嚴重跑頻（最大致命傷）：</strong>一般 LiTaO₃ / ST-Cut SAW 在 −40°C ~ +85°C 溫漂達 150–400 ppm（90 MHz 下偏移 13–36 kHz），會讓 12.5 kHz 窄道訊號直接掉出通帶失鎖！',
+      '<strong>高插入損耗吃掉通訊距離：</strong>窄頻 IF SAW 插損常達 6–15 dB，迫使工程師多加一級中頻放大器（增加雜訊指數 NF 與耗電）。',
+      '<strong>無法做到超窄頻寬（&lt;30 kHz）：</strong>70–90 MHz 下若想把 SAW 做到 ±3.75 kHz 磚牆裙邊，晶片尺寸極大且漣波劣化。'
+    ],
+    winTitle: '瑪居禮（MEC）破口策略與關鍵話術',
+    wins: [
+      '<strong>AT-Cut 石英天生寬溫穩如泰山：</strong>全溫域 −40°C ~ +85°C 頻漂僅 ±10~20 ppm（90 MHz 下 &lt; ±1.8 kHz），不裝恆溫槽也能在冰天雪地與沙漠穩鎖訊號。',
+      '<strong>插損大降 3–8 dB：</strong>三次泛音 MCF 插損僅 2.5–4.5 dB，直接改善接收靈敏度 3–5 dB，等同於把無線電/SCADA 通訊距離拉長 30–50%！',
+      '<strong>業務金句：</strong>「如果您在 −40°C 低溫測試時發現 12.5 kHz 靈敏度驟降，問題不在晶片而在 SAW 溫漂——換上瑪居禮寬溫 3rd-OT MCF，插損少一半、全溫域零失鎖。」'
+    ]
+  },
+  sdr: {
+    painTitle: '客戶現況：採用純 Zero-IF（直接降頻）RFIC 或寬頻 SDR 架構',
+    pains: [
+      '<strong>共址強鄰道阻塞（Blocking / Desense）：</strong>當警消多支對講機並肩發射、或在機場/鐵道強干擾環境下，極強鄰道訊號直接灌入寬頻 ADC 導致飽和失靈，軟體 DSP 根本無能為力！',
+      '<strong>高運算耗電縮短續航：</strong>為了拉高 ADC 動態範圍（14–16 bit 高速取樣），手持無線電待機與接收功耗暴增。',
+      '<strong>DC Offset 與本振洩漏困擾：</strong>Zero-IF 架構在極微弱窄道訊號接收時容易受直流偏移與 I/Q 不平衡影響。'
+    ],
+    winTitle: '瑪居禮（MEC）破口策略與關鍵話術',
+    wins: [
+      '<strong>不是取代 DSP，而是「超外差＋MCF 屋頂濾波器＋DSP」黃金搭檔：</strong>在 ADC 前放置一顆 73.35 / 90 / 109.65 MHz 2-pole 或 4-pole MCF，提前把鄰道強干擾砍掉 40–80 dB，瞬間拯救 ADC 動態範圍！',
+      '<strong>大幅降低對昂貴高階 ADC 的依賴：</strong>前端濾乾淨後，後端可用更省電、更便宜的中階 ADC 搭配 DSP 完成靈活調變解碼。',
+      '<strong>業務金句：</strong>「軟體濾波器再強，也救不了已經飽和的 ADC。在您的 SDR 前端加上一顆 7×5 mm 的瑪居禮三次泛音屋頂 MCF，就能讓整機抗阻塞能力直接跳升 25 dB。」'
+    ]
+  },
+  discrete: {
+    painTitle: '客戶現況：使用歐美手調離散晶體濾波器模組（MtronPTI / KVG 等）',
+    pains: [
+      '<strong>成本高昂：</strong>多顆離散石英晶體搭配變壓器手工組裝調校，單價常落在 $25–$150 美元以上。',
+      '<strong>體積龐大且無法自動化 SMT：</strong>大尺寸金屬盒佔用寶貴 PCB 面積，還需額外人工插件與波峰焊工序。',
+      '<strong>人工產能瓶頸：</strong>歐美熟練調校技師退休凋零，交期動輒 20–30 週，成為整機出貨的最大卡點。'
+    ],
+    winTitle: '瑪居禮（MEC）破口策略與關鍵話術',
+    wins: [
+      '<strong>微縮化＋全自動 SMT 升級：</strong>單顆 7.0×5.0×1.3 mm（未來延伸 5032）SMD 陶瓷封裝內建 4 極點，直接省下 70% 以上 PCB 空間並相容捲帶迴焊。',
+      '<strong>BOM 降本 50–70%：</strong>以高度自動化石英鍍膜微調製程取代人工調變壓器，在 90% 的商業/工控/航管中頻場景下提供同等甚至更穩定的批次一致性。',
+      '<strong>業務金句：</strong>「讓歐美高價手工模組留在 10 極點超特規軍品，把標準 4 極點寬溫中頻交給瑪居禮 7050 SMD——體積縮小 7 成、成本砍半、交期縮短一半以上。」'
+    ]
+  }
+};
+
+function renderBattlecard(key) {
+  const b = battlecards[key];
+  document.getElementById('bcContent').innerHTML = `
+    <div class="vs-grid">
+      <div class="vs-pain">
+        <h3 style="color:var(--rose);margin-bottom:0.65rem;">⚠️ ${b.painTitle}</h3>
+        <ul class="clean">${b.pains.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+      <div class="vs-win">
+        <h3 style="color:var(--emerald);margin-bottom:0.65rem;">🚀 ${b.winTitle}</h3>
+        <ul class="clean">${b.wins.map(w => `<li>${w}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `;
+}
+
+document.querySelectorAll('#bcTabs .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#bcTabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderBattlecard(btn.dataset.bc);
+  });
+});
+renderBattlecard('japan');
+</script>
+</body>
+</html>
