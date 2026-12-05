@@ -339,6 +339,8 @@
       <a href="#targets">4. 標竿客戶攻防</a>
       <a href="#battlecard">5. 替代說服話術</a>
       <a href="#roadmap">6. 18個月藍圖</a>
+      <a href="#partners">7. 策略夥伴聯盟</a>
+      <a href="#private-label">8. 貼牌與自研藍圖</a>
     </nav>
     <div class="nav-actions">
       <button class="btn-icon" id="themeToggle">🌙 深色模式</button>
@@ -849,15 +851,429 @@
   </div>
 </section>
 
+<!-- SECTION 7: SYSTEM ARCHITECT CIRCUIT SCAN & WIN-WIN PARTNER STRATEGY -->
+<section id="partners">
+  <div class="container">
+    <span class="section-tag">第七章 · 輕資產破局與策略夥伴聯盟（20+ 年系統架構師視角）</span>
+    <h2 class="section-title">資源有限怎麼打全球市場？從電路掃描找出「一次認證・雙重獲益」的策略夥伴</h2>
+    <p class="section-lead">
+      實務上，歐美大型 OEM 很少為了單獨更換一顆 $3–$8 美元的中頻濾波器，就重跑耗資數十萬美元的整機認證（FCC / ETSI / DO-160）。要讓有限的團隊資源發揮 10 倍槓桿，最佳解法不是單打獨鬥，而是<strong>掃描第四章五大應用的共通射頻電路，綁定「正在驅動客戶 Redesign 或 EOL 救援」的關鍵鄰居元件與專業通路商</strong>——讓客戶「認證一次、同時解決兩個痛點（瑪居禮 MCF ＋ 夥伴元件）」，實現真正的三方多贏。
+    </p>
+
+    <div class="callout">
+      <div class="callout-title">🧠 資深系統架構師的核心設計鐵律：找「物理鄰居」與「Redesign 觸發者」，避開架構敵人</div>
+      <p>
+        切記不要盲目找所有 RF 晶片廠合作！例如主推「拿掉外部晶體濾波器」的純 Zero-IF 晶片（如一般消費級 DCRx）與 MCF 存在架構互斥；真正應該結盟的是<strong>在超外差 / 混合 IF-Sampling 架構中「必須與 MCF 並肩作戰」的三層生態系夥伴</strong>：(1) <strong>上游高線性混頻器 / LNA / IF-Sampling ADC 原廠</strong>（需 MCF 擋住共址強干擾才能發揮動態範圍）、(2) <strong>MCF 兩側必備的 50 Ω 阻抗匹配電感／變壓器／高 Q 電容與射頻前端濾波器廠</strong>（零利益衝突、最容易簽約！）、(3) <strong>歐美日專業 RF 代理商</strong>（直接借重對方數百名現成 FAE 與 EOL 打包銷售能力）。
+      </p>
+    </div>
+
+    <!-- INTERACTIVE RF CIRCUIT SCANNER (INFOGRAPHIC 6) -->
+    <div class="viz-box" style="margin-bottom: 1.6rem;">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">資訊圖表六：五大應用共通射頻接收機電路掃描器（點擊切換各應用之共通元件與 Redesign 觸發點）</div>
+          <div class="viz-sub">掃描從天線到中頻數位化的完整訊號鏈，精準定位瑪居禮 3rd-OT 寬溫 MCF 的最佳「搭便車」鄰居節點。</div>
+        </div>
+        <span class="pill pill-emerald">聚焦：瑪居禮 MCF ＋ 夥伴元件（雙重獲益）</span>
+      </div>
+
+      <div class="controls-bar" id="circuitAppTabs">
+        <button class="tab-btn active" data-app="lmr">1. 公安 LMR (P25/TETRA/DMR)</button>
+        <button class="tab-btn" data-app="scada">2. 工控 SCADA / 鐵路 PTC</button>
+        <button class="tab-btn" data-app="aero">3. 航空 ATC 8.33k / 海事</button>
+        <button class="tab-btn" data-app="defense">4. 國防戰術 / RF 量測儀器</button>
+        <button class="tab-btn" data-app="ham">5. 高階 Ham / 混合 SDR</button>
+      </div>
+
+      <svg id="circuitScannerSvg" viewBox="0 0 980 295" role="img" aria-label="五大應用共通射頻接收機電路掃描圖"></svg>
+
+      <div id="circuitInsightBox" style="margin-top:1rem;padding:1.1rem 1.3rem;border-radius:10px;background:var(--bg-alt);border:1px solid var(--border);"></div>
+    </div>
+
+    <!-- THREE-LAYER ECOSYSTEM CARDS -->
+    <h3 style="font-size:1.22rem;font-weight:900;margin-bottom:0.9rem;">三層輕資產生態系夥伴佈局（Layer 1 × Layer 2 × Layer 3）</h3>
+    <div class="grid-3" style="margin-bottom: 1.6rem;">
+      <div class="card" style="border-top:4px solid var(--primary);">
+        <span class="pill pill-blue" style="margin-bottom:0.5rem;">第一層 · 技術拉動引擎</span>
+        <h3>主動射頻 / 中頻晶片原廠</h3>
+        <p><strong>鎖定對象：</strong><strong>Mini-Circuits</strong>（高 IIP3 混頻器/LNA，不做石英 MCF！）、<strong>Analog Devices (ADI)</strong>（<span class="mono">LTC5510/ADL5801</span> 混頻器、<span class="mono">AD9649/LTC2208</span> IF-Sampling ADC）、<strong>Qorvo / MACOM</strong>（高線性 LNA）。</p>
+        <p><strong>策略定位：</strong>切入對方的「高動態窄頻接收機 Reference Design / 應用筆記」，當客戶因舊 IF 晶片（如 AKM/NXP）停產而改板升級時，順勢一次導入瑪居禮 3rd-OT MCF。</p>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--emerald);">
+        <span class="pill pill-emerald" style="margin-bottom:0.5rem;">第二層 · 最快落地（零衝突）</span>
+        <h3>物理鄰居：阻抗匹配與前端濾波廠</h3>
+        <p><strong>鎖定對象：</strong><strong>Coilcraft（線藝）</strong>（<span class="mono">0603CS/WB</span> 高 Q 電感/變壓器）、<strong>Würth Elektronik（伍爾特）</strong>（歐洲最強 FAE 軍團）、<strong>Johanson / Knowles (DLI)</strong>（高 Q C0G 電容/軍規陶瓷前端）、<strong>Temwell（台灣天威）</strong>（LMR 螺旋預選濾波器）。</p>
+        <p><strong>策略定位：</strong>每顆非 50 Ω 的三次泛音 MCF 兩側<strong>必定需要 4–8 顆高 Q 匹配被動元件</strong>！雙方共推「已驗證 50 Ω 匹配套件與 EVB」，零競爭且簽約阻力最小。</p>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--amber);">
+        <span class="pill pill-amber" style="margin-bottom:0.5rem;">第三層 · 零人事全球業務部隊</span>
+        <h3>歐美日專業 RF 通路商（Kitting）</h3>
+        <p><strong>鎖定對象：</strong><strong>RFMW</strong>、<strong>Richardson RFPD (Arrow)</strong>（直達 Motorola/L3Harris/Thales/Keysight/GE MDS）、<strong>CODICO / Rutronik</strong>（歐洲 R&amp;S/Sepura/Jotron/Racom）、<strong>Macnica</strong>（日本 Kenwood/Icom/Yaesu/Furuno）。</p>
+        <p><strong>策略定位：</strong>將瑪居禮寬溫 MCF 與匹配電感打包為「非紅供應鏈 EOL 救援套件」，直接借重通路商數百名 RF FAE 推案，解決我方人手不足痛點。</p>
+      </div>
+    </div>
+
+    <!-- WIN-WIN STRATEGY TABLE -->
+    <div class="viz-box" style="margin-bottom: 1.6rem;">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">「一次認證・雙重獲益」策略夥伴雙贏（Win-Win）評估總表</div>
+          <div class="viz-sub">明確列出「客戶得什麼」、「瑪居禮得什麼」、「為何夥伴願意與我們結盟」以及「輕資產落地作法」。</div>
+        </div>
+        <div class="control-group" id="partnerLayerFilters">
+          <button class="tab-btn active" data-layer="ALL">全部夥伴 (10)</button>
+          <button class="tab-btn" data-layer="L1">第一層：主動晶片</button>
+          <button class="tab-btn" data-layer="L2">第二層：匹配/前端被動</button>
+          <button class="tab-btn" data-layer="L3">第三層：專業 RF 通路</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>建議合作夥伴</th>
+              <th>電路共通節點 &amp; 涵蓋應用</th>
+              <th>客戶「一次認證・雙重獲益」</th>
+              <th>對瑪居禮（MEC）的獲益</th>
+              <th>對夥伴的獲益（點頭誘因）</th>
+              <th>衝突風險</th>
+              <th>輕資產落地作法</th>
+            </tr>
+          </thead>
+          <tbody id="winWinTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 90-DAY MVP LEAN EXECUTION BLUEPRINT -->
+    <h3 style="font-size:1.22rem;font-weight:900;margin-bottom:0.9rem;">資源有限團隊的「90 天最小可行聯盟（MVP Partnership）」三步起手式</h3>
+    <div class="grid-3">
+      <div class="card phase-card">
+        <span class="pill pill-emerald" style="margin-bottom:0.5rem;">Day 1 – 30｜先綁零衝突鄰居</span>
+        <h3>與 Coilcraft / Würth 共推「50 Ω 匹配 EVB」</h3>
+        <p><strong>為何先做？</strong>接觸門檻最低、零產品重疊！針對瑪居禮 <span class="mono">73.35 &amp; 109.65 MHz</span> 3rd-OT 寬溫 MCF，以對方高 Q 電感/變壓器設計出插損最優的 50 Ω 匹配評估板與免費 S2P 檔，雙方互掛官網 App Note 曝光——<strong>先借力 Würth/Coilcraft 的全球工程師流量</strong>。</p>
+      </div>
+      <div class="card phase-card p2">
+        <span class="pill pill-blue" style="margin-bottom:0.5rem;">Day 31 – 60｜借力 RF 通路搶 EOL 單</span>
+        <h3>帶著「匹配套件＋EOL 對照表」敲門 RFMW / CODICO</h3>
+        <p><strong>為何接續做？</strong>歐美代理商不想只推一顆冷門單料，但極度歡迎<strong>「已調好匹配、Pin-to-Pin 替代 Murata/NDK、台灣製造非紅供應鏈」的現成救援套件（Kitting）</strong>！讓 RFMW 與 CODICO 的 FAE 團隊成為瑪居禮在歐美五大應用的免費前鋒。</p>
+      </div>
+      <div class="card phase-card p3">
+        <span class="pill pill-violet" style="margin-bottom:0.5rem;">Day 61 – 90｜切入上游參考設計</span>
+        <h3>進軍 Mini-Circuits 與 ADI 高動態接收機 App Note</h3>
+        <p><strong>為何最後做？</strong>拿著前 60 天累積的實測曲線、寬溫報告與客戶送樣實績，主動提案給 <strong>Mini-Circuits</strong>（混頻器/LNA 搭配 3rd-OT MCF 方案）與 <strong>ADI</strong>（IF-Sampling ADC / 高 IIP3 混頻器抗阻塞參考電路），鎖定未來 5–10 年新世代 Redesign 大案。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: PRIVATE LABELLING (SMI) VS INTERNAL R&D EXECUTIVE DECISION PACKAGE -->
+<section id="private-label">
+  <div class="container">
+    <span class="section-tag">第八章 · 高層最終審核決策包（Product Expansion · Make vs. Buy）</span>
+    <h2 class="section-title">產品擴充策略：導入日本 SMI 貼牌（Private Label）長期分工 × 精準內部自研路線圖</h2>
+    <p class="section-lead">
+      針對團隊研發資源有限（同時僅能聚焦 <strong>1–2 個主力專案</strong>）的現實，本章以 <strong>日本 SMI INC.（<span class="mono">smi-xtal.com</span>）</strong> 完整 MCF 型錄（<span class="mono">96SMF</span> 2-Pole/4-Pole 與 <span class="mono">38SMF</span> 共 <strong>100+ 款現成 SMD 料號</strong>）為貼牌來源進行商業建模——建立<strong>「冷門長尾長期貼牌 SMI、高毛利關鍵規格內部自研」</strong>的長期互補分工模型，提供高層最終審核（Final Review）所需的缺口對照、財務試算、風險治理與 24 個月路線圖。
+    </p>
+
+    <div class="callout emerald">
+      <div class="callout-title">🔎 關鍵產業溯源發現：SMI 就是歐美大廠 Euroquartz / ECS 的「96SMF 原創母廠」！</div>
+      <p>
+        透過逐筆比對英國 <strong>Euroquartz (<span class="mono">filters-96smf.pdf</span>)</strong> 與美國 <strong>ECS (<span class="mono">ECS-96SMF</span>)</strong> 規格書後證實：兩者皆直接貼牌自日本埼玉縣 <strong>SMI INC.</strong> 的 <span class="mono">96SMF</span> 系列（包含罕見的 29.25 / 77.55 / 109.65 MHz 與負電容匹配參數）！這證明了兩件極具價值的商業事實：<br>
+        <strong>1) 商業模式已被驗證：</strong>歐美品牌早已靠貼牌 SMI 在全球市場穩定獲利，卻因文件老舊（缺溫度規格、標錯單位）且僅賣 2-Pole 而留下龐大服務缺口。<br>
+        <strong>2) 「台日非紅雙基地」紅利：</strong>在確認 SMI 為<strong>純日本製造</strong>前提下，瑪居禮可將「台灣自製（MEC）＋ 日本貼牌（SMI）」打包為 <strong>100% 非紅供應鏈（Taiwan + Japan Dual-Origin）</strong>，直接通行歐美公安、關鍵基礎設施與軍工採購門檻！
+      </p>
+    </div>
+
+    <!-- PORTFOLIO GAP ANALYSIS TABLE -->
+    <div class="viz-box" style="margin-bottom: 1.6rem;">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">一、產品線全景補缺矩陣：瑪居禮現況 ＋ SMI 貼牌擴充 ＋ 內部必做自研（Must-Do）</div>
+          <div class="viz-sub">逐項拆解 SMI 實際型錄（<span class="mono">96smf2pole / 96smf4pole / 38smf.pdf</span>）能立即補齊什麼，以及哪些關鍵戰場 SMI 無法涵蓋、必須由瑪居禮自研掌握！</div>
+        </div>
+        <span class="pill pill-blue">長期互補分工模型</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>產品維度</th>
+              <th>瑪居禮現有能力 (Today)</th>
+              <th>導入日本 SMI 貼牌後立即獲得 (Buy / Long-Tail)</th>
+              <th>SMI 仍無法滿足之缺口（Gap）</th>
+              <th>瑪居禮決策（長期分工定位）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>頻率覆蓋（2-Pole SMD）</strong></td>
+              <td class="mono">21.4 / 21.7 / 45.0 MHz<br>（基頻・5 款）</td>
+              <td><strong>立即擴增至 14.575 – 150.0 MHz（66 款！）</strong><br>含 14 款 3rd-OT（76.8 / 80 / 90 / 100 / 109.65 / 122.88 / 150 MHz）與 20 款特殊基頻（14.575 / 29.25 / 49.95 MHz）</td>
+              <td>無明顯頻率缺口，僅工作溫度停在 −30/+80°C</td>
+              <td><span class="pill pill-cyan">長期貼牌 SMI</span><br>免花研發 NRE 養 60+ 款長尾 2-Pole</td>
+            </tr>
+            <tr>
+              <td><strong>單顆 4-Pole 7050 SMD</strong></td>
+              <td class="mono">21.4 / 45.0 / 50.85 MHz<br>（基頻・5 款；腳位 #3/#6 IN/OUT）</td>
+              <td><strong>立即擴增至 21.4 – 90.0 MHz（34 款！）</strong><br>含 38.85 / 44.85–49.95 / <strong>70.0 (3rd) / 74.25 (FUND) / 90.0 MHz (3rd)</strong>，且腳位與 MEC MQ <strong>完全 Pin-to-Pin 相容</strong>！</td>
+              <td><strong>★ 致命缺口：缺 73.35 MHz 4-Pole（LMR 第一大頻點）與 109.65 MHz 4-Pole！</strong>且溫域停在 −30/+80°C</td>
+              <td><span class="pill pill-emerald">P0/P1 內部必研</span><br>自研 73.35 &amp; 109.65M 4P 寬溫旗艦；其餘冷門頻點貼牌 SMI</td>
+            </tr>
+            <tr>
+              <td><strong>工作溫度範圍</strong></td>
+              <td class="mono">−20°C ~ +70°C（標準）<br>（客製化需另議）</td>
+              <td><strong>立即升級至 −30°C ~ +80°C</strong>（SMI 全系列標準規格）</td>
+              <td><strong>★ 最大商機缺口：全線未達工業/公安/航管強制之 −40°C ~ +85°C（與軍工 +105°C）！</strong></td>
+              <td><span class="pill pill-emerald">P0 內部必研</span><br>建立自有寬溫切角與製程護城河</td>
+            </tr>
+            <tr>
+              <td><strong>高選擇性 6–8 Pole &amp; 插件</strong></td>
+              <td class="mono">49T / U1 / U5 / L1-L2 / S1-S2<br>（10.7 / 21.4 / 45 MHz，高達 90 dB！）</td>
+              <td><strong>零供給</strong>（SMI 型錄未提供任何 6–8 Pole 或插件 MCF）</td>
+              <td>SMI 完全退出傳統插件與 6–8 Pole 高阻帶中繼台市場</td>
+              <td><span class="pill pill-blue">P1 自研升級</span><br>將自有 6–8P 產品線全面升級至 −40/+85°C，獨享基地台暴利</td>
+            </tr>
+            <tr>
+              <td><strong>超小型封裝（Sub-7050）</strong></td>
+              <td>無（最小為 7050 MQ）</td>
+              <td><strong>立即補齊 38SMF（3.8 × 3.8 × 1.0 mm，8-pad）</strong>45.0 / 46.35 MHz 2-Pole（比 5032 還小！）</td>
+              <td>僅限 45 MHz 2-Pole；缺少 5032/3838 <strong>4-Pole</strong> 與高頻 3rd-OT 小型封裝</td>
+              <td><span class="pill pill-cyan">前期貼牌 38SMF</span><br><span class="pill pill-violet">P2 自研 5032 4P</span>（第 16–24 月啟動）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INTERNAL R&D PRIORITY RANKING (P0 / P1 / P2) -->
+    <h3 style="font-size:1.22rem;font-weight:900;margin-bottom:0.9rem;">二、研發資源極度聚焦：內部必做專案（Must-Do R&amp;D）嚴格優先排序</h3>
+    <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:1.1rem;">原則：<strong>同一時間最多僅開 1–2 個主力專案</strong>，絕不與 SMI 現有長尾重複投資，只做「SMI 沒有、毛利 45–60%、且能撐起瑪居禮品牌定價權」的核心旗艦！</p>
+
+    <div class="grid-3" style="margin-bottom: 1.6rem;">
+      <div class="card" style="border-top:4px solid var(--rose);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+          <span class="pill pill-rose">P0 最高優先｜M1 – M9</span>
+          <span class="mono" style="font-size:0.78rem;font-weight:700;color:var(--rose);">必做 #1 &amp; #2</span>
+        </div>
+        <h3>1) −40/+85°C 寬溫平台<br>2) 73.35 MHz 4P 7050 SMD</h3>
+        <ul class="clean">
+          <li><strong>為何非做不可：</strong>SMI 全線止步 −30/+80°C 且獨缺 <span class="mono">73.35 MHz 4-Pole</span>；此兩項一到位，立即搶下 Motorola/Tait/Sepura/P25 與 SCADA 主流大單。</li>
+          <li><strong>研發效率：</strong>沿用現有 MQ 7050 封裝模具（免新模具 CapEx），集中攻克 AT-Cut 寬溫切角與 3rd-OT 4-Pole 良率。</li>
+          <li><strong>預期毛利率：</strong><strong>48% – 58%</strong></li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--primary);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+          <span class="pill pill-blue">P1 第二順位｜M9 – M16</span>
+          <span class="mono" style="font-size:0.78rem;font-weight:700;color:var(--primary);">必做 #3 &amp; #4</span>
+        </div>
+        <h3>3) 109.65 MHz 4P 7050 寬溫<br>4) 6–8 Pole 插件寬溫升級</h3>
+        <ul class="clean">
+          <li><strong>為何接續做：</strong>SMI 僅有 <span class="mono">109.65 MHz</span> 2-Pole（無 4-Pole），且零 6–8 Pole 能力。將 P0 的 3rd-OT 製程橫移至 <span class="mono">109.65 MHz</span> 邊際成本極低！</li>
+          <li><strong>防守反擊：</strong>將既有 49T/U1/U5 (L1/L2/S1/S2) 6–8 Pole 升級 −40/+85°C，收割歐美基地台、鐵路與中繼台 90 dB 高阻帶獨佔訂單。</li>
+          <li><strong>預期毛利率：</strong><strong>50% – 62%</strong></li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--violet);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+          <span class="pill pill-violet">P2 第三順位｜M16 – M24</span>
+          <span class="mono" style="font-size:0.78rem;font-weight:700;color:var(--violet);">必做 #5 &amp; #6</span>
+        </div>
+        <h3>5) −40/+105°C 軍航驗證<br>6) 5032 4P 高頻小型化</h3>
+        <ul class="clean">
+          <li><strong>為何排在後面：</strong>需較高可靠度測試費用（DO-160 / MIL-STD-202）與 5032 陶瓷封裝模具 CapEx，應待 P0/P1 與 SMI 貼牌產生穩定正向現金流後再投入。</li>
+          <li><strong>技術捷徑：</strong>在 73.35–109.65 MHz 高頻端做 5032 小型化，晶片有效振動區小、物理良率遠高於 21.4 MHz，正面迎戰 KDS <span class="mono">DSF444</span>！</li>
+          <li><strong>預期毛利率：</strong><strong>55% – 65%+</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- INFOGRAPHIC 7: 24-MONTH DUAL-TRACK ROADMAP (SVG GANTT) -->
+    <div class="viz-box" style="margin-bottom: 1.6rem;">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">資訊圖表七：24 個月「SMI 貼牌快速補缺 × 瑪居禮精準自研」雙軌產品路線圖</div>
+          <div class="viz-sub">Track A 零研發成本 60 天上市搶客戶門票；Track B 嚴守「最多同時 2 案」紀律逐階構築高毛利自研護城河。</div>
+        </div>
+        <span class="pill pill-emerald">雙軌並行・現金流自循環</span>
+      </div>
+
+      <svg viewBox="0 0 980 340" role="img" aria-label="24個月貼牌與內部自研雙軌產品路線圖">
+        <!-- Time Header -->
+        <rect x="210" y="16" width="754" height="32" rx="6" fill="var(--bg-alt)" stroke="var(--border)"/>
+        <line x1="398" y1="16" x2="398" y2="322" stroke="var(--border)" stroke-dasharray="4 3"/>
+        <line x1="587" y1="16" x2="587" y2="322" stroke="var(--border)" stroke-dasharray="4 3"/>
+        <line x1="775" y1="16" x2="775" y2="322" stroke="var(--border)" stroke-dasharray="4 3"/>
+        <text x="304" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">M1 – M6（快速卡位期）</text>
+        <text x="492" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">M7 – M12（寬溫放量期）</text>
+        <text x="681" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">M13 – M18（高頻擴張期）</text>
+        <text x="870" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">M19 – M24（軍航小型化）</text>
+
+        <!-- Track A Header -->
+        <rect x="14" y="58" width="186" height="96" rx="8" fill="var(--cyan-soft)" stroke="#0284c7" stroke-width="1.5"/>
+        <text x="26" y="84" font-size="11.5" font-weight="900" fill="#0284c7">Track A｜日本 SMI 貼牌</text>
+        <text x="26" y="103" font-size="10" fill="var(--text-muted)">長期分工・零 NRE</text>
+        <text x="26" y="120" font-size="10" fill="var(--text-muted)">立即補齊 100+ 長尾料號</text>
+        <text x="26" y="137" font-size="9.5" font-weight="700" fill="#0284c7">毛利 22–32%・快速創收</text>
+
+        <!-- Track A Bars -->
+        <rect x="218" y="64" width="174" height="36" rx="7" fill="#0284c7"/>
+        <text x="305" y="80" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">簽約＋純日製 CoO 查核</text>
+        <text x="305" y="93" text-anchor="middle" font-size="8.8" fill="#e0f2fe">上架 96SMF (76–150M) &amp; 38SMF</text>
+
+        <rect x="402" y="64" width="554" height="36" rx="7" fill="rgba(2,132,199,0.22)" stroke="#0284c7" stroke-width="1.5"/>
+        <text x="679" y="86" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0284c7">長期穩定供貨：2P 3rd-OT (76–150M) ＋ 70/74.25/90M 4P (−30/+80°C) ＋ 38SMF 超小封裝</text>
+
+        <rect x="250" y="110" width="230" height="36" rx="7" fill="#0d9488"/>
+        <text x="365" y="126" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">推出 Coilcraft/Würth 50Ω 匹配 EVB</text>
+        <text x="365" y="139" text-anchor="middle" font-size="8.8" fill="#ccfbf1">進駐 RFMW / CODICO 搶 Murata EOL 單</text>
+
+        <!-- Track B Header -->
+        <rect x="14" y="168" width="186" height="154" rx="8" fill="var(--primary-soft)" stroke="#1d4ed8" stroke-width="1.8"/>
+        <text x="26" y="194" font-size="11.5" font-weight="900" fill="#1d4ed8">Track B｜瑪居禮精準自研</text>
+        <text x="26" y="213" font-size="10" fill="var(--text-muted)">嚴守 1–2 專案並行上限</text>
+        <text x="26" y="230" font-size="10" fill="var(--text-muted)">專攻 SMI 缺口與寬溫</text>
+        <text x="26" y="247" font-size="9.5" font-weight="700" fill="#1d4ed8">毛利 48–65%・核心護城河</text>
+        <text x="26" y="290" font-size="9.2" font-weight="700" fill="var(--rose)">★ 每一階段皆有明確</text>
+        <text x="26" y="305" font-size="9.2" font-weight="700" fill="var(--rose)">   Milestone 驗收門檻</text>
+
+        <!-- Track B Bars (P0 -> P1 -> P2 cleanly sequenced!) -->
+        <rect x="218" y="176" width="278" height="38" rx="7" fill="#e11d48"/>
+        <text x="357" y="193" text-anchor="middle" font-size="10.2" font-weight="800" fill="#fff">P0：−40/+85°C 寬溫平台 ＋ 73.35M 4P 7050</text>
+        <text x="357" y="207" text-anchor="middle" font-size="8.8" fill="#ffe4e6">M6 工程送樣 Tait/Sepura/MDS → M9 量產放量</text>
+
+        <rect x="468" y="224" width="245" height="38" rx="7" fill="#1d4ed8"/>
+        <text x="590" y="241" text-anchor="middle" font-size="10.2" font-weight="800" fill="#fff">P1：109.65M 4P 寬溫 ＋ 6–8P 插件寬溫</text>
+        <text x="590" y="255" text-anchor="middle" font-size="8.8" fill="#dbeafe">橫移 3rd-OT 製程＋收割中繼台 90 dB 暴利</text>
+
+        <rect x="692" y="272" width="264" height="38" rx="7" fill="#7c3aed"/>
+        <text x="824" y="289" text-anchor="middle" font-size="10.2" font-weight="800" fill="#fff">P2：−40/+105°C 軍航驗證 ＋ 5032 4P</text>
+        <text x="824" y="303" text-anchor="middle" font-size="8.8" fill="#ede9fe">DO-160/MIL 篩選＋高頻小型化迎戰 KDS</text>
+      </svg>
+    </div>
+
+    <!-- BUSINESS ECONOMICS & INTERACTIVE MARGIN/ROI SIMULATOR -->
+    <div class="viz-box" style="margin-bottom: 1.6rem;">
+      <div class="viz-header">
+        <div>
+          <div class="viz-title">三、高層審核財務模型：Buy（貼牌 SMI）vs. Build（自研旗艦）經濟效益與互動試算</div>
+          <div class="viz-sub">拖動滑桿模擬「總年度增量營收」與「貼牌 vs. 自製營收佔比」，即時檢視綜合毛利、節省之研發 NRE 與投資回收期。</div>
+        </div>
+        <span class="pill pill-amber">Final Review 互動財務試算器</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1.1rem;align-items:start;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>財務 / 營運指標</th>
+                <th>長期貼牌 SMI（Buy）</th>
+                <th>內部精準自研（Build P0/P1）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>初期研發投入 (NRE)</strong></td>
+                <td class="mono" style="color:var(--emerald);font-weight:700;">~$10K–$20K（僅驗證/EVB）</td>
+                <td class="mono">$120K–$220K（P0+P1 合計）</td>
+              </tr>
+              <tr>
+                <td><strong>上市時間 (Time-to-Market)</strong></td>
+                <td class="mono" style="color:var(--emerald);font-weight:700;">1 – 2 個月</td>
+                <td class="mono">9 – 15 個月</td>
+              </tr>
+              <tr>
+                <td><strong>預估毛利率 (Gross Margin)</strong></td>
+                <td class="mono">22% – 32%（含 FAE/EVB 加值）</td>
+                <td class="mono" style="color:var(--primary);font-weight:700;">48% – 62%（寬溫/高極點溢價）</td>
+              </tr>
+              <tr>
+                <td><strong>節省之長尾開發成本</strong></td>
+                <td colspan="2" style="font-size:0.84rem;color:var(--text);">若自行開發 SMI 的 100+ 款長尾 3rd-OT 與 38SMF，預估需 <strong>$800K–$1.2M NRE 與 3–4 年人力</strong>；長期貼牌直接省下 85%+ 資本支出！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="background:var(--bg-alt);border:1px solid var(--border);border-radius:12px;padding:1.15rem;">
+          <div style="margin-bottom:0.85rem;">
+            <label style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:0.3rem;">
+              <span>第 24 個月目標年增量營收（USD）</span>
+              <span class="mono" style="color:var(--primary);" id="simRevLabel">$1.50M / 年</span>
+            </label>
+            <input type="range" id="simRev" min="500" max="4000" step="100" value="1500" style="width:100%;">
+          </div>
+          <div style="margin-bottom:0.95rem;">
+            <label style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:0.3rem;">
+              <span>營收結構：瑪居禮自製旗艦佔比（其餘為 SMI 貼牌）</span>
+              <span class="mono" style="color:var(--emerald);" id="simMixLabel">自製 60% / 貼牌 40%</span>
+            </label>
+            <input type="range" id="simMix" min="10" max="90" step="5" value="60" style="width:100%;">
+          </div>
+
+          <div class="grid-2" style="gap:0.65rem;">
+            <div class="card" style="padding:0.75rem 0.9rem;">
+              <div style="font-size:0.74rem;color:var(--text-subtle);font-weight:700;">預估綜合毛利率</div>
+              <div class="mono" style="font-size:1.3rem;font-weight:900;color:var(--emerald);" id="simGmPct">43.2%</div>
+            </div>
+            <div class="card" style="padding:0.75rem 0.9rem;">
+              <div style="font-size:0.74rem;color:var(--text-subtle);font-weight:700;">年度毛利貢獻 (Gross Profit)</div>
+              <div class="mono" style="font-size:1.3rem;font-weight:900;color:var(--primary);" id="simGpVal">$648K</div>
+            </div>
+            <div class="card" style="padding:0.75rem 0.9rem;">
+              <div style="font-size:0.74rem;color:var(--text-subtle);font-weight:700;">P0+P1 研發 NRE 預估回收期</div>
+              <div class="mono" style="font-size:1.2rem;font-weight:900;color:var(--text);" id="simPayback">~11.8 個月</div>
+            </div>
+            <div class="card" style="padding:0.75rem 0.9rem;">
+              <div style="font-size:0.74rem;color:var(--text-subtle);font-weight:700;">長尾外包省下之 NRE 資本</div>
+              <div class="mono" style="font-size:1.2rem;font-weight:900;color:var(--amber);">~$900K+</div>
+            </div>
+          </div>
+          <p style="font-size:0.75rem;color:var(--text-subtle);margin-top:0.6rem;margin-bottom:0;">* 模型基準假設：貼牌 SMI 平均毛利率 27%、自製寬溫 3rd-OT 旗艦平均毛利率 54%、P0+P1 合計自研 NRE $180K + 貼牌啟動費 $20K（共 $200K）。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RISK GOVERNANCE FOR FINAL REVIEW -->
+    <h3 style="font-size:1.22rem;font-weight:900;margin-bottom:0.9rem;">四、高層審核必備：貼牌合作四大風險與合約治理條款</h3>
+    <div class="grid-4">
+      <div class="card" style="border-top:4px solid var(--rose);">
+        <h4>1. 產地合規防線（防移轉中國）</h4>
+        <p>SMI 設有日本川越總部與 <span class="mono">SMI-CHINA</span> 據點。簽約前必須要求書面 <strong>純日本製造原產地證明（CoO）</strong> 與 <strong>PCN 變更通知條款</strong>，明訂未經瑪居禮書面同意不得將封裝或晶片移轉至中國大陸，確保歐美 NDAA 非紅承諾零破口。</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--amber);">
+        <h4>2. 防客戶跳單護城河（Anti-Bypass）</h4>
+        <p><strong>客戶為何買瑪居禮而不直接找 SMI？</strong>SMI 網站停留在 2014 年設計且缺 FAE 支援；瑪居禮必須透過<strong>(a) 瑪居禮專屬料號編碼與雷雕、(b) 免費 50 Ω 匹配 EVB 與 S2P 檔、(c) 與自有寬溫／6–8P 料號一站式打包</strong>，讓客戶黏在服務生態中無法跳單。</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--primary);">
+        <h4>3. 供貨安全與 LTB 停產保護</h4>
+        <p>向歐美大廠承諾 10 年供貨前，須先與 SMI 簽訂 <strong>3–5 年主供貨協議、年度價格上限、以及至少 18–24 個月停產預告（EOL Notice）與 Last-Time-Buy 條款</strong>；並針對單一月量突破 10K 顆的熱銷貼牌料保留「轉自製備案權」。</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--emerald);">
+        <h4>4. 腳位相容性防呆控管</h4>
+        <p>實測比對發現：SMI <span class="mono">96SMF 4-Pole</span>（#3/#6 IN/OUT，#2/#5 Zc）與瑪居禮 <span class="mono">MQ 4-Pole</span> <strong>100% 腳位相容</strong>；但 <span class="mono">96SMF 2-Pole</span>（#1/#4 IN/OUT）與部分現行 7050 2-Pole 腳位不同！發布整合型錄時必須明確區隔 PCB Land Pattern，避免客戶誤焊。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
     <div>
       <strong>瑪居禮電波工業 (Mercury Electronic) MCF 產品升級與全球行銷策略報告</strong><br>
-      策略假設基礎：擴展至三次泛音（60–150 MHz）＋ 寬溫（−40°C ~ +85°C / +105°C）｜繁體中文互動簡報版
+      完整八章高層審核版：三次泛音（60–150 MHz）× 寬溫（−40/+85°C）× 策略夥伴聯盟 × 日本 SMI 貼牌與精準自研路線圖
     </div>
     <div style="text-align:right;">
       搭配報告：<a href="MCF_Technology_and_Market_Report.html">MCF 技術原理與競爭分析報告（英文版）↗</a><br>
-      內含 2 張客製策略插圖、5 組互動式 SVG 資訊圖表與業務攻防話術庫
+      內含 2 張客製策略插圖、7 組互動式 SVG 資訊圖表、電路掃描器、Win-Win 夥伴表與財務試算器
     </div>
   </div>
 </footer>
@@ -1139,6 +1555,327 @@ document.querySelectorAll('#bcTabs .tab-btn').forEach(btn => {
   });
 });
 renderBattlecard('japan');
+
+// ============================================================
+// 5. CHAPTER 7: INTERACTIVE RF CIRCUIT SCANNER (5 APPS)
+// ============================================================
+const circuitApps = {
+  lmr: {
+    name: '公安集群 LMR（P25 / TETRA / DMR Tier III）',
+    n1: { title:'RF 預選 / 雙工器', detail:'陶瓷 / 螺旋 BPF', vendor:'Temwell / CTS / Knowles' },
+    n2: { title:'LNA ＋ 高 IIP3 混頻器', detail:'LTC5510 / ADL5801 / QPL', vendor:'ADI / Qorvo / Mini-Circuits' },
+    n3: { title:'50Ω↔Z 匹配網路', detail:'0603CS 電感 ＋ 巴倫 ＋ C0G', vendor:'Coilcraft / Würth / Johanson' },
+    mcf: { freq:'73.35 / 109.65 MHz', spec:'4–8P 3rd-OT · −40/+85°C' },
+    n4: { title:'IF VGA ＋ IF-ADC / 解調', detail:'AD9649 / ADL5330 / 2nd IF', vendor:'ADI / TI (取代舊 AKM/NXP)' },
+    trigger: '<strong>Redesign / 替換觸發點：</strong>舊世代類比中頻 IC（如 AKM AK2401、NXP SA616）停產或 Murata 73.35 MHz 濾波器 EOL，迫使客戶改板轉向「高 IIP3 混頻器＋IF-Sampling ADC」或尋找 Pin-to-Pin 救援料。',
+    dualBenefit: '<strong>客戶「一次認證・雙重獲益」：</strong>透過 <strong>Coilcraft/Würth 預調 50 Ω 匹配套件 ＋ 瑪居禮 73.35/109.65 MHz 寬溫 MCF</strong>，或搭配 <strong>ADI/Mini-Circuits 混頻器參考設計</strong>，一次通過 ETSI/FCC 測試，同時解決「共址阻塞＋日系斷料」雙重風險。',
+    topPartners: 'RFMW（美歐公安通路）＋ Coilcraft/Würth（匹配套件）＋ ADI / Temwell'
+  },
+  scada: {
+    name: '工控 SCADA / 智慧電網 / 北美鐵路 PTC 220 MHz',
+    n1: { title:'高抑制前端濾波器', detail:'220M/UHF 腔體或陶瓷', vendor:'Knowles (DLI) / Temwell / CTS' },
+    n2: { title:'低雜訊 LNA ＋ 混頻器', detail:'PSA4 / ADE 混頻器', vendor:'Mini-Circuits / Qorvo / ADI' },
+    n3: { title:'寬溫匹配電感/變壓器', detail:'車工規 −40/+85°C 電感', vendor:'Würth Elektronik / Coilcraft' },
+    mcf: { freq:'45 / 70 / 73.35 / 90 MHz', spec:'4–8P 寬溫 · 高抗擾' },
+    n4: { title:'窄頻中頻數位化 ADC', detail:'高動態 14–16 bit IF-ADC', vendor:'ADI / TI' },
+    trigger: '<strong>Redesign / 替換觸發點：</strong>舊有戶外 RTU / 鐵路電台為縮小體積（從手插件改全自動 SMT）並符合歐美關鍵基礎設施「非紅供應鏈」法規，需同步汰換龐大老舊插件濾波器與過時 RF 前端。',
+    dualBenefit: '<strong>客戶「一次認證・雙重獲益」：</strong>與 <strong>Würth Elektronik（歐洲電網/Racom 主力）</strong> 或 <strong>Mini-Circuits</strong> 共同導入寬溫 SMD 方案，一次過關工控 EMC/寬溫測試，達成「體積縮小 60% ＋ −40°C 極寒靈敏度不衰退」。',
+    topPartners: 'Würth Elektronik ＋ CODICO / Richardson RFPD ＋ Mini-Circuits'
+  },
+  aero: {
+    name: '航空航管（ATC 8.33 kHz）與海事 VHF / AIS 安全通訊',
+    n1: { title:'高功率前端預選 BPF', detail:'118–162 MHz 陶瓷/腔體', vendor:'Knowles (DLI) / Spectrum Control' },
+    n2: { title:'超高線性 LNA & 混頻器', detail:'SYM/ADE 環形混頻器', vendor:'Mini-Circuits / MACOM / ADI' },
+    n3: { title:'高精度低損匹配網路', detail:'高 Q 瓷介電容＋變壓器', vendor:'Johanson / Knowles / Coilcraft' },
+    mcf: { freq:'70.45 / 73.35 / 90 MHz', spec:'高線性屋頂濾波器 · 寬溫' },
+    n4: { title:'混合超外差-DSP 引擎', detail:'IF-ADC ＋ 8.33 kHz FIR', vendor:'ADI / TI（搭配 DSP）' },
+    trigger: '<strong>Redesign / 替換觸發點：</strong>歐美手調離散晶體模組（KVG/MtronPTI）單價高昂且交期突破 24 週；航管/海事 OEM 正將中頻改版為「精簡屋頂 MCF ＋ 高動態 DSP」以兼顧 8.33 kHz 規範與交期成本。',
+    dualBenefit: '<strong>客戶「一次認證・雙重獲益」：</strong>聯合 <strong>Mini-Circuits（混頻器/變壓器）</strong> 或 <strong>Knowles DLI（軍航級前端/電容）</strong>，一次取得 DO-160/海事認證，讓屋頂級 BOM 降本 50–70% 並大幅縮短採購交期。',
+    topPartners: 'CODICO / RFMW ＋ Mini-Circuits ＋ Knowles Precision Devices'
+  },
+  defense: {
+    name: '國防戰術無線電、反無人機（C-UAS）與 RF 量測儀器',
+    n1: { title:'抗干擾預選 / 切換濾波器', detail:'多頻段切換前端 BPF', vendor:'Knowles (DLI) / Spectrum Control' },
+    n2: { title:'寬頻高 IIP3 混頻/LNA', detail:'HMC/MACOM GaAs MMIC', vendor:'ADI (Hittite) / MACOM / Qorvo' },
+    n3: { title:'軍規高 Q 匹配變壓器', detail:'耐高溫 −55/+105°C 元件', vendor:'Coilcraft (CPS 航太線) / Mini-Circuits' },
+    mcf: { freq:'70 / 90 / 109.65 / 140 MHz', spec:'4–8P · −40/+105°C · NDAA' },
+    n4: { title:'高速 IF-ADC / 頻譜 RBW', detail:'低雜散數位中頻引擎', vendor:'ADI / TI / FPGA' },
+    trigger: '<strong>Redesign / 替換觸發點：</strong>NDAA 非紅供應鏈強制替換，以及反無人機/頻譜儀需要在強干擾下達到極致無雜散動態範圍（SFDR）與更短的軍規料件交期。',
+    dualBenefit: '<strong>客戶「一次認證・雙重獲益」：</strong>透過 <strong>Richardson RFPD / RFMW</strong> 將瑪居禮台灣製寬溫 MCF 與 <strong>ADI/MACOM/Coilcraft CPS</strong> 打包為「全非紅合規中頻子系統」，一次滿足 NDAA 法規與超高抗干擾指標。',
+    topPartners: 'Richardson RFPD / RFMW ＋ Mini-Circuits / ADI ＋ Coilcraft CPS'
+  },
+  ham: {
+    name: '高階業餘無線電（HF/VHF）與混合式超外差-SDR',
+    n1: { title:'多波段 LPF / BPF 預選', detail:'繼電器切換 LC 預選陣列', vendor:'Coilcraft / Würth / TDK' },
+    n2: { title:'超高動態第一混頻器', detail:'H-Mode / LTC5510 / ADE', vendor:'ADI / Mini-Circuits' },
+    n3: { title:'低損耗阻抗轉換網路', detail:'高 Q 空心/繞線電感', vendor:'Coilcraft / Mini-Circuits' },
+    mcf: { freq:'64.455 / 69.45 / 70.45 MHz', spec:'2–4P 超窄屋頂濾波器' },
+    n4: { title:'高動態 SDR 數位中頻', detail:'16-bit Direct/IF ADC', vendor:'ADI (LTC2208) / TI' },
+    trigger: '<strong>Redesign / 替換觸發點：</strong>日本傳統晶體廠縮減客製屋頂濾波器產能、提高 MOQ；高階電台與精品 SDR 廠（Elecraft/Yaesu/Icom）需要可靠的第二供應商維持 Sherwood 排行榜頂尖 RMDR 表現。',
+    dualBenefit: '<strong>客戶「一次認證・雙重獲益」：</strong>藉由 <strong>Macnica（日本代理）</strong> 結合 <strong>ADI 高動態 ADC/混頻器 ＋ 瑪居禮 64–73 MHz 屋頂 MCF</strong>，一次導入即可降低單一供應風險並維持旗艦級近端阻塞性能。',
+    topPartners: 'Macnica（日本）＋ Coilcraft ＋ ADI / Mini-Circuits'
+  }
+};
+
+function renderCircuitScanner(appKey) {
+  const d = circuitApps[appKey];
+  const svg = document.getElementById('circuitScannerSvg');
+  svg.innerHTML = `
+    <defs>
+      <marker id="cArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+      <marker id="cArrEm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+      </marker>
+    </defs>
+
+    <!-- Title Banner -->
+    <text x="16" y="22" font-size="12" font-weight="800" fill="currentColor">當前掃描架構：${d.name}</text>
+    <text x="964" y="22" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--primary)">虛線框 = 瑪居禮 MCF 最佳「雙重獲益」聯合認證邊界</text>
+
+    <!-- Joint Qualification Dashed Boundary around Matching + MCF + Neighbor -->
+    <rect x="336" y="34" width="448" height="172" rx="14" fill="rgba(5,150,105,0.06)" stroke="#059669" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="560" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">★ 黃金聯合導入區（50 Ω ↔ 50 Ω 預驗證匹配套件：一次認證・雙重獲益）</text>
+
+    <!-- Node 1: RF Preselector (Layer 2) -->
+    <rect x="16" y="76" width="138" height="114" rx="10" fill="var(--surface)" stroke="#0284c7" stroke-width="1.8"/>
+    <rect x="24" y="65" width="84" height="19" rx="9" fill="#0284c7"/>
+    <text x="66" y="78" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">Layer 2 前端</text>
+    <text x="85" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">${d.n1.title}</text>
+    <text x="85" y="125" text-anchor="middle" font-size="9.8" fill="var(--text-muted)">${d.n1.detail}</text>
+    <text x="85" y="168" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0284c7">${d.n1.vendor}</text>
+
+    <line x1="154" y1="133" x2="176" y2="133" stroke="#64748b" stroke-width="2" marker-end="url(#cArr)"/>
+
+    <!-- Node 2: LNA + High-IP3 1st Mixer (Layer 1) -->
+    <rect x="180" y="76" width="144" height="114" rx="10" fill="var(--primary-soft)" stroke="#1d4ed8" stroke-width="1.8"/>
+    <rect x="188" y="65" width="94" height="19" rx="9" fill="#1d4ed8"/>
+    <text x="235" y="78" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">Layer 1 主動晶片</text>
+    <text x="252" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">${d.n2.title}</text>
+    <text x="252" y="125" text-anchor="middle" font-size="9.6" fill="var(--text-muted)">${d.n2.detail}</text>
+    <text x="252" y="168" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1d4ed8">${d.n2.vendor}</text>
+
+    <line x1="324" y1="133" x2="346" y2="133" stroke="#059669" stroke-width="2.4" marker-end="url(#cArrEm)"/>
+
+    <!-- Node 3A: Input Matching Network (Layer 2) -->
+    <rect x="350" y="76" width="118" height="114" rx="10" fill="var(--emerald-soft)" stroke="#059669" stroke-width="1.8"/>
+    <rect x="358" y="65" width="90" height="19" rx="9" fill="#059669"/>
+    <text x="403" y="78" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">Layer 2 物理鄰居</text>
+    <text x="409" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">${d.n3.title}</text>
+    <text x="409" y="125" text-anchor="middle" font-size="9.4" fill="var(--text-muted)">${d.n3.detail}</text>
+    <text x="409" y="144" text-anchor="middle" font-size="9.2" font-weight="700" fill="#059669">50Ω → Z_in</text>
+    <text x="409" y="168" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">${d.n3.vendor}</text>
+
+    <line x1="468" y1="133" x2="488" y2="133" stroke="#059669" stroke-width="2.4" marker-end="url(#cArrEm)"/>
+
+    <!-- CORE NODE: MERCURY 3RD-OT WIDE-TEMP MCF -->
+    <rect x="492" y="68" width="154" height="128" rx="12" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2.5"/>
+    <text x="569" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#bae6fd">★ 瑪居禮 (MEC) 核心</text>
+    <text x="569" y="114" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">3rd-OT 寬溫 MCF</text>
+    <text x="569" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fde68a">${d.mcf.freq}</text>
+    <text x="569" y="156" text-anchor="middle" font-size="9.5" fill="#e0f2fe">${d.mcf.spec}</text>
+    <text x="569" y="180" text-anchor="middle" font-size="9" font-weight="700" fill="#a7f3d0">非 50Ω・含外接耦合電容 Cc</text>
+
+    <line x1="646" y1="133" x2="666" y2="133" stroke="#059669" stroke-width="2.4" marker-end="url(#cArrEm)"/>
+
+    <!-- Node 3B: Output Matching Network -->
+    <rect x="670" y="76" width="102" height="114" rx="10" fill="var(--emerald-soft)" stroke="#059669" stroke-width="1.8"/>
+    <text x="721" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">輸出匹配網路</text>
+    <text x="721" y="125" text-anchor="middle" font-size="9.4" fill="var(--text-muted)">Z_out → 50Ω</text>
+    <text x="721" y="144" text-anchor="middle" font-size="9.2" fill="var(--text-muted)">高 Q 電感/巴倫</text>
+    <text x="721" y="168" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">與輸入同夥伴</text>
+
+    <line x1="772" y1="133" x2="794" y2="133" stroke="#64748b" stroke-width="2" marker-end="url(#cArr)"/>
+
+    <!-- Node 4: IF VGA + IF-Sampling ADC / Demod -->
+    <rect x="798" y="76" width="166" height="114" rx="10" fill="var(--primary-soft)" stroke="#1d4ed8" stroke-width="1.8"/>
+    <rect x="806" y="65" width="94" height="19" rx="9" fill="#1d4ed8"/>
+    <text x="853" y="78" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">Layer 1 後端晶片</text>
+    <text x="881" y="106" text-anchor="middle" font-size="11.2" font-weight="800" fill="currentColor">${d.n4.title}</text>
+    <text x="881" y="125" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">${d.n4.detail}</text>
+    <text x="881" y="168" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1d4ed8">${d.n4.vendor}</text>
+
+    <!-- Layer 3 Channel Accelerator Bar -->
+    <rect x="16" y="224" width="948" height="58" rx="10" fill="var(--amber-soft)" stroke="#d97706" stroke-width="1.8"/>
+    <text x="34" y="248" font-size="11.5" font-weight="800" fill="#b45309">Layer 3 商業加速器（專業 RF 代理商 Kitting 打包）：RFMW ｜ Richardson RFPD ｜ CODICO / Rutronik ｜ Macnica</text>
+    <text x="34" y="268" font-size="10.2" fill="var(--text-muted)">將上方「瑪居禮 MCF ＋ 匹配電感/巴倫 ＋ 前端/混頻器」整包推入目標 OEM 的 EOL 救援與 Redesign 案，瑪居禮免養龐大海外業務即獲全球觸角。</text>
+  `;
+
+  document.getElementById('circuitInsightBox').innerHTML = `
+    <div class="grid-3" style="gap:1rem;">
+      <div>
+        <div style="font-size:0.78rem;font-weight:800;color:var(--rose);margin-bottom:0.25rem;">⚡ REDESIGN / 替換觸發時機</div>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin:0;">${d.trigger}</p>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;font-weight:800;color:var(--emerald);margin-bottom:0.25rem;">🎯 客戶「一次認證・雙重獲益」</div>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin:0;">${d.dualBenefit}</p>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;font-weight:800;color:var(--primary);margin-bottom:0.25rem;">🤝 此應用最優先接觸夥伴</div>
+        <p style="font-size:0.88rem;font-weight:700;color:var(--text);margin:0;">${d.topPartners}</p>
+      </div>
+    </div>
+  `;
+}
+
+document.querySelectorAll('#circuitAppTabs .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#circuitAppTabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCircuitScanner(btn.dataset.app);
+  });
+});
+renderCircuitScanner('lmr');
+
+// ============================================================
+// 6. CHAPTER 7: WIN-WIN PARTNER STRATEGY MATRIX TABLE
+// ============================================================
+const winWinPartners = [
+  {
+    name: 'Coilcraft（線藝）', layer: 'L2', layerLabel: 'L2 匹配被動', badge: 'pill-emerald',
+    node: 'MCF 兩側 50Ω 阻抗匹配電感 (0603CS/0805CS) 與寬頻變壓器 (WB)｜全 5 大應用通用',
+    dual: '一次導入「MCF＋高 Q 匹配電感」，免去客戶耗時 1–2 個月自調阻抗匹配，直接確保插損最低、通帶漣波達標。',
+    mecWin: '解決 3rd-OT MCF 導入最大門檻（阻抗匹配），並免費借力 Coilcraft 全球頂尖 RF 工程師流量與設計工具。',
+    partnerWin: '每賣出 1 顆瑪居禮 MCF，就自動帶動 4–8 顆高毛利 Coilcraft 高 Q 電感/變壓器鎖入 BOM（且免打價格戰）。',
+    conflict: '零衝突（不做石英濾波器）',
+    step: '以 73.35/109.65 MHz 製作聯合 50Ω EVB，互換雙方官網 Application Note 連結。'
+  },
+  {
+    name: 'Würth Elektronik（伍爾特）', layer: 'L2', layerLabel: 'L2 匹配被動', badge: 'pill-emerald',
+    node: '寬溫高 Q 射頻電感、EMI 磁珠與匹配變壓器｜強攻歐洲 LMR (Sepura)、SCADA (Racom)、航管 (R&S/Jotron)',
+    dual: '客戶一次完成寬溫 −40/+85°C 濾波＋EMC/匹配設計，獲得歐洲在地 FAE 即時除錯支援。',
+    mecWin: '直接借用 Würth 在歐洲最龐大的直銷 FAE 軍團，打入瑪居禮原本最難接觸的歐洲工控/航管中堅 OEM。',
+    partnerWin: 'Würth 主打「Design-in 免費寄樣＋系統方案」，加入台灣寬溫 MCF 讓其 RF 參考方案更完整，拉高客戶黏著度。',
+    conflict: '極低（Würth 有少量一般晶振，但無 3rd-OT 高頻 MCF 產線）',
+    step: '聯繫 Würth 歐洲/台灣 FAE 團隊，共同推出「歐洲 TETRA / SCADA 窄頻中頻匹配參考設計」。'
+  },
+  {
+    name: 'Mini-Circuits（美商）', layer: 'L1', layerLabel: 'L1 主動/模組', badge: 'pill-blue',
+    node: '高 IIP3 環形混頻器 (ADE/SYM)、LNA (PSA4)、阻抗變壓器 (TC/ADT)｜橫跨航管、SCADA、國防、儀器、Ham',
+    dual: '客戶一次驗證完整「LNA＋混頻器＋MCF 屋頂濾波器」超外差級聯動態範圍（IIP3/NF/Blocking），大幅縮短整機開發。',
+    mecWin: 'Mini-Circuits 是全球航管/儀器/國防 RF 工程師的預設首選，掛名其參考電路等同拿到全球信任背書！',
+    partnerWin: 'Mini-Circuits 擁有幾乎所有 RF 元件，唯獨缺「超窄頻石英 MCF」；補齊這塊拼圖可阻止客戶轉向競爭對手的單晶片整合方案。',
+    conflict: '零衝突（Mini-Circuits 僅做 LTCC/LC/腔體，完全不做石英 MCF！）',
+    step: '提交 73.35/90/109.65 MHz 實測 S2P 與 IIP3 數據，提案合寫「高動態超外差中頻級聯設計指南」。'
+  },
+  {
+    name: 'Analog Devices (ADI)', layer: 'L1', layerLabel: 'L1 主動晶片', badge: 'pill-blue',
+    node: '高線性混頻器 (LTC5510/ADL5801)、IF VGA (ADL5330) 與 IF-Sampling ADC (AD9649/LTC2208)｜LMR/國防/儀器/混合 SDR',
+    dual: '當客戶因舊 IF 晶片停產改用 ADI 新一代 IF-Sampling 架構時，一次認證即同時獲得「數位彈性的 DSP＋類比極致抗阻塞」。',
+    mecWin: '搭上全球第一大工業/國防類比晶片霸主的 Redesign 列車，直接切入高毛利長生命週期新案。',
+    partnerWin: '協助 ADI 客戶解決高干擾共址環境下 ADC 飽和阻塞的痛點，加速高單價 IF-Sampling ADC 與高線性混頻器出貨。',
+    conflict: '低（需對接其「混頻器/ADC 產品線」而非純 Zero-IF 團隊）',
+    step: '先開發搭配 LTC5510/AD9649 之 73.35/109.65 MHz 屋頂濾波器參考板，投稿 ADI 合作夥伴生態系（Alliance）。'
+  },
+  {
+    name: 'Johanson Tech / Knowles (DLI)', layer: 'L2', layerLabel: 'L2 前端/高Q電容', badge: 'pill-emerald',
+    node: '高 Q NP0/C0G 耦合電容 (Cc)、LTCC 巴倫、軍航級 RF 前端陶瓷濾波器｜航空 ATC、國防、SCADA',
+    dual: 'MCF 外接耦合電容 Cc 與匹配電容對溫漂/容值公差極敏感；搭配高 Q C0G 電容一次認證可確保 −40/+105°C 通帶不變形。',
+    mecWin: 'Knowles (DLI) 深耕歐美軍工與航太頂級大廠（Collins/Thales/L3Harris），聯合推廣可顯著提升瑪居禮軍航信譽。',
+    partnerWin: 'DLI 主攻 GHz/UHF 前端陶瓷濾波器與高 Q 電容，與 MHz 中頻 MCF 完全互補，可向客戶打包「前端＋中頻」全套濾波。',
+    conflict: '零衝突（頻段與物理架構完全互補）',
+    step: '在瑪居禮 datasheet 與匹配指南中直接標註 Johanson/Knowles 推薦電容料號，換取雙方聯合推廣。'
+  },
+  {
+    name: 'Temwell（台灣天威）', layer: 'L2', layerLabel: 'L2 前端濾波', badge: 'pill-emerald',
+    node: 'VHF / 220 MHz / UHF 螺旋預選濾波器（Helical BPF）｜LMR 手持/基地台、鐵路 PTC、SCADA、海事',
+    dual: '客戶一次採購「RF 天線前端預選（天威）＋ 1st-IF 窄道選擇（瑪居禮）」，搞定整條超外差接收機最重要的兩道濾波關卡。',
+    mecWin: '同為台灣廠商溝通零時差！天威在歐美 LMR 與 VHF/UHF 客群深厚，可快速共享客戶名單與展會（IWCE/PMRExpo）資源。',
+    partnerWin: '面對 Zero-IF 侵蝕，螺旋濾波器與 MCF 命運共同體；雙方結盟推出「台灣非紅超外差雙濾波器方案」更能留住歐美大廠。',
+    conflict: '零衝突（天威做 RF 螺旋前端，瑪居禮做 IF 石英中頻）',
+    step: '台灣在地高層直接拜訪，合印「台灣超外差高選擇性雙濾波器聯名型錄」於國際展會共同推廣。'
+  },
+  {
+    name: 'Qorvo / MACOM', layer: 'L1', layerLabel: 'L1 主動前端', badge: 'pill-blue',
+    node: '高線性 GaAs/pHEMT LNA、RF 開關與離散混頻器｜公安基地台、國防戰術、海事航管',
+    dual: '在強干擾環境下，高線性 LNA 若沒配高選擇性 MCF，後端一樣阻塞；一次驗證可同步優化系統雜訊指數（NF）與鄰道抑制。',
+    mecWin: '藉助 Qorvo/MACOM 在國防與 LMR 基地台的高覆蓋率，進入高階基礎設施長單。',
+    partnerWin: '強化其 LMR/Defense RF 前端在超外差系統中的整體競爭力，且無自有石英 MCF 產線。',
+    conflict: '低（Qorvo 有 GHz BAW/SAW，但在 70–110 MHz 超窄頻 MCF 無衝突）',
+    step: '透過共同代理商（RFMW / Richardson RFPD）牽線，進行區域級聯合參考設計推廣。'
+  },
+  {
+    name: 'RFMW（全球 RF 專精通路）', layer: 'L3', layerLabel: 'L3 專業通路', badge: 'pill-amber',
+    node: '全射頻訊號鏈整合代理｜直達 Motorola、L3Harris、Collins、Garmin、Thales、Keysight、GE MDS',
+    dual: '客戶向單一 RF 專業窗口一次下單「EOL 救援包（瑪居禮 MCF ＋ 匹配電感 ＋ 混頻器/LNA）」，採購簡化且享 FAE 整合支援。',
+    mecWin: '無須自建歐美龐大直銷團隊，立即獲得全球最強 RF 專業業務與技術工程師網路覆蓋五大應用！',
+    partnerWin: '日系 Murata/Toyocom 退出後，RFMW 手上大量歐美大廠正急尋「交期短、非紅、寬溫」的高頻 MCF 貨源以維持客戶滿意度。',
+    conflict: '中（線卡含 CTS/Abracon/Raltron，但瑪居禮可以「台灣原廠 73.35/109.65M 寬溫＋快速客製＋短交期」差異化突圍）',
+    step: '備妥 Murata/NDK 料號對照表與 50Ω 匹配套件，以「EOL 救援與非紅 2nd Source」主題提案上架。'
+  },
+  {
+    name: 'Richardson RFPD (Arrow)', layer: 'L3', layerLabel: 'L3 專業通路', badge: 'pill-amber',
+    node: '國防航太、基礎設施與高階工業 RF 通路｜強項：國防、航管、電網、鐵路、量測儀器',
+    dual: '提供軍航與工控客戶「全套非紅合規 BOM 打包＋長生命週期庫存管理（Buffer Stock）」，大幅降低斷料停線風險。',
+    mecWin: '借重 Arrow 集團全球物流與 Richardson RFPD 深厚的軍工/航太 FAE 關係，克服高門檻認證障礙。',
+    partnerWin: '補齊高毛利、長週期（10 年供貨）的 3rd-OT 寬溫 MCF 產品線，搭配其 ADI/Qorvo/Knowles 銷售拉高整包毛利。',
+    conflict: '低～中（強化「10 年長供＋寬溫 3rd-OT」區隔一般商規晶振廠）',
+    step: '於第二階段寬溫與可靠度數據完備後，鎖定其北美與歐洲 Defense/Industrial 部門展開區域試點。'
+  },
+  {
+    name: 'CODICO（歐）/ Macnica（日）', layer: 'L3', layerLabel: 'L3 區域設計代理', badge: 'pill-amber',
+    node: '歐洲與日本高階 Design-in 代理｜歐洲：R&S/Sepura/Jotron/Racom；日本：Kenwood/Icom/Yaesu/Furuno',
+    dual: '歐日客戶享有母語在地 FAE 支援＋台灣原廠彈性客製，解決日系大廠逐漸放棄中小量客製化 MCF 的服務斷層。',
+    mecWin: '低成本精準攻入「最封閉但最忠誠」的德歐與日本高階無線電、海事與業餘電台 OEM。',
+    partnerWin: '承接日本/歐洲本地大廠不再願意服務的高毛利客製化中頻濾波器訂單，賺取高技術加值代理利潤。',
+    conflict: '低（CODICO 與 Macnica 極度重視 Design-in 技術差異化而非低價批發）',
+    step: '提供英/日/德文對標規格書與免費評估樣品盒，作為兩大區域代理商的專屬武器。'
+  }
+];
+
+function renderWinWinTable(layer) {
+  const rows = winWinPartners.filter(p => layer === 'ALL' || p.layer === layer);
+  document.getElementById('winWinTableBody').innerHTML = rows.map(p => `
+    <tr>
+      <td><strong>${p.name}</strong><div style="margin-top:0.25rem;"><span class="pill ${p.badge}">${p.layerLabel}</span></div></td>
+      <td style="font-size:0.83rem;">${p.node}</td>
+      <td style="font-size:0.84rem;color:var(--text);"><strong>${p.dual}</strong></td>
+      <td style="font-size:0.83rem;">${p.mecWin}</td>
+      <td style="font-size:0.83rem;">${p.partnerWin}</td>
+      <td><span class="pill ${p.conflict.startsWith('零')?'pill-emerald':p.conflict.startsWith('極低')||p.conflict.startsWith('低')?'pill-cyan':'pill-amber'}">${p.conflict.split('（')[0]}</span><div style="font-size:0.76rem;margin-top:0.2rem;">${p.conflict.includes('（')?'（'+p.conflict.split('（')[1]:''}</div></td>
+      <td style="font-size:0.83rem;">${p.step}</td>
+    </tr>
+  `).join('');
+}
+
+document.querySelectorAll('#partnerLayerFilters .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#partnerLayerFilters .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderWinWinTable(btn.dataset.layer);
+  });
+});
+renderWinWinTable('ALL');
+
+// ============================================================
+// 7. CHAPTER 8: BUY VS BUILD FINANCIAL ROI SIMULATOR
+// ============================================================
+function updateFinanceSim() {
+  const revK = Number(document.getElementById('simRev').value); // in $K USD
+  const inhousePct = Number(document.getElementById('simMix').value); // %
+  const plPct = 100 - inhousePct;
+
+  const gmInhouse = 0.54; // 54% avg for wide-temp 3rd-OT flagship
+  const gmPL = 0.27;      // 27% avg for value-added SMI private label
+  const totalNreK = 200;  // $180K P0+P1 R&D + $20K SMI qualification/EVB
+
+  const blendedGm = (inhousePct / 100) * gmInhouse + (plPct / 100) * gmPL;
+  const annualGpK = revK * blendedGm;
+  // Assume steady ramp takes ~6 months to reach run-rate, then payback from gross profit (net of ~35% OpEx/sales allocation -> 65% contribution)
+  const netContribMonthly = (annualGpK * 0.65) / 12;
+  const paybackMonths = Math.max(4, (totalNreK / netContribMonthly) + 5.0);
+
+  document.getElementById('simRevLabel').textContent = `$${(revK / 1000).toFixed(2)}M / 年`;
+  document.getElementById('simMixLabel').textContent = `自製 ${inhousePct}% / 貼牌 ${plPct}%`;
+  document.getElementById('simGmPct').textContent = `${(blendedGm * 100).toFixed(1)}%`;
+  document.getElementById('simGpVal').textContent = `$${Math.round(annualGpK).toLocaleString()}K`;
+  document.getElementById('simPayback').textContent = `~${paybackMonths.toFixed(1)} 個月`;
+}
+
+['simRev','simMix'].forEach(id => document.getElementById(id).addEventListener('input', updateFinanceSim));
+updateFinanceSim();
 </script>
 </body>
 </html>
